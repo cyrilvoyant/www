@@ -12,6 +12,24 @@
  P.compton=function(energy,theta){if(!(energy>0)||theta<0||theta>180||![energy,theta].every(Number.isFinite))throw Error(tr('Énergie positive et angle de 0 à 180° requis.'));var a=theta*Math.PI/180,ep=energy/(1+energy/511*(1-Math.cos(a))),ke=energy-ep;return{photon:ep,electron:ke,shiftPM:2.42631023867*(1-Math.cos(a)),px:energy-ep*Math.cos(a),py:-ep*Math.sin(a)};};
  P.engine=function(hot,cold,heat,fraction){var Th=hot+273.15,Tf=cold+273.15;if(!(Th>Tf&&Tf>0&&heat>0&&fraction>=0&&fraction<=1)||![hot,cold,heat,fraction].every(Number.isFinite))throw Error(tr('Sources ordonnées en température absolue, chaleur positive et fraction de 0 à 1 requises.'));var etaC=1-Tf/Th,eta=fraction*etaC,w=heat*eta,rejected=heat-w,entropy=rejected/Tf-heat/Th;return{etaCarnot:etaC,eta:eta,work:w,rejected:rejected,entropy:Math.abs(entropy)<1e-12?0:entropy};};
  P.carnotTS=function(hot,cold,heat,phase){var Th=hot+273.15,Tf=cold+273.15,S=heat/Th,p=((phase%4)+4)%4,k=Math.floor(p),u=p-k;return{entropy:[u*S,S,(1-u)*S,0][k],temperature:[Th,Th-u*(Th-Tf),Tf,Tf+u*(Th-Tf)][k],phase:k,span:S,area:(Th-Tf)*S};};
+
+ // One explicit working substance for P–V and T–V: 0.25 mol ideal monatomic gas,
+ // gamma=5/3, initial volume 1 litre. Qhot fixes the hot-isotherm volume ratio.
+ // The same phase parameter and absolute temperature are used by all three views.
+ P.carnotGas=function(hot,cold,heat,phase){
+  P.engine(hot,cold,heat,1);
+  if(!Number.isFinite(phase))throw Error('Finite cycle phase required.');
+  var Th=hot+273.15,Tf=cold+273.15,R=8.31446261815324,n=.25,gamma=5/3,V0=.001;
+  var lnRatio=heat/(n*R*Th),ratio=Math.exp(lnRatio),ad=Math.pow(Th/Tf,1/(gamma-1));
+  var z=P.carnotTS(hot,cold,heat,phase),k=z.phase,u=((phase%4)+4)%4-k,V;
+  if(k===0)V=V0*Math.exp(u*lnRatio);
+  else if(k===1)V=V0*ratio*Math.pow(Th/z.temperature,1/(gamma-1));
+  else if(k===2)V=V0*ad*Math.exp((1-u)*lnRatio);
+  else V=V0*Math.pow(Th/z.temperature,1/(gamma-1));
+  return {temperature:z.temperature,entropy:z.entropy,phase:k,volume:V,pressure:n*R*z.temperature/V,
+   n:n,R:R,gamma:gamma,initialVolume:V0,ratio:ratio,maxVolume:V0*ratio*ad,maxPressure:n*R*Th/V0,
+   idealWork:heat*(1-Tf/Th),hotHeat:heat,coldHeat:heat*Tf/Th};
+ };
  function t(fr,en){return EN?en:fr;}
  function h(tag,attr,parent,text){var e=document.createElement(tag);Object.keys(attr||{}).forEach(function(k){e.setAttribute(k,attr[k]);});if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;}
  function s(tag,attr,parent,text){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(attr||{}).forEach(function(k){e.setAttribute(k,attr[k]);});if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;}
@@ -113,25 +131,54 @@
   ],caseText,t('Réglage libre : lisez le bilan ci-dessous.','Free setting: read the balance below.'));
   var syncF=cases(pre,t('Qualité de la machine','Engine quality'),[[tr('Limite réversible'),[[fraction,1]]],[tr('Moitié de la borne'),[[fraction,.5]]]]);
   h(b.closest('#experience')?'h3':'h4',{},b,tr('Suivre les quatre étapes du cycle de Carnot idéal'));
-  var cycle=svg(b,tr('Cycle idéal de Carnot dans le diagramme température entropie'),350),cycleText=h('p',{'class':'ph-reading'},b),cycleButtons=h('div',{'class':'ph-actions'},b),cyclePlay=h('button',{type:'button','aria-pressed':'false'},cycleButtons,tr('Animer le cycle idéal')),cycleStep=h('button',{type:'button'},cycleButtons,tr('Étape suivante'));
+  var cycleRegion=h('div',{'class':'ph-cycle-region',id:'carnot-diagrams'},b),cycleGrid=h('div',{'class':'ph-cycle-grid'},cycleRegion);
+  function cyclePanel(label,meaning){var panel=h('figure',{'class':'ph-cycle-panel'},cycleGrid);h('figcaption',{},panel,label);var plot=svg(panel,label,350);note(panel,meaning);return plot;}
+  var cycle=cyclePanel(t('T–S · chaleur et entropie','T–S · heat and entropy'),t('L’aire du cycle est le travail idéal : ∮ T dS = Wmax.','The cycle area is the ideal work: ∮ T dS = Wmax.')),
+   pv=cyclePanel(t('P–V · pression et volume','P–V · pressure and volume'),t('L’aire du cycle est le travail idéal : ∮ P dV = Wmax. 1 bar·L = 100 J.','The cycle area is the ideal work: ∮ P dV = Wmax. 1 bar·L = 100 J.')),
+   tv=cyclePanel(t('T–V · température et volume','T–V · temperature and volume'),t('Les isothermes sont horizontales. L’aire n’est pas une énergie.','Isotherms are horizontal. The area is not an energy.')),cycleText=h('p',{'class':'ph-reading'},cycleRegion),cycleButtons=h('div',{'class':'ph-actions'},cycleRegion),cyclePlay=h('button',{type:'button','aria-pressed':'false'},cycleButtons,tr('Animer le cycle idéal')),cycleStep=h('button',{type:'button'},cycleButtons,tr('Étape suivante'));
+  cycleRegion.insertBefore(cycleButtons,cycleGrid);cycleRegion.insertBefore(cycleText,cycleGrid);
   var cyclePhase=0,cycleRunning=false,cycleVisible=true,cycleFrame=0,cycleLast=null;
   var steps=[tr('Détente isotherme chaude : la machine reçoit de la chaleur, T reste constante et S augmente.'),tr('Détente isentropique : pas de chaleur échangée, S reste constante et T diminue.'),tr('Compression isotherme froide : la machine rejette de la chaleur, T reste constante et S diminue.'),tr('Compression isentropique : pas de chaleur échangée, S reste constante et T augmente.')];
   note(b,t('Lecture du diagramme : T est la température absolue, comptée depuis 0 K ; S est l’entropie, comptée depuis sa valeur de départ S₀. Pour la machine parfaite, le rectangle haut est le travail W, le rectangle bas la chaleur à rejeter, et les deux ensemble la chaleur reçue. Tant que la source froide n’est pas à 0 K, le rectangle bas existe. Ce diagramme reste celui de la machine parfaite, même si la fraction choisie est plus basse.','Reading the diagram: T is absolute temperature, counted from 0 K; S is entropy, counted from its starting value S₀. For the perfect engine, the upper rectangle is the work W, the lower rectangle the heat to reject, and both together the heat received. As long as the cold reservoir is not at 0 K, the lower rectangle exists. This diagram stays that of the perfect engine, even if the chosen fraction is lower.'));
+
+  note(b,t('Pour P–V et T–V : exemple de 0,25 mol de gaz parfait monoatomique (γ = Cp/Cv = 5/3), avec VA = 1 L. A → B → C → D → A : les mêmes états sont suivis sur les trois diagrammes. Qchaud règle l’expansion isotherme ; les échelles sont ajustées à chaque réglage, sur des axes linéaires. Les trois vues restent idéales, même si la fraction de rendement est inférieure à 1.','For P–V and T–V: an example with 0.25 mol of monatomic ideal gas (γ = Cp/Cv = 5/3), with VA = 1 L. A → B → C → D → A: the same states are tracked on all three diagrams. Qhot sets the isothermal expansion; scales adjust to each setting, with linear axes. All three views stay ideal, even if the efficiency fraction is below 1.'));
+  function drawGas(plot,kind){
+   var H=+hot.value,F=+cold.value,Q=+heat.value,z=P.carnotGas(H,F,Q,cyclePhase),top=kind==='pv'?z.maxPressure/1e5:H+273.15;
+   var vmax=z.maxVolume*1000*1.12,ymax=top*1.12,X=function(V){return 105+570*V*1000/vmax;},Y=function(value){return 270-210*value/ymax;};
+   var vertical=function(q){return kind==='pv'?q.pressure/1e5:q.temperature;},project=function(q){return [X(q.volume),Y(vertical(q))];};
+   plot.replaceChildren();line(plot,105,270,690,270,'#7899a9',2);line(plot,105,270,105,42,'#7899a9',2);
+   text(plot,385,335,t('Volume V (L)','Volume V (L)'));text(plot,74,25,kind==='pv'?'P (bar)':'T (K)');
+   for(var j=0;j<=4;j++){var vx=j*vmax/4,vy=j*ymax/4;line(plot,105+570*j/4,270,105+570*j/4,275,'#7899a9',1);text(plot,105+570*j/4,303,f(vx,1));text(plot,70,Y(vy),f(vy,kind==='pv'?1:0));}
+   var curves=[],colors=['#c36d25','#4b616e','#4b78a3','#4b616e'];
+   for(var k=0;k<4;k++){var pts=[];for(var j=0;j<=40;j++)pts.push(project(P.carnotGas(H,F,Q,k+j/40)));curves.push(pts);}
+   function path(pts){return pts.map(function(q,j){return (j?'L':'M')+q[0]+' '+q[1];}).join(' ');}
+   if(kind==='pv')s('path',{d:path([].concat.apply([],curves))+' Z',fill:'#e5f2ef',stroke:'none'},plot);
+   curves.forEach(function(pts,k){s('path',{d:path(pts),fill:'none',stroke:colors[k],'stroke-width':k===z.phase?5:2.5},plot);var a=pts[18],b1=pts[24];if(Math.hypot(b1[0]-a[0],b1[1]-a[1])>19)arrow(plot,a[0],a[1],b1[0],b1[1],colors[k],2);});
+   for(var k=0;k<4;k++){var q=project(P.carnotGas(H,F,Q,k));s('circle',{cx:q[0],cy:q[1],r:3,fill:colors[k]},plot);text(plot,q[0]+(k===0||k===3?-17:17),q[1]+(k<2?-14:24),'ABCD'[k]);}
+   var dot=project(z);s('circle',{'data-cycle-dot':kind,cx:dot[0],cy:dot[1],r:8,fill:'#087e8b',stroke:'#fff','stroke-width':3},plot);
+   return z;
+  }
+  function sizeCycleText(){[cycle,pv,tv].forEach(function(plot){var size=Math.max(15,13*760/(plot.clientWidth||760));plot.querySelectorAll('text').forEach(function(el){el.style.fontSize=size+'px';});});}
   function drawCycle(){var z=P.carnotTS(+hot.value,+cold.value,+heat.value,cyclePhase),Th=+hot.value+273.15,Tf=+cold.value+273.15,Smax=[.5,1,2,3,6].filter(function(m){return m>=z.span;})[0],X=function(a){return 130+470*a/Smax;},Y=function(T){return 270-.22*T;},xa=X(0),xb=X(z.span),yh=Y(Th),yf=Y(Tf),y0=Y(0),w=xb-xa,tall=yf-yh;cycle.replaceChildren();
    s('rect',{x:xa,y:yf,width:w,height:y0-yf,fill:'#dce8f5'},cycle);s('rect',{x:xa,y:yh,width:w,height:tall,fill:'#cfe6e8',stroke:'#5f8796','stroke-width':2},cycle);
-   text(cycle,window.matchMedia('(max-width:500px)').matches?420:360,25,tr('Référence idéale T–S · aire = ')+f(z.area,1)+' J/cycle');line(cycle,100,y0,660,y0,'#7899a9',2);line(cycle,100,y0,100,45,'#7899a9',2);text(cycle,380,335,tr('Entropie relative S−S₀ (J/K)'));text(cycle,52,40,'T (K)');text(cycle,52,Math.min(yh+6,yf+6-28),f(Th,1));text(cycle,52,yf+6,f(Tf,1));text(cycle,52,y0+6,'0');text(cycle,xa,y0+27,'0');text(cycle,xb,y0+27,f(z.span,3));
+   text(cycle,window.matchMedia('(max-width:500px)').matches?420:360,25,'Wmax = '+f(z.area,1)+' J');line(cycle,100,y0,660,y0,'#7899a9',2);line(cycle,100,y0,100,45,'#7899a9',2);text(cycle,380,335,tr('Entropie relative S−S₀ (J/K)'));text(cycle,52,40,'T (K)');text(cycle,52,Math.min(yh+6,yf+6-28),f(Th,1));text(cycle,52,yf+6,f(Tf,1));text(cycle,52,y0+6,'0');text(cycle,xa,y0+27,'0');text(cycle,xb,y0+27,f(z.span,3));
    if(w>150){if(tall>36)text(cycle,(xa+xb)/2,(yh+yf)/2+7,'W','#0b5f69');text(cycle,(xa+xb)/2,(yf+y0)/2+7,t('Q rejetée','Q rejected'),'#34597d');}
    if(w>70&&tall>=12){arrow(cycle,xa+.3*w,yh,xa+.7*w,yh,'#c36d25',3);arrow(cycle,xa+.7*w,yf,xa+.3*w,yf,'#4b78a3',3);}
    if(tall>50){arrow(cycle,xb,yh+.2*tall,xb,yf-.2*tall,'#234155',3);arrow(cycle,xa,yf-.2*tall,xa,yh+.2*tall,'#234155',3);}
-   s('circle',{cx:X(z.entropy),cy:Y(z.temperature),r:9,fill:'#087e8b',stroke:'#fff','stroke-width':3},cycle);cycleText.textContent=tr('Étape ')+(z.phase+1)+'/4 — '+steps[z.phase]+tr(' Point suivi : T=')+f(z.temperature,1)+' K'+SC+'S−S₀='+f(z.entropy,3)+' J/K.';}
+   s('circle',{cx:X(z.entropy),cy:Y(z.temperature),r:9,fill:'#087e8b',stroke:'#fff','stroke-width':3},cycle);cycleText.textContent=tr('Étape ')+(z.phase+1)+'/4 — '+steps[z.phase]+tr(' Point suivi : T=')+f(z.temperature,1)+' K'+SC+'S−S₀='+f(z.entropy,3)+' J/K.';
+   var gas=drawGas(pv,'pv');drawGas(tv,'tv');cycleText.textContent+=' V='+f(gas.volume*1000,3)+' L'+SC+'P='+f(gas.pressure/1e5,2)+' bar.';
+   [[xa,yh,'A',-15,-16],[xb,yh,'B',15,-16],[xb,yf,'C',15,22],[xa,yf,'D',-15,22]].forEach(function(q){text(cycle,q[0]+q[3],q[1]+q[4],q[2]);});sizeCycleText();} 
+  window.addEventListener('resize',drawCycle);
   function haltCycle(){cycleRunning=false;cyclePlay.textContent=tr('Animer le cycle idéal');cyclePlay.setAttribute('aria-pressed','false');cancelAnimationFrame(cycleFrame);cycleFrame=0;cycleLast=null;}
   function tickCycle(now){if(!cycleRunning)return;if(document.hidden||!cycleVisible){cycleLast=null;cycleFrame=0;return;}var dt=cycleLast===null?0:Math.min(.1,(now-cycleLast)/1000);cycleLast=now;cyclePhase=(cyclePhase+dt*.5)%4;drawCycle();cycleFrame=requestAnimationFrame(tickCycle);}
   cyclePlay.addEventListener('click',function(){if(cycleRunning)haltCycle();else{cycleRunning=true;cyclePlay.textContent=tr('Mettre le cycle en pause');cyclePlay.setAttribute('aria-pressed','true');cycleLast=null;cycleFrame=requestAnimationFrame(tickCycle);}});
   cycleStep.addEventListener('click',function(){haltCycle();cyclePhase=(Math.floor(cyclePhase)+1)%4;drawCycle();});
   document.addEventListener('visibilitychange',function(){if(!cycleRunning)return;cancelAnimationFrame(cycleFrame);cycleFrame=0;cycleLast=null;if(!document.hidden&&cycleVisible)cycleFrame=requestAnimationFrame(tickCycle);});
-  if(window.IntersectionObserver)new IntersectionObserver(function(e){cycleVisible=e[0].isIntersecting;if(!cycleVisible){cancelAnimationFrame(cycleFrame);cycleFrame=0;cycleLast=null;}else if(cycleRunning&&!cycleFrame&&!document.hidden)cycleFrame=requestAnimationFrame(tickCycle);}).observe(cycle);
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){cycleVisible=e[0].isIntersecting;if(!cycleVisible){cancelAnimationFrame(cycleFrame);cycleFrame=0;cycleLast=null;}else if(cycleRunning&&!cycleFrame&&!document.hidden)cycleFrame=requestAnimationFrame(tickCycle);}).observe(cycleRegion);
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){if(e.matches)haltCycle();});
   more(b,[tr('ηCarnot = 1−Tf/Tc avec températures absolues en kelvins. η choisi = fraction × ηCarnot ; Wfourni = η Qchaud ; Qrejetée = Qchaud−Wfourni. Pour la machine sur un cycle : ΔU = 0 et ΔS = 0. Pour les deux réservoirs idéaux : ΔStotal = Qrejetée/Tf−Qchaud/Tc ≥ 0.'),t('η : rendement ; W : travail ; Q : chaleur ; U : énergie interne ; S : entropie ; Δ : variation. La fraction illustre un rendement sous la borne ; ce n’est pas la prédiction d’un moteur particulier. Q et W sont donnés en valeurs positives.','η: efficiency; W: work; Q: heat; U: internal energy; S: entropy; Δ: change. The fraction illustrates an efficiency below the limit; it is not a prediction for a particular engine. Q and W are given as positive amounts.')]);
+  more(b,[t('Gaz parfait : PV = nRT (P en Pa, V en m³, n = 0,25 mol, R = 8,314462618 J·mol⁻¹·K⁻¹). γ = Cp/Cv = 5/3 ; Cp et Cv sont les capacités thermiques molaires à pression et volume constants. Sur A–B, Qchaud = nRTchaud ln(VB/VA). Sur B–C et D–A, TV^(γ−1) est constant. Ces hypothèses donnent la forme P–V et T–V ; la borne de Carnot reste indépendante du gaz.','Ideal gas: PV = nRT (P in Pa, V in m³, n = 0.25 mol, R = 8.314462618 J·mol⁻¹·K⁻¹). γ = Cp/Cv = 5/3; Cp and Cv are molar heat capacities at constant pressure and volume. Along A–B, Qhot = nRThot ln(VB/VA). Along B–C and D–A, TV^(γ−1) is constant. These assumptions set the P–V and T–V shape; the Carnot limit remains independent of the gas.')]);
+  b.lastElementChild.querySelector('summary').textContent=t('Gaz parfait : formules des diagrammes','Ideal gas: equations for the diagrams');
   links(b,[['La même borne pour produire du froid : machine frigorifique',ROUTE.cop[0],ROUTE.cop[1],'The same limit for producing cold: refrigerator']]);
   function draw(){var Th=+hot.value,Tf=+cold.value,Q=+heat.value,r=P.engine(Th,Tf,Q,+fraction.value);v.replaceChildren();metrics(met,[[tr('Rendement maximal'),f(100*r.etaCarnot,1)+PC,t('Borne de Carnot : part de la chaleur qu’une machine parfaite change en travail. Dépend seulement des températures.','Carnot limit: the share of heat a perfect engine turns into work. Depends only on the temperatures.')],[tr('Rendement choisi'),f(100*r.eta,1)+PC,t('La borne multipliée par la fraction réglée.','The limit multiplied by the chosen fraction.')],[tr('Travail fourni'),f(r.work,1)+' J/cycle',t('W : énergie utile à chaque cycle.','W: useful energy per cycle.')],[tr('ΔS des deux sources'),f(r.entropy,4)+' J/K/cycle',t('Entropie créée à chaque cycle : 0 pour la machine parfaite, positive dès qu’il y a des pertes.','Entropy created per cycle: 0 for the perfect engine, positive as soon as there are losses.')]]);
    [[170,20,300,55,'#f5d1b4',tr('Source chaude : ')+f(Th,0)+' °C'],[170,145,300,65,'#d5e8eb',tr('Machine cyclique')],[170,290,300,55,'#dce8f5',tr('Source froide : ')+f(Tf,0)+' °C']].forEach(function(p){s('rect',{x:p[0],y:p[1],width:p[2],height:p[3],rx:12,fill:p[4]},v);text(v,p[0]+p[2]/2,p[1]+p[3]/2+5,p[5]);});
