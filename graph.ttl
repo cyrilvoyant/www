@@ -13793,3 +13793,5 @@
             schema:name "Attenuation and half-value layer: interactive simulator" ;
             schema:position 3 ] .
 
+
+<https://person.cyrilvoyant.com/#cyril-voyant> <https://schema.org/sameAs> "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD" .
