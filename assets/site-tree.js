@@ -15,27 +15,41 @@ const sf=document.querySelector('.xs-bar .site-search');if(sf&&!tree.querySelect
 const xs=document.querySelector('.xs-bar');const here=xs&&xs.querySelector('.xs-here');const scroller=xs&&xs.querySelector('.xs-in');if(here&&scroller&&scroller.scrollWidth>scroller.clientWidth)scroller.scrollLeft=Math.max(0,here.offsetLeft-90);
 const setH=()=>{if(xs)document.documentElement.style.setProperty('--xs-h',getComputedStyle(xs).position==='sticky'?xs.offsetHeight+'px':'0px')};setH();addEventListener('resize',setH,{passive:true});
 const maincol=tree.parentElement.querySelector('.site-maincol');if(!maincol)return;
-const fr=(document.documentElement.lang||'').startsWith('fr');
+const ownLanguage=(document.documentElement.lang||'en').startsWith('fr')?'fr':'en';
+const requestedLanguage=new URLSearchParams(location.search).get('reading');
+const readingLanguage=['en','fr'].includes(requestedLanguage)?requestedLanguage:ownLanguage;
+if(new URLSearchParams(location.search).has('reading')){const clean=new URL(location.href);clean.searchParams.delete('reading');history.replaceState(history.state,'',clean.pathname+clean.search+clean.hash)}
+const fr=readingLanguage==='fr';
 const T=fr?{menu:'Menu',up:'Niveau supérieur',prev:'Page précédente',next:'Page suivante',nextw:'Suivant',start:'Commencer'}:{menu:'Menu',up:'Up one level',prev:'Previous page',next:'Next page',nextw:'Next',start:'Start'};
-const same=a=>{const u=new URL(a.href,location.href);return u.origin===location.origin&&!u.hash&&(/\.html$/i.test(u.pathname)||!/\.[a-z0-9]+$/i.test(u.pathname))&&!/\/(search|recherche)\/?$/.test(u.pathname)};
-const mirror=a=>{const d=a.closest('details');return d&&/\((anglais|French)\)\s*$/.test(d.querySelector(':scope>summary')?.textContent||'')};
-const label=a=>{if(a.classList.contains('tree-hub')){const s=a.closest('details')?.querySelector(':scope>summary');if(s)return s.textContent.replace(/→\s*$/,'').trim()}return a.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim()};
+// The generator has already selected one destination per language and built
+// a single, reciprocal sequence. The top bar and static footer share it.
+const label=a=>a.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim();
 const cur=tree.querySelector('.site-tree-list a[aria-current=page]');
-const tops=[...tree.querySelectorAll('.site-tree-list>li')];
-const topLi=cur&&cur.closest('.site-tree-list>li');
-let prev=null,next=null,up=null,pos='';
+const chain=[];
+for(let d=cur?.closest('details');d;d=d.parentElement.closest('details'))chain.unshift(d);
+for(const d of chain){
+ const name=d.getAttribute('name');
+ if(name)for(const sibling of tree.querySelectorAll('details[name]'))if(sibling!==d&&sibling.getAttribute('name')===name)sibling.open=false;
+ d.open=true;
+}
+let contexts={};try{contexts=JSON.parse(cur?.dataset.navContexts||'{}')}catch{}
+const data=contexts[readingLanguage]||{};
+const make=kind=>{const key=kind.toLowerCase(),href=data[key],title=data[key+'_label'];if(!href)return null;const a=document.createElement('a');a.href=href;a.hreflang=data[key+'_lang']||readingLanguage;a.textContent=title||href;return a};
+let prev=make('Prev'),next=make('Next'),up=make('Up');
+const n=Number(data.index),count=Number(data.count);
+const pos=n>0&&count>1?n+' / '+count:'';
 const isHome=cur&&cur.closest('.tree-home');
-if(isHome){next=tops.map(li=>li.querySelector('a.tree-hub')||li.querySelector('details a:not(.tree-go)')).find(a=>a&&a!==cur)||null}
-else if(cur){const seen=new Set();const seq=[...topLi.querySelectorAll('a:not(.tree-go)')].filter(a=>same(a)&&!mirror(a)).filter(a=>{const k=new URL(a.href).pathname;if(seen.has(k))return false;seen.add(k);return true});
- const i=seq.indexOf(cur);if(i>0)prev=seq[i-1];if(i>=0&&i+1<seq.length)next=seq[i+1];
- if(i>=0&&i+1===seq.length){const t=tops.indexOf(topLi);for(let k=t+1;k<tops.length&&!next;k++)next=[...tops[k].querySelectorAll('a:not(.tree-go)')].find(same)||null}
- if(!next){const h=tree.querySelector('.tree-home a');if(h&&h!==cur&&same(h))next=h}
- let d=cur.closest('details');if(cur.classList.contains('tree-hub'))d=d&&d.parentElement.closest('details');
- while(d&&!up){const h=d.querySelector(':scope>a.tree-hub');if(h&&h!==cur&&same(h))up=h;d=d.parentElement.closest('details')}
- if(!up){const h=tree.querySelector('.tree-home a');if(h&&h!==cur)up=h}
- if(!cur.classList.contains('tree-hub')){const items=[...cur.closest('ul').children].filter(li=>li.querySelector(':scope>a'));const n=items.indexOf(cur.closest('li'));if(items.length>1&&n>=0)pos=(n+1)+' / '+items.length}}
-const st=isHome?null:document.querySelector('.site-page-steps:not(.tree-hash-steps)');
-if(st){const f=x=>{if(!x)return null;const e=document.createElement('a');e.href=x.getAttribute('href');e.textContent=x.querySelector('strong')?.textContent||'';return e};prev=f(st.querySelector('a.previous'));next=f(st.querySelector('a.next'))}
+// Keep crawlable and copied links clean. A language context crosses domains
+// only during a normal click, then is removed from the destination address.
+document.addEventListener('click',event=>{
+ const a=event.target.closest('.reading-bar a,.site-page-steps:not(.tree-hash-steps) a');
+ if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||a.target==='_blank')return;
+ const key=a.classList.contains('rb-up')?'up':a.classList.contains('rb-prev')||a.classList.contains('previous')?'prev':a.classList.contains('rb-next')||a.classList.contains('next')?'next':null;
+ if(key&&data[key+'_lang']&&data[key+'_lang']!==readingLanguage){
+  event.preventDefault();const destination=new URL(a.href);destination.searchParams.set('reading',readingLanguage);location.assign(destination.href);
+ }
+});
+
 const bar=document.createElement('nav');bar.className='reading-bar';bar.setAttribute('aria-label',fr?'Parcours de lecture':'Reading path');
 const link=(a,cls,before,word,after,aria,rel)=>{const e=document.createElement('a');e.href=a.href;e.className=cls;const t=label(a);e.title=aria+' : '+t;e.setAttribute('aria-label',aria+' : '+t);if(rel)e.rel=rel;e.innerHTML=(before?'<span aria-hidden="true">'+before+'</span>':'')+'<span class="rb-title"></span>'+(word?'<span class="rb-word">'+word+'</span>':'')+(after?'<span aria-hidden="true">'+after+'</span>':'');e.querySelector('.rb-title').textContent=t;return e};
 trigger.lastElementChild&&(trigger.lastElementChild.textContent=T.menu);bar.appendChild(trigger);
@@ -47,7 +61,7 @@ if(next)bar.appendChild(link(next,'rb-next','',isHome?T.start:T.nextw,'→',T.ne
 const prog=document.createElement('span');prog.className='reading-progress';prog.setAttribute('aria-hidden','true');prog.innerHTML='<i></i>';bar.appendChild(prog);
 maincol.insertBefore(bar,maincol.firstChild);
 const main=maincol.querySelector('main');
-if(main&&!document.querySelector('.site-page-steps')&&(prev||next)&&!isHome){const nav=document.createElement('nav');nav.className='site-page-steps';nav.setAttribute('aria-label',T.prev+' / '+T.next);
+if(main&&(prev||next)&&!isHome){const nav=document.querySelector('.site-page-steps:not(.tree-hash-steps)')||document.createElement('nav');nav.replaceChildren();nav.className='site-page-steps';nav.setAttribute('aria-label',T.prev+' / '+T.next);
  const step=(a,cls,txt)=>{if(!a)return document.createElement('span');const e=document.createElement('a');e.className='page-step '+cls;e.href=a.href;e.innerHTML='<span></span><strong></strong>';e.firstChild.textContent=txt;e.lastChild.textContent=label(a);return e};
  nav.append(step(prev,'previous','← '+T.prev),step(next,'next',T.next+' →'));main.after(nav)}
 const fill=prog.firstChild;let tick=false;const paint=()=>{tick=false;const h=document.documentElement.scrollHeight-innerHeight;fill.style.transform='scaleX('+(h>40?Math.min(1,scrollY/h):0)+')'};
