@@ -13813,3 +13813,63 @@
 <https://en.kg.ac.rs/#organization> <https://schema.org/url> "https://en.kg.ac.rs/" .
 
 <https://fin.kg.ac.rs/#organization> <https://schema.org/parentOrganization> <https://en.kg.ac.rs/#organization> .
+
+<https://doi.org/10.1016/j.egyai.2026.100990> a schema:ScholarlyArticle ;
+    schema:name "How much model is enough for endogenous, edge-oriented PV power, solar irradiance and weather forecasting?" ;
+    schema:url <https://doi.org/10.1016/j.egyai.2026.100990> ;
+    schema:identifier [ a schema:PropertyValue ; schema:propertyID "DOI" ; schema:value "10.1016/j.egyai.2026.100990" ] ;
+    schema:datePublished "2026-12-09"^^xsd:date ;
+    schema:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    schema:sameAs <https://www.wikidata.org/wiki/Q142767439> ;
+    schema:author <https://orcid.org/0000-0003-0242-7377>,
+        <https://orcid.org/0009-0002-0292-4912>,
+        <https://orcid.org/0000-0002-0387-1667>,
+        <https://orcid.org/0000-0002-6267-9632>,
+        <https://orcid.org/0000-0002-3480-1784>,
+        <https://orcid.org/0009-0003-0247-0663>,
+        <https://orcid.org/0009-0005-6831-7607>,
+        <https://orcid.org/0000-0001-5087-7538>,
+        <https://orcid.org/0000-0003-3529-6801> ;
+    schema:isPartOf [ a schema:PublicationVolume ; schema:volumeNumber "26" ; schema:isPartOf [ a schema:Periodical ; schema:name "Energy and AI" ] ] .
+
+<https://orcid.org/0000-0003-0242-7377> a schema:Person ; schema:name "Cyril Voyant" .
+
+<https://orcid.org/0009-0002-0292-4912> a schema:Person ; schema:name "Martin Leiva" .
+
+<https://orcid.org/0000-0002-0387-1667> a schema:Person ; schema:name "Xavier Silvani" .
+
+<https://orcid.org/0000-0002-6267-9632> a schema:Person ; schema:name "Gilles Notton" .
+
+<https://orcid.org/0000-0002-3480-1784> a schema:Person ; schema:name "Luis Garcia-Gutierrez" .
+
+<https://orcid.org/0009-0003-0247-0663> a schema:Person ; schema:name "Alan Julien" .
+
+<https://orcid.org/0009-0005-6831-7607> a schema:Person ; schema:name "Gabriel Chesnoiu" .
+
+<https://orcid.org/0000-0001-5087-7538> a schema:Person ; schema:name "Kamel Abdeladim" .
+
+<https://orcid.org/0000-0003-3529-6801> a schema:Person ; schema:name "Thomas Carriere" .
+
+<https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/#page> a schema:BlogPosting ;
+    schema:headline "Frugal forecasting at the edge: a 53-parameter model is often enough" ;
+    schema:description "Frugal AI at the edge: Cyril Voyant and colleagues show that a 53-parameter linear model forecasts PV power and weather on the sensor almost as well as, or better than, a 500 times larger ELM (Energy and AI, 2026)." ;
+    schema:inLanguage "en" ;
+    schema:url <https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/> ;
+    schema:datePublished "2026-12-18"^^xsd:date ;
+    schema:about <https://doi.org/10.1016/j.egyai.2026.100990> ;
+    schema:citation <https://doi.org/10.1016/j.egyai.2026.100990> ;
+    schema:isPartOf <https://www.cyrilvoyant.com/latest-publications-and-news/#page> .
+
+<https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/#page> a schema:BlogPosting ;
+    schema:headline "Frugalité et edge : un modèle de 53 paramètres suffit souvent pour prévoir" ;
+    schema:description "IA frugale en edge : Cyril Voyant et ses coauteurs montrent qu'un modèle linéaire de 53 paramètres prévoit la puissance PV et la météo sur le capteur presque aussi bien, ou mieux, qu'une ELM 500 fois plus grosse (Energy and AI, 2026)." ;
+    schema:inLanguage "fr" ;
+    schema:url <https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/> ;
+    schema:datePublished "2026-12-18"^^xsd:date ;
+    schema:about <https://doi.org/10.1016/j.egyai.2026.100990> ;
+    schema:citation <https://doi.org/10.1016/j.egyai.2026.100990> ;
+    schema:isPartOf <https://www.cyrilvoyant.com/fr/actualites/#page> .
+
+<https://www.cyrilvoyant.com/prevision-solaire-modeles-frugaux/#page> schema:citation <https://doi.org/10.1016/j.egyai.2026.100990> .
+
+<https://www.cyrilvoyant.com/prevision-solaire-faire-simple/#page> schema:citation <https://doi.org/10.1016/j.egyai.2026.100990> .

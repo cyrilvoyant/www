@@ -7980,7 +7980,7 @@ Prévision solaire : faire simple
  L’étude et ses limites · Le guide technique · Article scientifique
  5 · Justifier la complexité ajoutée
  Réduire la dimension de l’historique (le résumer en moins de variables) et réduire la capacité du modèle (son nombre de paramètres) sont deux leviers distincts. Il faut vérifier l’utilité prédictive de la représentation, compter toute la chaîne et mesurer les contraintes réelles de déploiement. La petite taille ne remplace pas une comparaison solide.
- Les deux manuscrits correspondants sont non soumis . Le travail sur la dimension est conduit par Hassen Bouzgou , celui sur la frugalité par Cyril Voyant. Les pages suivantes donnent les équipes complètes et les codes publics.
+ Le banc d’essai sur les modèles frugaux est publié dans Energy and AI. L’étude sur la réduction de dimension menée par Hassen Bouzgou est en préparation.
  Prévision PV : quelle information conserver ? · Modèles frugaux : quelle capacité déployer ?
  Approfondir et reproduire
  Le cours (en anglais) : observations, références et calculs expliqués · Calcul BLEND : poids par phase · Calcul ARTU · Persistance stochastique
@@ -8016,7 +8016,7 @@ Prévision solaire : modèles frugaux
  Un modèle linéaire et un ELM doivent recevoir une information comparable : même historique disponible, mêmes variables cycliques pertinentes, même horizon et mêmes cibles. Le traitement nocturne doit reposer sur une information astronomique connue à l’avance. Les scores de jour et sur toutes les heures doivent être distingués.
  La normalisation, le choix des hyperparamètres (les réglages fixés avant l’ajustement) et la sélection de capacité appartiennent à l’apprentissage et à la validation. Le test final ne sert pas à choisir le meilleur tirage. Pour un ELM, plusieurs graines (valeurs de départ du tirage aléatoire) sont nécessaires afin de distinguer une tendance robuste d’un résultat favorable isolé.
  Mesurer le rendement de la complexité
- Notre recherche en cours formalise cette lecture par le rendement marginal de complexité, MRoC : la réduction d’une erreur sans dimension, divisée par l’augmentation logarithmique du nombre de paramètres stockés. À protocole fixé, une valeur positive indique que la capacité supplémentaire réduit l’erreur ; une valeur proche de zéro signale un plateau ; une valeur négative indique une dégradation.
+ L’article formalise cette lecture par le rendement marginal de complexité, MRoC : la réduction d’une erreur sans dimension, divisée par l’augmentation logarithmique du nombre de paramètres stockés. À protocole fixé, une valeur positive indique que la capacité supplémentaire réduit l’erreur ; une valeur proche de zéro signale un plateau ; une valeur négative indique une dégradation.
  Ce critère ne remplace ni les barres d’incertitude ni la décision opérationnelle. Son sens dépend de la métrique, de la référence et de l’horizon. Il ne transforme pas un compte de paramètres en bilan énergétique ou carbone.
  Ce qu’il faut mesurer avant de déployer
  Qualité de prévision : erreur, biais, comparaison aux références, stabilité selon les périodes et les sites, comportement lors des changements de régime.
@@ -8024,11 +8024,11 @@ Prévision solaire : modèles frugaux
  Énergie : mesure instrumentée de la chaîne, avec un périmètre explicite. Moins de coefficients ou une résolution d’apprentissage plus simple ne démontrent pas à eux seuls une économie d’énergie.
  Notre démarche, le code et le statut scientifique
  Le benchmark ouvert PV_ELM_pred permet de comparer la persistance (la dernière valeur recopiée), BLEND (combinaison convexe de la persistance et de la persistance cyclique), l’ autorégression (prévision linéaire des dernières valeurs) et des variantes d’ELM sur des protocoles communs. Le jeu de Palaiseau est fourni publiquement ; les autres jeux peuvent relever de conditions d’accès distinctes. Prévoir une variable à partir de son seul passé reste un choix de périmètre : la météo numérique ou des observations externes peuvent apporter une information supplémentaire.
- Le manuscrit How Much Model Is Enough for Endogenous, Edge-Oriented Solar and Weather Forecasting? , conduit par Cyril Voyant, est non soumis . Cette page présente les questions, les méthodes et les outils ouverts ; elle ne publie pas ses résultats chiffrés inédits.
+ L’étude est publiée. Cyril Voyant, Martin Leiva, Xavier Silvani, Gilles Notton, Luis Garcia-Gutierrez, Alan Julien, Gabriel Chesnoiu, Kamel Abdeladim, Thomas Carriere. How much model is enough for endogenous, edge-oriented PV power, solar irradiance and weather forecasting? Energy and AI 26 (2026), 100990. https://doi.org/10.1016/j.egyai.2026.100990
  Lire le code, le protocole et les crédits du logiciel · Réduire les entrées · Parcours des recherches
  Auteurs et fondements scientifiques
- Équipe du manuscrit, dans l’ordre du document : Cyril Voyant , Martin Leiva, Xavier Silvani , Gilles Notton , Luis Garcia-Gutierrez , Alan Julien , Gabriel Chesnoiu , Kamel Abdeladim , Thomas Carriere . Manuscrit non soumis ; Cyril Voyant est l’auteur de cette explication pédagogique.
- Crédits de la version logicielle citée dans le guide PV_ELM_pred : M. Leiva, X. Silvani, G. Notton, C. Voyant et A. Julien. Ils sont distincts de la liste du manuscrit.
+ Auteurs, dans l’ordre de publication : Cyril Voyant, Martin Leiva, Xavier Silvani, Gilles Notton, Luis Garcia-Gutierrez, Alan Julien, Gabriel Chesnoiu, Kamel Abdeladim, Thomas Carriere.
+ Crédits de la version logicielle citée dans le guide PV_ELM_pred : M. Leiva, X. Silvani, G. Notton, C. Voyant et A. Julien. Ils sont distincts de la liste des auteurs de l’article.
  L’ELM est une méthode antérieure à ces études : Guang-Bin Huang , Qin-Yu Zhu et Chee-Kheong Siew , Extreme learning machine: Theory and applications (2006). Notre démarche concerne son évaluation et son usage en prévision ; elle ne revendique pas l’invention de l’ELM.
 
 ---
@@ -12202,7 +12202,7 @@ de ce site.
 URL: https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/
 
 Test de normalité en ligne : Jarque-Bera, Shapiro-Wilk, Kolmogorov
-Loi normale ou pas ? Avec 100 valeurs tirées d’une loi normale, les trois tests concluent « compatible » (Jarque-Bera p = 0,30, Shapiro-Wilk p = 0,24) ; un seul point ajouté à 4,2 écarts-types de la moyenne suffit à faire rejeter la normalité.
+Loi normale ou pas ? Avec 100 valeurs tirées d’une loi normale, les trois tests concluent « compatible » (Jarque-Bera p = 0,30, Shapiro-Wilk p = 0,24) ; un point situé à 4,2 écarts-types au-dessus de la moyenne suffit à faire rejeter la normalité par Jarque-Bera et Shapiro-Wilk.
 Vous apprenez à lire un histogramme et une droite de Henry, puis à comparer trois tests de normalité, condition des tests de Student et du test Z.
 Expérience du cours, dont les valeurs sont calculées dans le modèle indiqué et ne sont pas des résultats de recherche :
 le chapitre et ses diapositives
@@ -12215,7 +12215,7 @@ JavaScript est nécessaire pour les curseurs. Les explications, formules et exer
 Essayer et interpréter
 L’hypothèse testée est écrite en haut du labo :
 H₀ : les données suivent une loi normale
-. Choisissez une forme (normale, asymétrique, queues épaisses, plate, deux bosses), réglez l’écart à la loi normale et le nombre de points n. Le bandeau de couleur donne le verdict en clair : vert si aucun test ne rejette H₀, rouge si les trois la rejettent, orange s’ils ne sont pas d’accord. L’histogramme prend la même couleur et porte la courbe normale de même moyenne et même écart-type ; la droite de Henry montre où les points s’écartent. Cliquez sur l’histogramme pour ajouter des valeurs, ou placez le point extrême et faites-le glisser : la courbe du bas indique à partir d’où chaque test rejette la normalité.
+. Partez d’un exemple ou combinez les curseurs Asymétrie, Queues de distribution et Second pic. Choisissez ensuite le nombre de points n. Le bandeau de couleur donne le verdict en clair : vert si aucun test ne rejette H₀, rouge si les trois la rejettent, orange s’ils ne sont pas d’accord. L’histogramme prend la même couleur et porte la courbe normale de même moyenne et même écart-type ; la droite de Henry montre où les points s’écartent. Cliquez sur l’histogramme pour ajouter des valeurs ou déplacez le curseur Point extrême pour en ajouter une automatiquement. La courbe du bas montre à quelles positions chaque test rejette la normalité.
 Pourquoi tester la normalité ?
 Le test Z, le test de Student et les intervalles de confiance supposent des données (ou des moyennes) de loi normale. Le cours le rappelle : il faut vérifier cette hypothèse, au moins a posteriori. Le test de Jarque-Bera, celui du cours, compare deux formes de la distribution à celles de la loi normale : sa symétrie (S = 0) et son aplatissement (C = 0). Le labo le compare à deux tests très utilisés : Shapiro-Wilk et Kolmogorov-Smirnov.
 Les définitions
@@ -12401,7 +12401,7 @@ Jarque-Bera
 : simple à calculer à la main (S et C), il cible l’asymétrie et les queues ; sa p-value est asymptotique, donc fiable surtout pour les grands échantillons.
 Kolmogorov-Smirnov (Lilliefors)
 : il compare les fonctions de répartition ; il réagit surtout au centre de la distribution et peu aux queues : c’est le moins puissant des trois.
-Les échantillons du labo sont tirés au hasard (générateur reproductible) dans des lois choisies pour l’exemple ; « Nouveau tirage » change l’échantillon.
+Changer la forme conserve le même tirage de départ pour voir l’effet de chaque curseur. « Nouveau tirage » donne un nouvel échantillon.
 Exercices
 Les deux premiers sont des calculs à la main du cours (diapositive « Moments d’ordre 3 et 4 »), aucun sujet d’examen.
 Calcul à la main (exercice du cours).
@@ -12415,9 +12415,9 @@ S = +0,72 (queue à droite, due surtout au 18) et C = −0,0005 ≈ 0. JB = 16/6
 Un point suffit-il ?
 Partez de l’échantillon « Normale » de 100 valeurs et ajoutez le point extrême. À partir de combien d’écarts-types de la moyenne la normalité est-elle rejetée ?
 Voir la correction
-Lisez la courbe du bas : Jarque-Bera et Shapiro-Wilk deviennent significatifs dès 4,2 écarts-types, au-dessus comme en dessous de la moyenne (à 4,0 : JB = 3,6, p = 0,17 ; Shapiro-Wilk p = 0,060). Kolmogorov-Smirnov ne réagit presque pas : un point isolé change à peine l’écart maximal D entre les deux fonctions de répartition.
+Lisez la courbe du bas : Jarque-Bera et Shapiro-Wilk rejettent tous deux la normalité à +4,2 ou −4,2 écarts-types pour ce tirage (à +4,0 : JB = 3,6, p = 0,17 ; Shapiro-Wilk p = 0,060). Kolmogorov-Smirnov ne réagit presque pas : un point isolé change à peine l’écart maximal D entre les deux fonctions de répartition.
 L’effet de n.
-Choisissez « Asymétrique », réglez l’écart à la loi normale sur 0,3 et faites passer n de 30 à 300. Que deviennent JB et le verdict ?
+Choisissez « Asymétrique », réglez Asymétrie sur 0,3 et faites passer n de 30 à 300. Que deviennent JB et le verdict ?
 Voir la correction
 Avec 30 points, JB = 1,4 (p = 0,50) : les trois tests ne rejettent pas H₀, l’asymétrie passe inaperçue. Avec 300 points tirés de la même loi, JB = 40 (p < 0,0001) et les trois tests rejettent H₀. JB est proportionnel à n : avec beaucoup de données, un petit écart à la normalité devient détectable ; avec peu de données, ne pas rejeter ne prouve pas la normalité.
 Les tests sont-ils d’accord ?
@@ -14191,7 +14191,7 @@ of this site.
 URL: https://www.cyrilvoyant.com/tools/jarque-bera-test/
 
 Normality test online: Jarque-Bera, Shapiro-Wilk, Kolmogorov
-Normal or not? With 100 values drawn from a normal law, all three tests say “compatible” (Jarque-Bera p = 0.30, Shapiro-Wilk p = 0.24); a single point added 4.2 standard deviations from the mean is enough to reject normality.
+Normal or not? With 100 values drawn from a normal law, all three tests say “compatible” (Jarque-Bera p = 0.30, Shapiro-Wilk p = 0.24); one point 4.2 standard deviations above the mean makes Jarque-Bera and Shapiro-Wilk reject normality.
 You learn to read a histogram and a Q-Q plot, then to compare three normality tests, a condition of the Student t test and the z test.
 Course experiment; values are computed in the stated model and are not research results:
 the chapter and its slides
@@ -14204,7 +14204,7 @@ JavaScript is needed for the sliders. The explanations, formulas and exercises b
 Try and interpret
 The tested hypothesis is written at the top of the lab:
 H₀: the data follow a normal law
-. Choose a shape (normal, skewed, heavy tails, flat, two humps), set the departure from normality and the number of points n. The coloured banner gives the verdict in plain words: green if no test rejects H₀, red if all three reject it, orange if they disagree. The histogram takes the same colour and carries the normal curve with the same mean and standard deviation; the Q-Q plot shows where the points depart. Click on the histogram to add values, or place the extreme point and slide it: the bottom curve shows from where each test rejects normality.
+. Start with an example or combine the Asymmetry, Tails and Second peak sliders. Then choose the number of points n. The coloured banner gives the verdict in plain words: green if no test rejects H₀, red if all three reject it, orange if they disagree. The histogram takes the same colour and carries the normal curve with the same mean and standard deviation; the Q-Q plot shows where the points depart. Click on the histogram to add values or move the Extreme point slider to add one automatically. The bottom curve shows where each test rejects normality.
 Why test normality?
 The z test, the Student t test and confidence intervals assume data (or means) following a normal law. As the course recalls, this assumption must be checked, at least a posteriori. The Jarque-Bera test, the course one, compares two features of the distribution with those of the normal law: its symmetry (S = 0) and its tail weight (C = 0). The lab compares it with two widely used tests: Shapiro-Wilk and Kolmogorov-Smirnov.
 Definitions
@@ -14390,7 +14390,7 @@ Jarque-Bera
 : easy to compute by hand (S and C), it targets asymmetry and tails; its p-value is asymptotic, so it is reliable mostly for large samples.
 Kolmogorov-Smirnov (Lilliefors)
 : it compares cumulative distributions; it reacts mostly to the centre of the distribution and little to the tails: the least powerful of the three.
-Lab samples are drawn at random (reproducible generator) from laws chosen for the example; “New draw” changes the sample.
+Changing the shape reuses the same underlying random draws so you can see the effect of each slider. “New draw” starts from a fresh sample.
 Exercises
 The first two are hand calculations from the course (slide “Third and fourth moments”), no exam paper.
 Hand calculation (course exercise).
@@ -14404,9 +14404,9 @@ S = +0.72 (right tail, mostly due to the 18) and C = −0.0005 ≈ 0. JB = 16/6 
 Is one point enough?
 Start from the “Normal” sample of 100 values and add the extreme point. From how many standard deviations away from the mean is normality rejected?
 Show the answer
-Read the bottom curve: Jarque-Bera and Shapiro-Wilk become significant from 4.2 standard deviations, above or below the mean (at 4.0: JB = 3.6, p = 0.17; Shapiro-Wilk p = 0.060). Kolmogorov-Smirnov barely reacts: one isolated point hardly changes the largest gap D between the two cumulative distributions.
+Read the bottom curve: Jarque-Bera and Shapiro-Wilk both reject at +4.2 or −4.2 standard deviations in this draw (at +4.0: JB = 3.6, p = 0.17; Shapiro-Wilk p = 0.060). Kolmogorov-Smirnov barely reacts: one isolated point hardly changes the largest gap D between the two cumulative distributions.
 The effect of n.
-Choose “Skewed”, set the departure from normality to 0.3 and raise n from 30 to 300. What happens to JB and to the verdict?
+Choose “Skewed”, set Asymmetry to 0.3 and raise n from 30 to 300. What happens to JB and to the verdict?
 Show the answer
 With 30 points, JB = 1.4 (p = 0.50): none of the three tests rejects H₀, the skewness goes unnoticed. With 300 points drawn from the same law, JB = 40 (p < 0.0001) and all three tests reject H₀. JB is proportional to n: with many data, a small departure from normality becomes detectable; with few data, not rejecting does not prove normality.
 Do the tests agree?
@@ -14747,3 +14747,11 @@ and offers a
 decision tree to choose a license
 for code and data.
 Examples: Webservice-Energy, 19 out of 20; deposit with a DOI and CSV file, 11.5 out of 20.
+
+## Published study / Étude publiée
+
+Cyril Voyant, Martin Leiva, Xavier Silvani, Gilles Notton, Luis Garcia-Gutierrez, Alan Julien, Gabriel Chesnoiu, Kamel Abdeladim, Thomas Carriere. How much model is enough for endogenous, edge-oriented PV power, solar irradiance and weather forecasting? Energy and AI 26 (2026), 100990. https://doi.org/10.1016/j.egyai.2026.100990
+Frugal forecasting at the edge: a 53-parameter model is often enough
+https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/
+Frugalité et edge : un modèle de 53 paramètres suffit souvent pour prévoir
+https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/

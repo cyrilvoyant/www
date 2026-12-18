@@ -573,10 +573,24 @@
     }
     return out;
   }
+  // A single slider reproduces its legacy preset. Mix in the uniform draw before
+  // applying skew so the skew control can still work at the shortest tails setting.
+  function jbShape(asymmetry, tails, secondPeak, n, seed) {
+    var d = draws(seed), out = [], g = 1.2 * asymmetry, separation = 0.95 * secondPeak;
+    for (var i = 0; i < n; i++) {
+      var z = d.z[i];
+      var base = tails < 0 ? (1 + tails) * z - tails * (2 * d.u[i] - 1) * Math.sqrt(3) : z;
+      var t = g ? (Math.exp(g * base) - 1) / g : base;
+      if (tails > 0) t *= Math.exp(0.35 * tails * z * z / 2);
+      if (separation > 0) t = d.s[i] * separation + t * Math.sqrt(1 - separation * separation);
+      out.push(+(50 + 10 * t).toFixed(10));
+    }
+    return out;
+  }
   function normality(x) { return { jb: jbStats(x), sw: shapiro(x), lf: lilliefors(x) }; }
 
   LABS.jb = function (lab) {
-    var shape = 'normal', seed = 1, added = [], ALPHA = 0.05;
+    var seed = 1, added = [], ALPHA = 0.05;
     var GREEN = '#2e8b57', AMBER = '#c77c11', RED = '#c0392b', FILL = { ok: '#a9d8bd', mid: '#f3d08f', no: '#f2aaa0' };
     lab.appendChild(h('div', { 'class': 'bl-key bl-h0' }, T(
       '<p><b>Hypothèse nulle H₀ : les données suivent une loi normale.</b> Hypothèse alternative H₁ : elles ne suivent pas une loi normale.<br>Règle : on rejette H₀ (« pas normale ») si la p-value est inférieure à α = 5 %. Sinon, les données sont dites <i>compatibles</i> avec la loi normale.</p>',
@@ -584,8 +598,11 @@
     var mark = presets(lab, [['normal', T('Normale', 'Normal')], ['skew', T('Asymétrique (queue à droite)', 'Skewed (right tail)')], ['tails', T('Queues épaisses', 'Heavy tails')], ['flat', T('Plate (uniforme)', 'Flat (uniform)')], ['bimodal', T('Deux bosses', 'Two humps')]], preset);
     var ctl = block(lab, 'st-controls');
     var nn = slider(ctl, T('Nombre de points n', 'Number of points n'), 10, 1000, 1, 100, upd);
-    var kk = slider(ctl, T('Écart à la loi normale (0 = aucun)', 'Departure from normality (0 = none)'), 0, 1, 0.05, 0, upd);
-    var ov = slider(ctl, T('Point extrême, en écarts-types de la moyenne', 'Extreme point, in standard deviations from the mean'), -8, 8, 0.1, 4, upd);
+    var custom = function () { mark(''); upd(); };
+    var ka = slider(ctl, T('Asymétrie (− gauche, + droite)', 'Asymmetry (− left, + right)'), -1, 1, 0.05, 0, custom);
+    var kb = slider(ctl, T('Queues de distribution (− courtes, + épaisses)', 'Tails (− short, + heavy)'), -1, 1, 0.05, 0, custom);
+    var kc = slider(ctl, T('Second pic (0 = aucun)', 'Second peak (0 = none)'), 0, 1, 0.05, 0, custom);
+    var ov = slider(ctl, T('Point extrême, en écarts-types de la moyenne', 'Extreme point, in standard deviations from the mean'), -8, 8, 0.1, 4, function () { add.checked = true; upd(); });
     var row = block(lab, 'bl-checks');
     var add = check(row, T('Ajouter le point extrême (orange)', 'Add the extreme point (orange)'), false, upd);
     var bNew = h('button', { type: 'button', 'class': 'bl-btn' }, T('Nouveau tirage', 'New draw')); row.appendChild(bNew);
@@ -601,6 +618,10 @@
     lab.appendChild(h('p', { 'class': 'st-note' }, T('Cliquez sur l’histogramme pour ajouter un point à cet endroit. Sur le second graphique, la droite de Henry : si les données sont normales, les points suivent la droite.', 'Click on the histogram to add a point there. On the second chart, the normal Q-Q plot: if the data are normal, the points follow the line.')));
     lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Trois tests de normalité, côte à côte', 'Three normality tests, side by side')));
     var cmp = h('div', { 'class': 'bl-tablewrap' }); lab.appendChild(cmp);
+    var readingId = 'bl-verdict-help-' + (++uid);
+    lab.appendChild(h('p', { 'class': 'st-reading', id: readingId }, T(
+      'Ici, « normale » signifie que les données sont compatibles avec une loi normale selon ce test au seuil de 5 %.',
+      'Here, “normal” means the data are compatible with a normal distribution in this test at the 5% level.')));
     lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Le test de Jarque-Bera en détail', 'The Jarque-Bera test in detail')));
     var met = block(lab, 'st-metrics');
     var parts = h('div', { 'class': 'bl-var' }); lab.appendChild(parts);
@@ -618,16 +639,18 @@
       added.push(+view.inv(pt.x).toFixed(2)); upd();
     });
     function preset(k) {
-      shape = k; added = []; add.checked = false; seed = 1;
-      kk.set({ normal: 0, skew: 0.6, tails: 0.6, flat: 1, bimodal: 0.9 }[k]); nn.set(100); mark(k); upd();
+      added = []; add.checked = false; seed = 1; ov.set(4);
+      var P = { normal: [0, 0, 0], skew: [0.6, 0, 0], tails: [0, 0.6, 0], flat: [0, -1, 0], bimodal: [0, 0, 0.9] }[k];
+      ka.set(P[0]); kb.set(P[1]); kc.set(P[2]); nn.set(100); mark(k); upd();
     }
     function state(R) {
       var rej = [R.jb.p < ALPHA, R.sw.p < ALPHA, R.lf.p !== null && R.lf.p < ALPHA], c = rej.filter(Boolean).length;
       return { c: c, key: c === 0 ? 'ok' : c === 3 ? 'no' : 'mid', rej: rej };
     }
+    function plain(r) { return r ? '<span class="bl-chip is-no">' + T('pas normale', 'not normal') + '</span>' : '<span class="bl-chip is-ok">' + T('normale', 'normal') + '</span>'; }
     function chip(r) { return r ? '<span class="bl-chip is-no">' + T('rejette H₀', 'rejects H₀') + '</span>' : '<span class="bl-chip is-ok">' + T('ne rejette pas H₀', 'does not reject H₀') + '</span>'; }
     function upd() {
-      var n = nn.get(), x0 = jbSample(shape, kk.get(), n, seed), m0 = mean(x0), s0 = sd(x0), x = x0.concat(added), ext = null;
+      var n = nn.get(), x0 = jbShape(ka.get(), kb.get(), kc.get(), n, seed), m0 = mean(x0), s0 = sd(x0), x = x0.concat(added), ext = null;
       if (add.checked) { ext = +(m0 + ov.get() * s0).toFixed(10); x.push(ext); }
       var R = normality(x), r = R.jb, st = state(R), col = st.key === 'ok' ? GREEN : st.key === 'no' ? RED : AMBER;
       // banner
@@ -663,11 +686,22 @@
       });
       qq.innerHTML = q;
       // comparison table
+      var labels = [T('Test', 'Test'), T('Ce qu’il compare', 'What it compares'), T('Statistique', 'Statistic'), 'p', T('Verdict à 5 %', 'Verdict at 5%'), T('En clair', 'In plain words')];
       var lf = R.lf;
-      cmp.innerHTML = '<table class="bl-cmp"><thead><tr><th>' + T('Test', 'Test') + '</th><th>' + T('Ce qu’il compare', 'What it compares') + '</th><th>' + T('Statistique', 'Statistic') + '</th><th>p</th><th>' + T('Verdict à 5 %', 'Verdict at 5%') + '</th></tr></thead><tbody>' +
-        '<tr><td><b>Jarque-Bera</b></td><td>' + T('asymétrie S et aplatissement C', 'skewness S and kurtosis C') + '</td><td>JB = ' + fmt(r.JB, 2) + '</td><td>' + fp(r.p) + '</td><td>' + chip(st.rej[0]) + '</td></tr>' +
-        '<tr><td><b>Shapiro-Wilk</b></td><td>' + T('valeurs triées et quantiles normaux (droite de Henry)', 'sorted values and normal quantiles (Q-Q line)') + '</td><td>W = ' + fmt(R.sw.W, 4) + '</td><td>' + fp(R.sw.p) + '</td><td>' + chip(st.rej[1]) + '</td></tr>' +
-        '<tr><td><b>Kolmogorov-Smirnov</b> <small>(Lilliefors)</small></td><td>' + T('plus grand écart entre la fonction de répartition observée et la normale', 'largest gap between the observed and normal cumulative distributions') + '</td><td>D = ' + fmt(lf.D, 3) + '<small> (' + T('seuil ', 'cutoff ') + fmt(lf.crit, 3) + ')</small></td><td>' + (lf.p === null ? '&gt; ' + fmt(0.1, 2) : fp(lf.p)) + '</td><td>' + chip(st.rej[2]) + '</td></tr></tbody></table>';
+      var tests = [
+        ['Jarque-Bera', T('asymétrie S et aplatissement C', 'skewness S and kurtosis C'), 'JB = ' + fmt(r.JB, 2), fp(r.p)],
+        ['Shapiro-Wilk', T('valeurs triées et quantiles normaux (droite de Henry)', 'sorted values and normal quantiles (Q-Q line)'), 'W = ' + fmt(R.sw.W, 4), fp(R.sw.p)],
+        ['Kolmogorov-Smirnov <small>(Lilliefors)</small>', T('plus grand écart entre les répartitions observée et normale', 'largest gap between the observed and normal cumulative distributions'), 'D = ' + fmt(lf.D, 3) + '<small> (' + T('seuil ', 'cutoff ') + fmt(lf.crit, 3) + ')</small>', lf.p === null ? '&gt; ' + fmt(0.1, 2) : fp(lf.p)]
+      ];
+      var header = labels.map(function (label) { return '<th scope="col" role="columnheader">' + label + '</th>'; }).join('');
+      var body = tests.map(function (test, i) {
+        var cells = test.slice(1).concat(chip(st.rej[i]), plain(st.rej[i])).map(function (value, j) {
+          return '<td role="cell" data-label="' + labels[j + 1] + '">' + value + '</td>';
+        }).join('');
+        return '<tr role="row"><th scope="row" role="rowheader">' + test[0] + '</th>' + cells + '</tr>';
+      }).join('');
+      cmp.innerHTML = '<table class="bl-cmp" role="table" aria-describedby="' + readingId + '"><thead role="rowgroup"><tr role="row">' + header +
+        '</tr></thead><tbody role="rowgroup">' + body + '</tbody></table>';
       // Jarque-Bera detail
       metrics(met, [['n', r.n + ''], [T('Moyenne x̄', 'Mean x̄'), fmt(r.m, 2)], [T('Écart-type s', 'Standard deviation s'), fmt(r.s, 3), T('dénominateur n − 1', 'denominator n − 1')],
         [T('Asymétrie S', 'Skewness S'), fmt(r.S, 3), T('S > 0 : queue à droite', 'S > 0: right tail')], [T('Excès d’aplatissement C', 'Excess kurtosis C'), fmt(r.C, 3), T('C > 0 : queues épaisses', 'C > 0: heavy tails')], ['JB', fmt(r.JB, 3), T('seuil 5,99', 'threshold 5.99')], ['p-value', fp(r.p)]]);
@@ -731,5 +765,5 @@
       navigator.clipboard.writeText(pre.textContent).then(function () { var t = b.textContent; b.textContent = T('Copié', 'Copied'); setTimeout(function () { b.textContent = t; }, 1500); }, function () {});
     });
   });
-  window.BiostatLabs = { normSf: normSf, tP2: tP2, chi2Sf: chi2Sf, chi2Crit: chi2Crit, tCrit: tCrit, zCrit: zCrit, normInv: normInv, ttest2: ttest2, regress: regress, chi2table: chi2table, jbStats: jbStats, shapiro: shapiro, lilliefors: lilliefors, jbSample: jbSample };
+  window.BiostatLabs = { normSf: normSf, tP2: tP2, chi2Sf: chi2Sf, chi2Crit: chi2Crit, tCrit: tCrit, zCrit: zCrit, normInv: normInv, ttest2: ttest2, regress: regress, chi2table: chi2table, jbStats: jbStats, shapiro: shapiro, lilliefors: lilliefors, jbSample: jbSample, jbShape: jbShape };
 })();

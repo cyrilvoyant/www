@@ -57,6 +57,17 @@
 .bl-cmp { width:100%; border-collapse:collapse; font-size:.92rem; }
 .bl-cmp th, .bl-cmp td { padding:8px 10px; border-bottom:1px solid #d3e0e7; text-align:left; vertical-align:middle; }
 .bl-cmp th { font-size:.82rem; text-transform:uppercase; letter-spacing:.03em; color:#5a7180; }
+
+/* Keep each test, its p-value and both verdicts visible together on narrow screens. */
+.bl-cmp tbody th { color:inherit; font-size:inherit; font-weight:700; letter-spacing:normal; text-transform:none; }
+@media(max-width:660px) {
+  .bl-cmp, .bl-cmp tbody { display:block; }
+  .bl-cmp thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .bl-cmp tbody tr { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:12px; padding:10px 0; border-bottom:1px solid #d3e0e7; }
+  .bl-cmp tbody th, .bl-cmp td:nth-child(2) { grid-column:1/-1; }
+  .bl-cmp tbody th, .bl-cmp td { padding:3px 0; border:0; }
+  .bl-cmp td:nth-child(n+3)::before { content:attr(data-label); display:block; font-size:.8rem; color:#5a7180; }
+}
 .bl-chip { display:inline-block; padding:3px 10px; border-radius:100px; font-size:.82rem; font-weight:600; white-space:nowrap; }
 .bl-chip.is-ok { background:#dff1e6; color:#1f6b41; } .bl-chip.is-no { background:#f9dcd8; color:#9b2c20; }
 /* Variance decomposition (regression lab), same design as the stats-tools R² tool */
