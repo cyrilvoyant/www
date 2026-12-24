@@ -17,8 +17,8 @@
   "en": "Interactive t-test: means, variability and p-values"
  },
  "computes": {
-  "fr": "Comparer deux traitements avec le test classique à variance commune : écart, statistique t, degrés de liberté (ddl) et zones de rejet.",
-  "en": "Compare two treatments with the classic pooled t-test: difference, t statistic, degrees of freedom (df) and rejection regions."
+  "fr": "Comparer deux traitements avec le test de Student, version de Welch : écart, statistique t, degrés de liberté (ddl) et zones de rejet.",
+  "en": "Compare two treatments with the Student t-test, Welch version: difference, t statistic, degrees of freedom (df) and rejection regions."
  },
  "summary": {
   "fr": "Un écart de 6 mmHg (millimètres de mercure, unité de pression artérielle) entre deux traitements donne p ≈ 0,18 avec 4 patients par groupe, et p ≈ 0,014 avec 12, à moyennes et écarts-types (dispersions) inchangés (exemple construit). Ici p est la p-value : la probabilité d’un écart au moins aussi grand si les deux…",
@@ -363,13 +363,13 @@
  "outputs_en_page": null,
  "formulas": [
   {
-   "text": "t = Δ/(s_psqrt(1/n_1 + 1/n_2))"
+   "text": "SE = sqrt(s_1^2/n_1 + s_2^2/n_2)"
   },
   {
-   "text": "s_p^2 = ((n_1 − 1)s_1^2 + (n_2 − 1)s_2^2)/(n_1 + n_2 − 2)"
+   "text": "t = Δ/SE"
   },
   {
-   "text": "ν = n_1 + n_2 − 2"
+   "text": "ν = (s_1^2/n_1 + s_2^2/n_2)^2/((s_1^2/n_1)^2/(n_1 − 1) + (s_2^2/n_2)^2/(n_2 − 1))"
   }
  ],
  "definitions": [
@@ -388,10 +388,10 @@
    }
   },
   {
-   "term": "s₁, s₂, sₚ",
+   "term": "s₁, s₂",
    "meaning": {
-    "fr": "Les écarts-types de chaque groupe et leur estimation commune. Voir l’écart-type dans la loi normale.",
-    "en": "The standard deviation of each group and their pooled estimate. See the standard deviation in the normal distribution."
+    "fr": "Les écarts-types de chaque groupe, non supposés égaux (test de Welch). Voir l’écart-type dans la loi normale.",
+    "en": "The standard deviation of each group, not assumed equal (Welch test). See the standard deviation in the normal distribution."
    }
   },
   {
@@ -404,8 +404,8 @@
   {
    "term": "ν",
    "meaning": {
-    "fr": "Le nombre de degrés de liberté : ici n₁ + n₂ − 2.",
-    "en": "The degrees of freedom: here n₁ + n₂ − 2."
+    "fr": "Le nombre de degrés de liberté, donné par la formule de Welch-Satterthwaite (entre n − 1 et 2n − 2 ici).",
+    "en": "The degrees of freedom, given by the Welch-Satterthwaite formula (between n − 1 and 2n − 2 here)."
    }
   },
   {
@@ -425,10 +425,10 @@
  ],
  "assumptions": {
   "fr": [
-   "Test bilatéral à variance commune pour deux groupes indépendants de même effectif : normalité et variances homogènes à vérifier. Mesures appariées : un autre test. Les points dessinés sont construits à partir des résumés saisis."
+   "Test de Welch bilatéral pour deux groupes indépendants de même effectif : normalité à vérifier ; les variances peuvent différer, sans test F de Fisher préalable. Mesures appariées : un autre test. Les points dessinés sont construits à partir des résumés saisis."
   ],
   "en": [
-   "Two-sided pooled-variance test for two independent groups of equal size: check normality and equal variances. Paired measurements need another test. Displayed points are constructed from the entered summaries."
+   "Two-sided Welch test for two independent groups of equal size: check normality; the variances may differ, with no prior Fisher F test. Paired measurements need another test. Displayed points are constructed from the entered summaries."
   ]
  },
  "source": {

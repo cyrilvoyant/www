@@ -508,7 +508,7 @@
   {
    "term": "nRMSE, nMAE",
    "meaning": {
-    "fr": "L'erreur quadratique et l'erreur absolue moyennes, rapportées à la moyenne du signal.",
+    "fr": "La racine de l’erreur quadratique moyenne et l’erreur absolue moyenne, divisées par la moyenne du signal.",
     "en": "The root mean squared error and the mean absolute error, divided by the mean of the signal."
    }
   },

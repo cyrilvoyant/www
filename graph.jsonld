@@ -5744,7 +5744,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/animations/test-student/#page",
       "url": "https://www.cyrilvoyant.com/fr/animations/test-student/",
       "name": "Test de Student interactif : deux moyennes, dispersion et p-value",
-      "description": "Même écart, même dispersion, plus de patients : la p-value change. Test de Student à variance commune pour deux traitements, au seuil de 5 %.",
+      "description": "Même écart, même dispersion, plus de patients : la p-value change. Test de Student, version de Welch, pour deux traitements, au seuil de 5 %.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -5838,7 +5838,7 @@
       "educationalLevel": "Enseignement supérieur",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.cyrilvoyant.com/fr/animations/test-student/",
-      "description": "Même écart, même dispersion, plus de patients : la p-value change. Test de Student à variance commune pour deux traitements, au seuil de 5 %.",
+      "description": "Même écart, même dispersion, plus de patients : la p-value change. Test de Student, version de Welch, pour deux traitements, au seuil de 5 %.",
       "mainEntityOfPage": {
         "@id": "https://www.cyrilvoyant.com/fr/animations/test-student/#page"
       },
@@ -5959,7 +5959,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Apprendre frugalement",
-          "description": "Les relations utiles sont mal connues, mais des données existent. On commence par l'outil le plus léger qui suffit, par exemple une ELM (machine à apprentissage extrême : un petit réseau de neurones dont seuls les poids de sortie sont ajustés).",
+          "description": "Les relations utiles sont mal connues, mais des données existent. On commence par l'outil le plus léger qui suffit, par exemple un ELM (machine à apprentissage extrême : un petit réseau de neurones dont seuls les poids de sortie sont ajustés).",
           "url": "https://www.cyrilvoyant.com/fr/actualites/why-extreme-learning-machines/"
         },
         {
@@ -6725,7 +6725,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/cours/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/cours/",
       "name": "Cours : transferts thermiques, refroidissement et congélation des aliments",
-      "description": "Concepts fondamentaux, conduction, convection, nombre de Biot, propriétés thermiques des aliments, puissance frigorifique…",
+      "description": "Bases de thermique des aliments : conduction, convection, nombre de Biot, propriétés thermiques, puissance frigorifique, eau à congeler, bilan énergétique.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -7136,7 +7136,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/biostatistique/correlation-regression/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/biostatistique/correlation-regression/",
       "name": "Chapitre 3 : corrélation, régression linéaire et tests du χ²",
-      "description": "La covariance et la corrélation de Pearson, la droite de régression et le coefficient de détermination, la significativité de r…",
+      "description": "Covariance et corrélation de Pearson, droite de régression, coefficient de détermination, significativité de r, χ² d'ajustement et d'indépendance, exercices.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -7428,7 +7428,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/biostatistique/probabilites/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/biostatistique/probabilites/",
       "name": "Chapitre 1 : probabilités, probabilités conditionnelles, tableaux de contingence et courbes ROC",
-      "description": "Pourquoi la santé a besoin de statistique, le vocabulaire des probabilités, le dénombrement, les probabilités conditionnelles et l'approche bayésienne…",
+      "description": "Probabilités en santé : vocabulaire, dénombrement, probabilités conditionnelles, approche bayésienne, sensibilité, spécificité et courbes ROC.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -7556,7 +7556,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/biostatistique/statistiques-descriptives/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/biostatistique/statistiques-descriptives/",
       "name": "Chapitre 2 : statistique descriptive, loi normale et tests d'hypothèses",
-      "description": "Les échelles de mesure, les représentations graphiques, la tendance centrale et la dispersion, la loi normale et la table de l'écart réduit…",
+      "description": "Échelles de mesure, graphiques, tendance centrale et dispersion, loi normale et écart réduit, intervalles, hypothèses et comparaison de moyennes.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -7693,7 +7693,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/cours-prevision-solaire/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/cours-prevision-solaire/",
       "name": "Cours de prévision solaire : prévoir la ressource solaire intermittente",
-      "description": "Un cours de 59 diapositives sur la prévision de l'éclairement solaire à une heure, donné dans le projet de recherche appliquée UE14 du cursus ingénieur…",
+      "description": "Un cours de 59 diapositives sur la prévision de l'éclairement solaire à une heure, donné à Mines Paris – PSL dans le projet de recherche appliquée UE14.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -8057,7 +8057,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-frigorifiques/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-frigorifiques/",
       "name": "Chapitre 5 : les cycles frigorifiques",
-      "description": "Le cycle en quatre étapes, les états du fluide, le cycle sur le diagramme de Mollier, COP (coefficient de performance) et efficacité, froid industriel…",
+      "description": "Le cycle frigorifique en quatre étapes, les états du fluide, le diagramme de Mollier, le COP (coefficient de performance), les fluides et la réglementation.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -8572,7 +8572,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/gaz-parfaits-et-reels/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/gaz-parfaits-et-reels/",
       "name": "Chapitre 2 : gaz parfaits, gaz réels et diagrammes",
-      "description": "Le gaz parfait et ses limites, enthalpie et entropie, diagrammes de Clapeyron, entropique et de Mollier, lecture du diagramme P-h (pression-enthalpie)…",
+      "description": "Le gaz parfait et ses limites, enthalpie et entropie, diagrammes de Clapeyron, entropique et de Mollier, lecture du diagramme P-h du R134a, interpolation.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -9204,7 +9204,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed1-corrige/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed1-corrige/",
       "name": "Exercices dirigés 1 : les ondes électromagnétiques, corrigé",
-      "description": "Neuf exercices corrigés pas à pas sur les ondes électromagnétiques : énergie et longueur d'onde du photon, électron-volt, fréquence et période…",
+      "description": "Neuf exercices corrigés pas à pas sur les ondes électromagnétiques : énergie et longueur d'onde du photon, électron-volt, fréquence, période, énoncé en PDF.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -9619,7 +9619,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/enseignement/physique-pass/#page",
       "url": "https://www.cyrilvoyant.com/fr/enseignement/physique-pass/",
       "name": "Physique pour les études de santé : ondes électromagnétiques, rayons X et imagerie",
-      "description": "Physique PASS : un cours de 110 diapositives et 2 séances d'exercices corrigées (49 diapositives), Première année des études de santé (PASS)…",
+      "description": "Physique PASS : un cours de 110 diapositives et deux séances d'exercices corrigés (49 diapositives), pour la première année des études de santé.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -11180,7 +11180,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/lexique/#page",
       "url": "https://www.cyrilvoyant.com/fr/lexique/",
       "name": "Lexique : prévision, dose, physique et statistiques",
-      "description": "82 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "83 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -11224,7 +11224,7 @@
       "@type": "DefinedTermSet",
       "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts",
       "name": "Notions du site",
-      "description": "82 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "83 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "url": "https://www.cyrilvoyant.com/fr/lexique/",
       "inLanguage": "fr",
       "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -15962,7 +15962,7 @@
       "educationalLevel": "Enseignement supérieur",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.cyrilvoyant.com/fr/animations/test-student/",
-      "description": "Même écart, même dispersion, plus de patients : la p-value change. Test de Student à variance commune pour deux traitements, au seuil de 5 %.",
+      "description": "Même écart, même dispersion, plus de patients : la p-value change. Test de Student, version de Welch, pour deux traitements, au seuil de 5 %.",
       "mainEntityOfPage": {
         "@id": "https://www.cyrilvoyant.com/fr/animations/test-student/#page"
       },
@@ -18827,7 +18827,7 @@
       "@id": "https://www.cyrilvoyant.com/glossary/#page",
       "url": "https://www.cyrilvoyant.com/glossary/",
       "name": "Glossary: forecasting, dose, physics and statistics",
-      "description": "82 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "83 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -18871,7 +18871,7 @@
       "@type": "DefinedTermSet",
       "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts",
       "name": "Site concepts",
-      "description": "82 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "83 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "url": "https://www.cyrilvoyant.com/glossary/",
       "inLanguage": "en",
       "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -21600,7 +21600,7 @@
             "url": "https://www.cyrilvoyant.com/latest-publications-and-news/",
             "headline": "New Release: LQL-Equiv: Open‑Source Software for Biologically Equivalent Dose Calculation in Radiotherapy",
             "inLanguage": "en",
-            "abstract": "LQL‑Equiv is a free & open‑source software (GNU‑based) written in MATLAB and distributed as a standalone executable, developed by Cyril Voyant & Daniel Julian. It computes voxel‑wise Equivalent Dose in 2 Gy fractions (EQD₂) and Biologically Effective Dose (BED) using a Linear‑Quadratic‑Linear (LQL) model that explicitly accounts for fraction size, overall treatment time, and cellular repopulation effects, outperforming standard LQ-based calculators.",
+            "abstract": "LQL‑Equiv is free, open‑source software (MIT License) written in MATLAB and distributed as a standalone executable, developed by Cyril Voyant & Daniel Julian. It computes voxel‑wise Equivalent Dose in 2 Gy fractions (EQD₂) and Biologically Effective Dose (BED) using a Linear‑Quadratic‑Linear (LQL) model that explicitly accounts for fraction size, overall treatment time, and cellular repopulation effects, outperforming standard LQ-based calculators.",
             "author": {
               "@type": "Person",
               "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
@@ -22175,7 +22175,7 @@
       "@id": "https://www.cyrilvoyant.com/ontology/#page",
       "url": "https://www.cyrilvoyant.com/ontology/",
       "name": "Ontology: site concepts, URIs and machine-readable files",
-      "description": "88 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
+      "description": "89 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -22222,7 +22222,7 @@
       ],
       "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts",
       "name": "Site concepts",
-      "description": "88 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
+      "description": "89 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
       "url": "https://www.cyrilvoyant.com/ontology/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
@@ -22946,7 +22946,7 @@
       "@id": "https://www.cyrilvoyant.com/prevision-pv-reduction-dimension/#page",
       "url": "https://www.cyrilvoyant.com/prevision-pv-reduction-dimension/",
       "name": "Prévision PV : réduire la dimension",
-      "description": "Prévoir la puissance électrique directement à partir de son historique évite de reconstruire toute la chaîne rayonnement–panneaux–onduleur. Mais une journée de mesures n’est pas nécessairement une journée d’informations indépendantes : réduire la dimension, c’est la résumer par moins de valeurs…",
+      "description": "Prévoir la puissance électrique directement à partir de son historique évite de reconstruire toute la chaîne rayonnement–panneaux–onduleur. Mais une journée de mesures n’est pas nécessairement une journée d’informations indépendantes : réduire la dimension, c’est la résumer par moins de valeurs.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -26889,7 +26889,7 @@
       "@id": "https://www.cyrilvoyant.com/teaching/solar-forecasting-course/#page",
       "url": "https://www.cyrilvoyant.com/teaching/solar-forecasting-course/",
       "name": "Solar forecasting course: forecasting the intermittent solar resource",
-      "description": "A 59-slide course on forecasting solar irradiance one hour ahead, taught in the UE14 applied research project of the Mines Paris – PSL engineering…",
+      "description": "A 59-slide course on forecasting solar irradiance one hour ahead, taught at Mines Paris – PSL in the UE14 applied research project.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -29784,7 +29784,7 @@
       "@id": "https://www.cyrilvoyant.com/tools/student-t-test/#page",
       "url": "https://www.cyrilvoyant.com/tools/student-t-test/",
       "name": "Interactive t-test: means, variability and p-values",
-      "description": "Same difference, same variability, more patients: the p-value changes. Pooled-variance Student test for two treatments at the 5% level.",
+      "description": "Same difference, same variability, more patients: the p-value changes. Student t-test, Welch version, for two treatments at the 5% level.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -29878,7 +29878,7 @@
       "educationalLevel": "Higher education",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.cyrilvoyant.com/tools/student-t-test/",
-      "description": "Same difference, same variability, more patients: the p-value changes. Pooled-variance Student test for two treatments at the 5% level.",
+      "description": "Same difference, same variability, more patients: the p-value changes. Student t-test, Welch version, for two treatments at the 5% level.",
       "mainEntityOfPage": {
         "@id": "https://www.cyrilvoyant.com/tools/student-t-test/#page"
       },
@@ -32807,7 +32807,7 @@
       "url": "https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/",
       "headline": "Frugalité et edge : un modèle de 53 paramètres suffit souvent pour prévoir",
       "name": "Frugalité et edge : un modèle de 53 paramètres suffit souvent pour prévoir",
-      "description": "IA frugale en edge : Cyril Voyant et ses coauteurs montrent qu'un modèle linéaire de 53 paramètres prévoit la puissance PV et la météo sur le capteur presque aussi bien, ou mieux, qu'une ELM 500 fois plus grosse (Energy and AI, 2026).",
+      "description": "IA frugale en edge : Cyril Voyant et ses coauteurs montrent qu'un modèle linéaire de 53 paramètres prévoit la puissance PV et la météo sur le capteur presque aussi bien, ou mieux, qu'un ELM 500 fois plus gros (Energy and AI, 2026).",
       "inLanguage": "fr",
       "datePublished": "2026-12-18",
       "dateModified": "2026-12-24",
@@ -35092,7 +35092,7 @@
       "url": "https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/",
       "headline": "Radiotherapy: little agreement on the same cases",
       "name": "Radiotherapy: little agreement on the same cases",
-      "description": "Faced with the same radiotherapy cases, participants’ answers overlap by only 25.83 % on average. The LQ and LQL dose models compared.",
+      "description": "Faced with the same radiotherapy cases, participants’ answers overlap by only 25.83% on average. The LQ and LQL dose models compared.",
       "inLanguage": "en",
       "dateModified": "2026-12-24",
       "author": {

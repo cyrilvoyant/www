@@ -497,8 +497,8 @@
         "en": "Student test: two treatments, t and p-value"
       },
       "task": {
-        "fr": "Comparer deux traitements avec le test classique à variance commune : écart, statistique t, degrés de liberté (ddl) et zones de rejet.",
-        "en": "Compare two treatments with the classic pooled t-test: difference, t statistic, degrees of freedom (df) and rejection regions."
+        "fr": "Comparer deux traitements avec le test de Student, version de Welch : écart, statistique t, degrés de liberté (ddl) et zones de rejet.",
+        "en": "Compare two treatments with the Student t-test, Welch version: difference, t statistic, degrees of freedom (df) and rejection regions."
       },
       "url": {
         "fr": "https://www.cyrilvoyant.com/fr/animations/test-student/",

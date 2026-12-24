@@ -643,7 +643,7 @@ The five steps of the approach say how to decide; these levels say which calcula
 URL: https://www.cyrilvoyant.com/cite/
 Title: Cite and reuse our work: licenses and citation templates
 Language: en
-Description: Articles, software, courses, data and texts of this site: the license of each and how to cite it, with the affiliation to the O.I.E.
+Description: Articles, software, courses, data and texts of this site: the license of each and how to cite it, with the affiliation to the O.I.E. center, Mines Paris – PSL.
 
 Cite and reuse our work
 Everything published here may be reused. The only request: credit the authors and their laboratory, the O.I.E. center (Observation, Impacts, Energy) of Mines Paris – PSL, and link to the source.
@@ -3224,7 +3224,7 @@ Dépôt du cours (toutes les versions) · Cours de biostatistique (10.5281/zenod
 URL: https://www.cyrilvoyant.com/fr/animations/test-student/
 Title: Test de Student interactif : deux moyennes et p-value
 Language: fr
-Description: Même écart, même dispersion, plus de patients : la p-value change. Test de Student à variance commune pour deux traitements, au seuil de 5 %.
+Description: Même écart, même dispersion, plus de patients : la p-value change. Test de Student, version de Welch, pour deux traitements, au seuil de 5 %.
 
 Test de Student interactif : deux moyennes, dispersion et p-value
 Un écart de 6 mmHg (millimètres de mercure, unité de pression artérielle) entre deux traitements donne p ≈ 0,18 avec 4 patients par groupe, et p ≈ 0,014 avec 12, à moyennes et écarts-types (dispersions) inchangés (exemple construit). Ici p est la p-value : la probabilité d’un écart au moins aussi grand si les deux traitements avaient le même effet. Vous apprenez à comparer un écart à son incertitude, et non à lire une p-value seule.
@@ -3320,7 +3320,7 @@ Dépôt du cours (toutes les versions) · Cours de biostatistique (10.5281/zenod
 URL: https://www.cyrilvoyant.com/fr/approche/
 Title: Comprendre avant de calculer : ma démarche | Cyril Voyant
 Language: fr
-Description: La démarche de Cyril Voyant : partir du problème, utiliser directement les relations connues.
+Description: La démarche de Cyril Voyant : partir du problème, utiliser directement les relations connues, ajouter des données seulement là où le modèle ne suffit pas.
 
 Comprendre avant de calculer : ma démarche
 Je pars du problème à résoudre. Si les relations physiques ou mathématiques connues suffisent, je les utilise directement. Sinon, j'exploite les données pour compléter le modèle ou construire une prévision. Je ne retiens une méthode plus complexe que si son apport est démontré. L'IA (intelligence artificielle) est un outil possible ; la vérification et la responsabilité restent humaines.
@@ -3678,7 +3678,7 @@ note = {Consulté le [date]}
 URL: https://www.cyrilvoyant.com/fr/edition-scientifique-confiance/
 Title: Édition scientifique : vérifier données et code
 Language: fr
-Description: Trop d'articles, relecture gratuite, rétractations record, IA générative : ce qui existe (FAIR, OSTP, Conseil de l'UE, CoARA, AI Act.
+Description: Trop d'articles, relecture gratuite, rétractations record, IA générative : ce qui existe (FAIR, CoARA, AI Act) et ce qui manque, vérifier données et code.
 
 Édition scientifique : sans vérification, pas de confiance
 Comment rendre la vérification aussi visible que la publication ? Le nombre d'articles indexés a crû d'environ 47 % entre 2016 et 2022 [1], la relecture repose sur un travail gratuit, et l'Intelligence artificielle qui produit du texte, des images ou du code à partir d'une consigne. rend le texte plausible presque gratuit. La réponse n'est pas d'ajouter des revues : c'est de vérifier les données et le code de ce qui est publié, avec la même exigence que celle que l'Europe impose désormais aux systèmes d'IA.
@@ -4149,7 +4149,7 @@ Dépôt du cours (toutes les versions) · Bases de thermique (10.5281/zenodo.236
 URL: https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/cours/
 Title: Cours : transferts thermiques et congélation des aliments
 Language: fr
-Description: Concepts fondamentaux, conduction, convection, nombre de Biot, propriétés thermiques des aliments, puissance frigorifique…
+Description: Bases de thermique des aliments : conduction, convection, nombre de Biot, propriétés thermiques, puissance frigorifique, eau à congeler, bilan énergétique.
 
 Cours : transferts thermiques, refroidissement et congélation des aliments
 Concepts fondamentaux, conduction, convection, nombre de Biot, propriétés thermiques des aliments, puissance frigorifique, quantité d'eau à congeler et bilan énergétique.
@@ -4379,7 +4379,7 @@ Dépôt du cours (toutes les versions) · Cours de biostatistique (10.5281/zenod
 URL: https://www.cyrilvoyant.com/fr/enseignement/biostatistique/correlation-regression/
 Title: Corrélation et régression linéaire : cours de biostatistique
 Language: fr
-Description: La covariance et la corrélation de Pearson, la droite de régression et le coefficient de détermination, la significativité de r…
+Description: Covariance et corrélation de Pearson, droite de régression, coefficient de détermination, significativité de r, χ² d'ajustement et d'indépendance, exercices.
 
 Chapitre 3 : corrélation, régression linéaire et tests du χ²
 La covariance et la corrélation de Pearson, la droite de régression et le coefficient de détermination, la significativité de r, le χ² d'ajustement et le χ² d'indépendance, avec des exercices.
@@ -4478,7 +4478,7 @@ Dépôt du cours (toutes les versions) · Cours de biostatistique (10.5281/zenod
 URL: https://www.cyrilvoyant.com/fr/enseignement/biostatistique/probabilites/
 Title: Probabilités, contingence et courbes ROC | Cyril Voyant
 Language: fr
-Description: Pourquoi la santé a besoin de statistique, le vocabulaire des probabilités, le dénombrement, les probabilités conditionnelles et l'approche bayésienne…
+Description: Probabilités en santé : vocabulaire, dénombrement, probabilités conditionnelles, approche bayésienne, sensibilité, spécificité et courbes ROC.
 
 Chapitre 1 : probabilités, probabilités conditionnelles, tableaux de contingence et courbes ROC
 Pourquoi la santé a besoin de statistique, le vocabulaire des probabilités, le dénombrement, les probabilités conditionnelles et l'approche bayésienne, les tableaux de contingence, la sensibilité, la spécificité et les courbes ROC.
@@ -4568,7 +4568,7 @@ Dépôt du cours (toutes les versions) · Cours de biostatistique (10.5281/zenod
 URL: https://www.cyrilvoyant.com/fr/enseignement/biostatistique/statistiques-descriptives/
 Title: Statistique descriptive, loi normale et tests | Cyril Voyant
 Language: fr
-Description: Les échelles de mesure, les représentations graphiques, la tendance centrale et la dispersion, la loi normale et la table de l'écart réduit…
+Description: Échelles de mesure, graphiques, tendance centrale et dispersion, loi normale et écart réduit, intervalles, hypothèses et comparaison de moyennes.
 
 Chapitre 2 : statistique descriptive, loi normale et tests d'hypothèses
 Les échelles de mesure, les représentations graphiques, la tendance centrale et la dispersion, la loi normale et la table de l'écart réduit, les intervalles, les hypothèses et le test de comparaison de moyennes.
@@ -4592,7 +4592,7 @@ Test d'hypothèses : l'hypothèse nulle H₀ (pas d'effet) face à l'alternative
 Deux échantillons indépendants, de moyennes x̄1 et x̄2, d’écarts-types s1 et s2, d’effectifs n1 et n2 : t = (x̄1 − x̄2)/√(s1²/n1 + s2²/n2) est la statistique de Welch, avec degrés de liberté (ddl) approchés de Welch-Satterthwaite. Le test apparié porte sur les différences ; le Student à variances égales utilise une variance commune.
 Ouvrir cette expérience sur sa page dédiée
 Tester une différence et lire son incertitude
-Test de Student à variance commune pour deux traitements. Lisez ensemble l’écart entre les moyennes, la statistique t (cet écart rapporté à son incertitude), les degrés de liberté (ddl), la p-value et les zones de rejet. Ouvrir cette expérience sur sa propre page.
+Test de Student, version de Welch, pour deux traitements. Lisez ensemble l’écart entre les moyennes, la statistique t (cet écart rapporté à son incertitude), les degrés de liberté (ddl), la p-value et les zones de rejet. Ouvrir cette expérience sur sa propre page.
 Ces expériences prolongent les notions du cours de biostatistique, sans ajouter une nouvelle méthode. Contrôle des formules Student : NIST.
 Télécharger le chapitre (PDF, 8,2 Mo)
 Les mots du chapitre
@@ -4661,7 +4661,7 @@ Dépôt du cours (toutes les versions) · Cours de biostatistique (10.5281/zenod
 URL: https://www.cyrilvoyant.com/fr/enseignement/cours-prevision-solaire/
 Title: Cours de prévision solaire : la ressource intermittente
 Language: fr
-Description: Un cours de 59 diapositives sur la prévision de l'éclairement solaire à une heure, donné dans le projet de recherche appliquée UE14 du cursus ingénieur…
+Description: Un cours de 59 diapositives sur la prévision de l'éclairement solaire à une heure, donné à Mines Paris – PSL dans le projet de recherche appliquée UE14.
 
 Cours de prévision solaire : prévoir la ressource solaire intermittente
 Toutes les diapositives du cours, avec leur texte, dans l'ordre où il est enseigné. Les flèches du clavier (← →) passent d'une diapositive à l'autre. Sur téléphone, faites défiler ou utilisez le plan du cours.
@@ -5571,7 +5571,7 @@ Dépôt du cours (toutes les versions) · Physique industrielle (10.5281/zenodo.
 URL: https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-frigorifiques/
 Title: Chapitre 5 : les cycles frigorifiques | Cyril Voyant
 Language: fr
-Description: Le cycle en quatre étapes, les états du fluide, le cycle sur le diagramme de Mollier, COP (coefficient de performance) et efficacité, froid industriel…
+Description: Le cycle frigorifique en quatre étapes, les états du fluide, le diagramme de Mollier, le COP (coefficient de performance), les fluides et la réglementation.
 
 Chapitre 5 : les cycles frigorifiques
 Le cycle en quatre étapes, les états du fluide, le cycle sur le diagramme de Mollier, COP (coefficient de performance) et efficacité, froid industriel, fluides frigorigènes et réglementation.
@@ -5823,7 +5823,7 @@ Dépôt du cours (toutes les versions) · Physique industrielle (10.5281/zenodo.
 URL: https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/gaz-parfaits-et-reels/
 Title: Chapitre 2 : gaz parfaits, gaz réels et diagrammes
 Language: fr
-Description: Le gaz parfait et ses limites, enthalpie et entropie, diagrammes de Clapeyron, entropique et de Mollier, lecture du diagramme P-h (pression-enthalpie)…
+Description: Le gaz parfait et ses limites, enthalpie et entropie, diagrammes de Clapeyron, entropique et de Mollier, lecture du diagramme P-h du R134a, interpolation.
 
 Chapitre 2 : gaz parfaits, gaz réels et diagrammes
 Le gaz parfait et ses limites, enthalpie et entropie, diagrammes de Clapeyron, entropique et de Mollier, lecture du diagramme P-h (pression-enthalpie) du R134a (un fluide frigorigène), interpolation.
@@ -6145,7 +6145,7 @@ Dépôt du cours (toutes les versions) · Physique industrielle (10.5281/zenodo.
 URL: https://www.cyrilvoyant.com/fr/enseignement/physique-pass/
 Title: Physique PASS : ondes, rayons X et imagerie médicale
 Language: fr
-Description: Physique PASS : un cours de 110 diapositives et 2 séances d'exercices corrigées (49 diapositives), Première année des études de santé (PASS)…
+Description: Physique PASS : un cours de 110 diapositives et deux séances d'exercices corrigés (49 diapositives), pour la première année des études de santé.
 
 Physique pour les études de santé : ondes électromagnétiques, rayons X et imagerie
 L'énergie du photon (le grain élémentaire de lumière ou de rayons X) fait le contraste d'une radiographie : ce cours explique pourquoi. Les bases physiques de l'imagerie médicale : la nature des ondes électromagnétiques et du photon, les niveaux d'énergie de l'atome, l'absorption, l'émission et la spectroscopie (jusqu'à l'oxymétrie de pouls, la mesure de l'oxygène du sang par l'absorption de la lumière), la production des rayons X, leurs interactions avec la matière et l'atténuation, puis la radiologie et le scanner. Avec deux séances d'exercices dirigés corrigées.
@@ -6263,7 +6263,7 @@ Dépôt du cours (toutes les versions) · Physique pour les études de santé (1
 URL: https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed1-corrige/
 Title: Exercices dirigés 1 : les ondes électromagnétiques, corrigé
 Language: fr
-Description: Neuf exercices corrigés pas à pas sur les ondes électromagnétiques : énergie et longueur d'onde du photon, électron-volt, fréquence et période…
+Description: Neuf exercices corrigés pas à pas sur les ondes électromagnétiques : énergie et longueur d'onde du photon, électron-volt, fréquence, période, énoncé en PDF.
 
 Exercices dirigés 1 : les ondes électromagnétiques, corrigé
 Neuf exercices corrigés pas à pas sur les ondes électromagnétiques : énergie et longueur d'onde du photon, électron-volt, fréquence et période, onde sinusoïdale, avec l'énoncé en PDF.
@@ -6663,7 +6663,7 @@ Dépôt du cours (toutes les versions) · Physique pour les études de santé (1
 URL: https://www.cyrilvoyant.com/fr/excellence-rtvacos/
 Title: RTVACOS : l'arbre de l'excellence scientifique
 Language: fr
-Description: Un miroir interactif du cadre RTVACOS : quatre fondations (rigueur, transparence, visibilité, adoption) comme racines.
+Description: Un miroir interactif du cadre RTVACOS : quatre fondations (rigueur, transparence, visibilité, adoption) comme racines, trois amplificateurs comme branches.
 
 L'arbre RTVACOS : où votre travail peut-il casser ?
 Une recherche n'a d'effet que si elle est trouvée, jugée crédible et réutilisée. Le cadre RTVACOS (sigle de sept critères, détaillés juste en dessous) la décrit comme un système multiplicatif : quatre fondations, dont une seule faiblesse fait chuter l'ensemble, et trois amplificateurs (collaboration, diffusion, pertinence sociétale), qui démultiplient une base solide sans jamais la remplacer.
@@ -7363,7 +7363,7 @@ Déplacer un point aberrant et voir le coefficient de corrélation r, la droite 
 Ouvrir cet outil →
 Outil de cours · Français et anglais
 Test de Student : deux traitements, t et p-value
-Comparer deux traitements avec le test classique à variance commune : écart, statistique t, degrés de liberté (ddl) et zones de rejet.
+Comparer deux traitements avec le test de Student, version de Welch : écart, statistique t, degrés de liberté (ddl) et zones de rejet.
 Ouvrir cet outil →
 Outil de cours · Français et anglais
 Significativité et R² : quelle variation explique la droite ?
@@ -8904,7 +8904,7 @@ Logiciel archivé BLEND and CLIPER: persistence operators for cyclostationary en
 URL: https://www.cyrilvoyant.com/fr/recits/satellite-irradiance/
 Title: Prévision satellite : une maille ou tout le champ ?
 Language: fr
-Description: Un satellite voit l'éclairement de toute une région, heure par heure. La tentation est de donner toute la carte au modèle de prévision.
+Description: Un satellite voit toute une région. Faut-il donner toute la carte au modèle ? Ici, un ELM qui ne lit que sa propre maille a l'erreur la plus faible.
 
 Prévision satellite de l'éclairement : une maille, un voisinage ou tout le champ
 Un satellite voit l'éclairement de toute une région, heure par heure. La tentation est de donner toute la carte au modèle de prévision. Garder le même modèle et ne changer que ce qu'il lit montre ce que la carte apporte vraiment.
@@ -8970,7 +8970,7 @@ Logiciel archivé Per-cell, spatial and compressed forecasters of satellite sola
 URL: https://www.cyrilvoyant.com/fr/recits/thyroid-radioiodine/
 Title: Thyroïde et iode radioactif : le modèle d'abord
 Language: fr
-Description: Combien de séances d'iode radioactif, à quel intervalle, avec quelle activité ? Un modèle intelligible de trois équations explore ces questions avant de.
+Description: Combien de séances d'iode radioactif, à quel intervalle, avec quelle activité ? Un modèle de recherche à trois équations explore ces questions.
 
 Cancer de la thyroïde et iode radioactif : le modèle d'abord, n'apprendre que ce qui manque
 Combien de séances d'iode radioactif, à quel intervalle, avec quelle activité ? Un modèle intelligible de trois équations explore ces questions avant de traiter un patient. L'apprentissage ne sera ajouté que là où le modèle ne suffit pas.
@@ -9041,7 +9041,7 @@ Logiciel archivé RAIR-Sim: compartmental simulator of radioactive iodine therap
 URL: https://www.cyrilvoyant.com/fr/recits/tunnel-load-simulator/
 Title: Simuler la consommation électrique des tunnels routiers
 Language: fr
-Description: L'exploitant d'un tunnel dispose rarement de mesures détaillées de sa consommation, surtout au stade de la conception.
+Description: Simuler la demande électrique d'un tunnel routier avant toute mesure : éclairage, ventilation, auxiliaires, tirages Monte-Carlo, avec les limites.
 
 Simuler ce que l'on ne peut pas encore mesurer : la consommation électrique des tunnels routiers
 L'exploitant d'un tunnel dispose rarement de mesures détaillées de sa consommation, surtout au stade de la conception. Le Tunnel Load Simulator construit la demande à partir de ce que l'on sait du tunnel, dit à quel point elle est incertaine et en énonce les limites.
@@ -10576,7 +10576,7 @@ note = {Accessed [date]}
 URL: https://www.cyrilvoyant.com/scientific-publishing-trust/
 Title: Scientific publishing: verify data and code for trust
 Language: en
-Description: Too many articles, unpaid review, record retractions, generative AI: what exists (FAIR, OSTP, EU Council, CoARA, AI Act.
+Description: Too many articles, unpaid review, record retractions, generative AI: what exists (FAIR, CoARA, AI Act) and what is missing, checking data and code.
 
 Scientific publishing: no verification, no trust
 How can verification become as visible as publication? The number of indexed articles grew by about 47% between 2016 and 2022 [1], peer review relies on unpaid work, and Artificial intelligence that produces text, images or code from a prompt. makes plausible text almost free. The answer is not more journals: it is to check the data and code behind what is published, with the same rigor Europe now demands of AI systems.
@@ -11413,7 +11413,7 @@ Archived software Influence Index: a log-based measure of research influence for
 URL: https://www.cyrilvoyant.com/stories/satellite-irradiance/
 Title: Satellite irradiance forecasting: cell, patch or field
 Language: en
-Description: A satellite sees the irradiance of a whole region every hour. It is tempting to give a forecaster the whole map.
+Description: A satellite sees a whole region. Should a forecaster read the whole map? Here, an ELM that reads only its own cell has the lowest error.
 
 Satellite irradiance forecasting: one cell, a patch or the whole field
 A satellite sees the irradiance of a whole region every hour. It is tempting to give a forecaster the whole map. Holding the forecaster fixed and changing only what it reads shows how much of that map actually helps.
@@ -11569,7 +11569,7 @@ Archived software BLEND and CLIPER: persistence operators for cyclostationary en
 URL: https://www.cyrilvoyant.com/stories/thyroid-radioiodine/
 Title: Thyroid cancer and radioiodine: model first | Cyril Voyant
 Language: en
-Description: How many sessions of radioactive iodine, how far apart, and at what activity? An intelligible model of three equations explores these questions before any.
+Description: How many sessions of radioactive iodine, how far apart, and at what activity? A research model of three equations explores these questions.
 
 Thyroid cancer and radioiodine: model first, learn only what is missing
 How many sessions of radioactive iodine, how far apart, and at what activity? An intelligible model of three equations explores these questions before any patient is treated. Learning will be added only where the model is not enough.
@@ -12321,7 +12321,7 @@ Two independent samples, with means x̄1 and x̄2, standard deviations s1 and s2
 To check the conditions of the models: Checking the Student formulas: NIST.
 Open this experiment on its own page
 Test a difference and read its uncertainty
-Student t-test with a pooled variance for two treatments. Read together the gap between the means, the t statistic (that gap divided by its uncertainty), the degrees of freedom (df), the p-value and the rejection regions. Open this experiment on its own page.
+Student t-test, Welch version, for two treatments. Read together the gap between the means, the t statistic (that gap divided by its uncertainty), the degrees of freedom (df), the p-value and the rejection regions. Open this experiment on its own page.
 These experiments extend the notions of the biostatistics course without adding a new method. Checking the Student formulas: NIST.
 The chapter section by section
 An English reading of the slides, in their order: definitions, worked examples with their numbers, and links to the experiments. Open a section to read it.
@@ -12751,7 +12751,7 @@ note = {Accessed [date]}
 URL: https://www.cyrilvoyant.com/teaching/solar-forecasting-course/
 Title: Solar forecasting course: the intermittent solar resource
 Language: en
-Description: A 59-slide course on forecasting solar irradiance one hour ahead, taught in the UE14 applied research project of the Mines Paris – PSL engineering…
+Description: A 59-slide course on forecasting solar irradiance one hour ahead, taught at Mines Paris – PSL in the UE14 applied research project.
 
 Solar forecasting course: forecasting the intermittent solar resource
 Every slide of the course, with its text, in the order it is taught. Use the arrow keys (← →) to move from slide to slide. On a phone, scroll or use the course outline.
@@ -13846,7 +13846,7 @@ Move an outlier and watch the correlation coefficient r, the least-squares line 
 Open this tool →
 Course tool · French and English
 Student test: two treatments, t and p-value
-Compare two treatments with the classic pooled t-test: difference, t statistic, degrees of freedom (df) and rejection regions.
+Compare two treatments with the Student t-test, Welch version: difference, t statistic, degrees of freedom (df) and rejection regions.
 Open this tool →
 Course tool · French and English
 Significance and R²: how much variation does the line explain?
@@ -14968,7 +14968,7 @@ Course archive (all versions) · Biostatistics course (10.5281/zenodo.23620235).
 URL: https://www.cyrilvoyant.com/tools/student-t-test/
 Title: Interactive t-test: means, variability and p-values
 Language: en
-Description: Same difference, same variability, more patients: the p-value changes. Pooled-variance Student test for two treatments at the 5% level.
+Description: Same difference, same variability, more patients: the p-value changes. Student t-test, Welch version, for two treatments at the 5% level.
 
 Interactive t-test: means, variability and p-values
 A 6 mmHg (millimeters of mercury, a unit of blood pressure) difference between two treatments gives p ≈ 0.18 with 4 patients per group and p ≈ 0.014 with 12, with means and standard deviations (spreads) unchanged (constructed example). Here p is the p-value: the probability of a difference at least this large if both treatments had the same effect. You learn to compare a difference with its uncertainty, rather than read a p-value alone.
@@ -21259,7 +21259,7 @@ note = {Consulté le [date]}
 URL: https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/
 Title: Radiotherapy: little agreement on the same cases
 Language: en
-Description: Faced with the same radiotherapy cases, participants’ answers overlap by only 25.83 % on average. The LQ and LQL dose models compared.
+Description: Faced with the same radiotherapy cases, participants’ answers overlap by only 25.83% on average. The LQ and LQL dose models compared.
 
 Radiotherapy: little agreement on the same cases
 Faced with the same radiotherapy cases, participants’ answers overlap by only 25.83% on average. The LQ and LQL dose models compared.

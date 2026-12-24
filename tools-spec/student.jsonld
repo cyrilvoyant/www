@@ -8,7 +8,7 @@
  "identifier": "student",
  "name": "Student test: two treatments, t and p-value",
  "alternateName": "Test de Student : deux traitements, t et p-value",
- "description": "Compare two treatments with the classic pooled t-test: difference, t statistic, degrees of freedom (df) and rejection regions.",
+ "description": "Compare two treatments with the Student t-test, Welch version: difference, t statistic, degrees of freedom (df) and rejection regions.",
  "url": "https://www.cyrilvoyant.com/tools/student-t-test/",
  "sameAs": [
   "https://www.cyrilvoyant.com/fr/animations/test-student/",
