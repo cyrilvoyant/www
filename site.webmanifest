@@ -1,0 +1,21 @@
+{
+ "name": "Cyril Voyant",
+ "short_name": "Cyril Voyant",
+ "description": "Understand before you compute. Comprendre avant de calculer.",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#fbfcfe",
+ "theme_color": "#172536",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

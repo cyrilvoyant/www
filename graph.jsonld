@@ -641,7 +641,7 @@
             "item": {
               "@type": "ScholarlyArticle",
               "@id": "https://doi.org/10.1016/j.renene.2025.125090",
-              "name": "Quality control of tilted solar irradiance: Asystematic and generalizable procedure",
+              "name": "Quality control of tilted solar irradiance: A systematic and generalizable procedure",
               "author": [
                 {
                   "@type": "Person",
@@ -1285,7 +1285,7 @@
             "item": {
               "@type": "ScholarlyArticle",
               "@id": "https://doi.org/10.1016/j.clon.2025.103893",
-              "name": "Improving Clinical Decision-Making in Radiotherapy: A Comparative Analysis of Linear-Quadratic <mml:math xmlns:mml=“http://www.w3.org/1998/Math/MathML” altimg=“si1.svg”><mml:mi mathvariant=“monospace”>L</mml:mi><mml:mi mathvariant=“monospace”>Q</mml:mi></mml:math> and Linear-Quadratic-Linear <mml:math xmlns:mml=“http://www.w3.org/1998/Math/MathML” altimg=“si2.svg”><mml:mi mathvariant=“monospace”>L</mml:mi><mml:mi mathvariant=“monospace”>Q</mml:mi><mml:mi mathvariant=“monospace”>L</mml:mi></mml:math> Dose Models",
+              "name": "Improving Clinical Decision-Making in Radiotherapy: A Comparative Analysis of Linear-Quadratic LQ and Linear-Quadratic-Linear LQL Dose Models",
               "author": [
                 {
                   "@type": "Person",
@@ -3002,7 +3002,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -3077,7 +3078,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -4181,7 +4183,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/fr/outils/artu/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -4256,7 +4259,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/fr/actualites/why-extreme-learning-machines/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -4338,7 +4342,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -11312,6 +11317,9 @@
           "@id": "https://www.cyrilvoyant.com/ontology/#nice"
         },
         {
+          "@id": "https://www.cyrilvoyant.com/ontology/#mroc"
+        },
+        {
           "@id": "https://www.cyrilvoyant.com/ontology/#scv"
         },
         {
@@ -11680,7 +11688,7 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#blend",
       "name": "BLEND",
-      "description": "La combinaison convexe de la persistance et de la persistance cyclique : deux poids positifs de somme 1, λ et 1 − λ, calculés à chaque moment du cycle.",
+      "description": "La combinaison convexe de la persistance et de la persistance cyclique : deux poids positifs de somme 1, λ et 1 − λ, calculés à chaque moment du cycle, le plus souvent par moindres carrés.",
       "termCode": "blend",
       "inLanguage": "fr",
       "url": "https://www.cyrilvoyant.com/fr/lexique/#blend",
@@ -11897,6 +11905,22 @@
         "NICEᵏ",
         "NICEΣ",
         "indice NICE"
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#mroc",
+      "name": "MRoC",
+      "description": "Le gain de score obtenu chaque fois que la taille du modèle (son nombre de paramètres en mémoire) est multipliée par dix. Positif : le modèle plus gros aide. Proche de zéro : il n'apporte rien. Négatif : il fait moins bien.",
+      "termCode": "mroc",
+      "inLanguage": "fr",
+      "url": "https://www.cyrilvoyant.com/fr/lexique/#mroc",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "rendement marginal de la complexité",
+        "Marginal Return of Complexity"
       ]
     },
     {
@@ -18940,6 +18964,9 @@
           "@id": "https://www.cyrilvoyant.com/ontology/#nice"
         },
         {
+          "@id": "https://www.cyrilvoyant.com/ontology/#mroc"
+        },
+        {
           "@id": "https://www.cyrilvoyant.com/ontology/#scv"
         },
         {
@@ -19311,7 +19338,7 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#blend",
       "name": "BLEND",
-      "description": "The convex combination of persistence and cyclic persistence: two positive weights adding up to 1, λ and 1 − λ, computed at each moment of the cycle.",
+      "description": "The convex combination of persistence and cyclic persistence: two positive weights adding up to 1, λ and 1 − λ, computed at each moment of the cycle, most often by least squares.",
       "termCode": "blend",
       "inLanguage": "en",
       "url": "https://www.cyrilvoyant.com/glossary/#blend",
@@ -19538,6 +19565,21 @@
         "NICEᵏ",
         "NICEΣ",
         "NICE index"
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#mroc",
+      "name": "MRoC",
+      "description": "The skill gained each time the size of the model (its number of parameters in memory) is multiplied by ten. Positive: the larger model helps. Near zero: it brings nothing. Negative: it does worse.",
+      "termCode": "mroc",
+      "inLanguage": "en",
+      "url": "https://www.cyrilvoyant.com/glossary/#mroc",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "Marginal Return of Complexity"
       ]
     },
     {
@@ -20738,7 +20780,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -20813,7 +20856,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -21924,7 +21968,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/tools/student-t-test/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -22013,7 +22058,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -22095,7 +22141,8 @@
           "inDefinedTermSet": "https://www.cyrilvoyant.com/ontology/",
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -22270,6 +22317,9 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#nice"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#mroc"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#scv"
@@ -32693,7 +32743,7 @@
       "description": "Frugal AI at the edge: Cyril Voyant and colleagues show that a 53-parameter linear model forecasts PV power and weather on the sensor almost as well as, or better than, a 500 times larger ELM (Energy and AI, 2026).",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-24",
       "author": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
@@ -32760,7 +32810,7 @@
       "description": "IA frugale en edge : Cyril Voyant et ses coauteurs montrent qu'un modèle linéaire de 53 paramètres prévoit la puissance PV et la météo sur le capteur presque aussi bien, ou mieux, qu'une ELM 500 fois plus grosse (Energy and AI, 2026).",
       "inLanguage": "fr",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-24",
       "author": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
@@ -32817,6 +32867,2922 @@
       "image": "https://www.cyrilvoyant.com/assets/news/ar-vs-elm-1h-fr.png",
       "translationOfWork": {
         "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/#page"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/",
+      "headline": "ELECTRE : électrifier les usages, 13 projets de recherche",
+      "name": "ELECTRE : électrifier les usages, 13 projets de recherche",
+      "description": "ELECTRE, projet phare de l’institut Carnot M.I.N.E.S : une quinzaine de laboratoires, 13 projets et quatre axes, des matériaux aux limites de l’électrification.",
+      "inLanguage": "fr",
+      "datePublished": "2026-10-23",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/electre-carnot-mines-electrification-fr.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "ELECTRE",
+        "électrification des usages",
+        "Carnot M.I.N.E.S",
+        "stockage",
+        "hydrogène",
+        "matériaux",
+        "pompe à chaleur",
+        "réseau électrique"
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/",
+      "headline": "ELECTRE: electrifying uses, 13 research projects",
+      "name": "ELECTRE: electrifying uses, 13 research projects",
+      "description": "ELECTRE, flagship project of the Carnot M.I.N.E.S institute: about fifteen labs, 13 projects, four axes, from materials to the limits of electrification.",
+      "inLanguage": "en",
+      "datePublished": "2026-10-23",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/electre-carnot-mines-electrification.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "ELECTRE",
+        "electrification",
+        "Carnot M.I.N.E.S",
+        "storage",
+        "hydrogen",
+        "materials",
+        "heat pump",
+        "power grid"
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/",
+      "headline": "Professeur invité à l’université de Kragujevac (Serbie)",
+      "name": "Professeur invité à l’université de Kragujevac (Serbie)",
+      "description": "Cyril Voyant et Gilles Notton sont professeurs invités à la faculté d’ingénierie de Kragujevac, en Serbie : énergies renouvelables et prévision solaire.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/visiting-professor-at-the-university-of.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "Kragujevac",
+        "Serbie",
+        "professeur invité",
+        "Gilles Notton",
+        "Milan Despotovic",
+        "université de Corse",
+        "Erasmus"
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/",
+      "headline": "Visiting Professor at the University of Kragujevac",
+      "name": "Visiting Professor at the University of Kragujevac",
+      "description": "Cyril Voyant and Gilles Notton are visiting professors at the Faculty of Engineering in Kragujevac, Serbia: renewable energy and solar forecasting.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/visiting-professor-at-the-university-of.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "Kragujevac",
+        "Serbia",
+        "visiting professor",
+        "Gilles Notton",
+        "Milan Despotovic",
+        "University of Corsica",
+        "Erasmus"
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/",
+      "headline": "Tunnel Load Simulator : l’électricité des tunnels routiers",
+      "name": "Tunnel Load Simulator : l’électricité des tunnels routiers",
+      "description": "Un outil libre qui simule la consommation électrique d’un tunnel routier : éclairage, ventilation, trafic, saisons et événements aléatoires, code et DOI.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/tunnel-load-simulator-an-open-source-gen.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "tunnel routier",
+        "consommation électrique",
+        "simulateur",
+        "Monte-Carlo",
+        "éclairage",
+        "ventilation",
+        "SmartTunnel",
+        "logiciel libre"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.softx.2026.102946"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.20080042"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.softx.2026.102946"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.20080042"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/",
+      "headline": "Tunnel Load Simulator: electricity use of road tunnels",
+      "name": "Tunnel Load Simulator: electricity use of road tunnels",
+      "description": "An open tool that simulates the electricity use of a road tunnel: lighting, ventilation, traffic, seasons and random events, with code and DOI.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/tunnel-load-simulator-an-open-source-gen.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "road tunnel",
+        "electricity demand",
+        "simulator",
+        "Monte Carlo",
+        "lighting",
+        "ventilation",
+        "SmartTunnel",
+        "open source"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.softx.2026.102946"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.20080042"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.softx.2026.102946"
+        },
+        {
+          "@id": "https://doi.org/10.5281/zenodo.20080042"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/",
+      "headline": "Prévoir la lumière diffuse du soleil en Arabie saoudite",
+      "name": "Prévoir la lumière diffuse du soleil en Arabie saoudite",
+      "description": "Dans six stations d’Arabie saoudite, la part diffuse de la lumière du soleil monte jusqu’à 0,95. Trois modèles combinés la prévoient 12 à 48 heures à l’avance.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/when-sunlight-stops-being-direct.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "éclairement diffus",
+        "fraction diffuse",
+        "Arabie saoudite",
+        "aérosols",
+        "stacking",
+        "forêt aléatoire",
+        "LightGBM",
+        "prévision solaire",
+        "Djeddah"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-49910-4"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-49910-4"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1038/s41598-026-49910-4",
+      "url": "https://doi.org/10.1038/s41598-026-49910-4",
+      "name": "Measurement and forecasting of the diffuse fraction of solar irradiance using a hybrid stacking model in Saudi Arabia",
+      "headline": "Measurement and forecasting of the diffuse fraction of solar irradiance using a hybrid stacking model in Saudi Arabia",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1038/s41598-026-49910-4"
+      },
+      "datePublished": "2026-04-28",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0001-5988-4803",
+          "name": "Haifa Harrouch"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0001-9051-8548",
+          "name": "Nadjem Bailek"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-4735-9750",
+          "name": "Bilel Zerouali"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-9769-0188",
+          "name": "Ilyes Abidi"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0000-2389-1406",
+          "name": "Hanene Guesmi"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0001-7116-3251",
+          "name": "Jihad A. Younis"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-1312-5537",
+          "name": "Maher Jebali"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-4532-4864",
+          "name": "Rabab Triki"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "1",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "16",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Scientific Reports",
+            "issn": "2045-2322"
+          }
+        }
+      },
+      "pageStart": "24976",
+      "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/",
+      "headline": "Forecasting diffuse sunlight in Saudi Arabia",
+      "name": "Forecasting diffuse sunlight in Saudi Arabia",
+      "description": "At six stations in Saudi Arabia, the diffuse share of sunlight rises up to 0.95. Three combined models forecast it 12 to 48 hours ahead.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/when-sunlight-stops-being-direct.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "diffuse irradiance",
+        "diffuse fraction",
+        "Saudi Arabia",
+        "aerosols",
+        "stacking",
+        "random forest",
+        "LightGBM",
+        "solar forecasting",
+        "Jeddah"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-49910-4"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-49910-4"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/excellence-scientifique-a-l-ere-de-l-ia-du-seo-au-geo/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/excellence-scientifique-a-l-ere-de-l-ia-du-seo-au-geo/",
+      "headline": "Excellence scientifique à l’ère de l’IA : du SEO au GEO",
+      "name": "Excellence scientifique à l’ère de l’IA : du SEO au GEO",
+      "description": "Un résultat rigoureux mais introuvable reste sans effet. Le cadre RTVACOS : quatre fondations qui se multiplient, trois amplificateurs, et aucune note.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/excellence-scientifique-a-l-ere-de-l-ia-du-seo-au-geo/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/excellence-scientifique-a-l-ere-de-l-ia.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "excellence scientifique",
+        "RTVACOS",
+        "SEO",
+        "GEO",
+        "visibilité",
+        "métadonnées",
+        "ORCID",
+        "DOI",
+        "IA générative"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/",
+      "headline": "Une recherche invisible n’a pas d’impact",
+      "name": "Une recherche invisible n’a pas d’impact",
+      "description": "Publier ne suffit plus : un travail doit pouvoir être trouvé, vérifié et réutilisé. Un court essai de Cyril Voyant sur la visibilité de la recherche.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/invisible-research-has-no-impact-enginee.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "visibilité de la recherche",
+        "impact",
+        "reproductibilité",
+        "métadonnées",
+        "science ouverte",
+        "IA"
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/",
+      "headline": "Invisible research has no impact",
+      "name": "Invisible research has no impact",
+      "description": "Publishing is not enough: a piece of work must be found, checked and reused. A short essay by Cyril Voyant on the visibility of research.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/invisible-research-has-no-impact-enginee.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "research visibility",
+        "impact",
+        "reproducibility",
+        "metadata",
+        "open science",
+        "AI"
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/",
+      "headline": "Contrôler l’éclairement solaire mesuré sur plan incliné",
+      "name": "Contrôler l’éclairement solaire mesuré sur plan incliné",
+      "description": "Une méthode pour repérer les mesures fausses de l’éclairement solaire sur plan incliné, celui des panneaux photovoltaïques (Renewable Energy).",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/quality-control-framework-for-tilted-sol.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "contrôle qualité",
+        "éclairement incliné",
+        "GTI",
+        "mesures",
+        "capteur",
+        "valeurs aberrantes",
+        "photovoltaïque",
+        "Mohammed Asloune"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.renene.2025.125090"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.renene.2025.125090"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1016/j.renene.2025.125090",
+      "url": "https://doi.org/10.1016/j.renene.2025.125090",
+      "name": "Quality control of tilted solar irradiance: A systematic and generalizable procedure",
+      "headline": "Quality control of tilted solar irradiance: A systematic and generalizable procedure",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1016/j.renene.2025.125090"
+      },
+      "datePublished": "2025-12-20",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0004-0183-2156",
+          "name": "Mohammed Asloune"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-6267-9632",
+          "name": "Gilles Notton"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "volumeNumber": "259",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Renewable Energy",
+          "issn": "0960-1481"
+        }
+      },
+      "pageStart": "125090"
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/",
+      "headline": "Checking solar irradiance measured on a tilted plane",
+      "name": "Checking solar irradiance measured on a tilted plane",
+      "description": "A method to find wrong measurements of solar irradiance on a tilted plane, the plane of photovoltaic panels (Renewable Energy).",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/quality-control-framework-for-tilted-sol.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "quality control",
+        "tilted irradiance",
+        "GTI",
+        "measurements",
+        "sensor",
+        "outliers",
+        "photovoltaics",
+        "Mohammed Asloune"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.renene.2025.125090"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.renene.2025.125090"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/",
+      "headline": "Vers une iodothérapie personnalisée : deux paramètres clés",
+      "name": "Vers une iodothérapie personnalisée : deux paramètres clés",
+      "description": "Un modèle de la tumeur, de la thyroglobuline et de l’iode radioactif, ajusté sur 50 patients : la radiosensibilité et la taille de départ dominent la réponse.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/towards-personalized-radio-iodine-therap.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "iode radioactif",
+        "iodothérapie",
+        "cancer de la thyroïde",
+        "thyroglobuline",
+        "modèle mécaniste",
+        "Marie Fusella Giuntini",
+        "médecine nucléaire"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.3390/precisoncol1010002"
+        },
+        {
+          "@id": "https://doi.org/10.26717/bjstr.2025.62.009789"
+        },
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-56267-1"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.3390/precisoncol1010002"
+        },
+        {
+          "@id": "https://doi.org/10.26717/bjstr.2025.62.009789"
+        },
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-56267-1"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.3390/precisoncol1010002",
+      "url": "https://doi.org/10.3390/precisoncol1010002",
+      "name": "A Mechanistic Dynamic Surrogate Framework for Personalized Radioactive Iodine Therapy in Metastatic Thyroid Cancer",
+      "headline": "A Mechanistic Dynamic Surrogate Framework for Personalized Radioactive Iodine Therapy in Metastatic Thyroid Cancer",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.3390/precisoncol1010002"
+      },
+      "datePublished": "2025-12-10",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0002-2031-4077",
+          "name": "Marie Fusella Giuntini"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-0400-7600",
+          "name": "David Taieb"
+        },
+        {
+          "@type": "Person",
+          "name": "Dominique Barbolosi",
+          "sameAs": "https://www.idref.fr/033468540"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "1",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "1",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Precision Oncology"
+          }
+        }
+      },
+      "pageStart": "2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.26717/bjstr.2025.62.009789",
+      "url": "https://doi.org/10.26717/bjstr.2025.62.009789",
+      "name": "Computational Modeling and Trends in RAI Therapy for Thyroid Cancer: A Field with Clinical Promise",
+      "headline": "Computational Modeling and Trends in RAI Therapy for Thyroid Cancer: A Field with Clinical Promise",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.26717/bjstr.2025.62.009789"
+      },
+      "datePublished": "2025-07-23",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0002-2031-4077",
+          "name": "Marie Fusella Giuntini"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "4",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "62",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Biomedical Journal of Scientific & Technical Research",
+            "issn": "2574-1241"
+          }
+        }
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/",
+      "headline": "Towards personalized radioiodine therapy: two key factors",
+      "name": "Towards personalized radioiodine therapy: two key factors",
+      "description": "A model of the tumor, thyroglobulin and radioactive iodine, fitted on 50 patients: radiosensitivity and initial tumor burden dominate the response.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/towards-personalized-radio-iodine-therap.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "radioactive iodine",
+        "radioiodine therapy",
+        "thyroid cancer",
+        "thyroglobulin",
+        "mechanistic model",
+        "Marie Fusella Giuntini",
+        "nuclear medicine"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.3390/precisoncol1010002"
+        },
+        {
+          "@id": "https://doi.org/10.26717/bjstr.2025.62.009789"
+        },
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-56267-1"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.3390/precisoncol1010002"
+        },
+        {
+          "@id": "https://doi.org/10.26717/bjstr.2025.62.009789"
+        },
+        {
+          "@id": "https://doi.org/10.1038/s41598-026-56267-1"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/",
+      "headline": "Base de citations Stanford–Elsevier 2025 : ce qu’elle dit",
+      "name": "Base de citations Stanford–Elsevier 2025 : ce qu’elle dit",
+      "description": "Cyril Voyant figure dans la mise à jour 2025 de la base de citations Stanford–Elsevier. Ce que cette base mesure, et ce qu’elle ne mesure pas.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/grateful-to-be-included-in-the-2025-stan.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "Stanford",
+        "Elsevier",
+        "top 2 %",
+        "citations",
+        "Ioannidis",
+        "c-score",
+        "Scopus",
+        "bibliométrie"
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/",
+      "headline": "Stanford–Elsevier citation database 2025: what it says",
+      "name": "Stanford–Elsevier citation database 2025: what it says",
+      "description": "Cyril Voyant is listed in the 2025 update of the Stanford–Elsevier citation database. What this database measures, and what it does not.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/grateful-to-be-included-in-the-2025-stan.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "Stanford",
+        "Elsevier",
+        "top 2 %",
+        "citations",
+        "Ioannidis",
+        "c-score",
+        "Scopus",
+        "bibliometrics"
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/",
+      "headline": "Prévoir le vent sur un site sans longues mesures",
+      "name": "Prévoir le vent sur un site sans longues mesures",
+      "description": "Sur 70 stations espagnoles, un modèle appris ailleurs prévoit le vent presque aussi bien qu’un modèle local : nRMSE de 0,297 contre 0,292 à 30 minutes.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/transfer-learning-for-wind-speed-forecas.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "vent",
+        "vitesse du vent",
+        "apprentissage par transfert",
+        "ELM",
+        "AR",
+        "Espagne",
+        "éolien",
+        "peu de données"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1080/15435075.2025.2574524"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1080/15435075.2025.2574524"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1080/15435075.2025.2574524",
+      "url": "https://doi.org/10.1080/15435075.2025.2574524",
+      "name": "Transfer learning for wind speed forecasting: A scalable approach for data-scarce environments",
+      "headline": "Transfer learning for wind speed forecasting: A scalable approach for data-scarce environments",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1080/15435075.2025.2574524"
+      },
+      "datePublished": "2025-10-13",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-3144-5945",
+          "name": "Milan Despotovic"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-6267-9632",
+          "name": "Gilles Notton"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "3",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "23",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "International Journal of Green Energy",
+            "issn": "1543-5075"
+          }
+        }
+      },
+      "pageStart": "669",
+      "pageEnd": "684"
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/",
+      "headline": "Forecasting wind where measurements are scarce",
+      "name": "Forecasting wind where measurements are scarce",
+      "description": "At 70 Spanish stations, a model trained elsewhere forecasts wind almost as well as a local one: nRMSE of 0.297 against 0.292 at 30 minutes.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/transfer-learning-for-wind-speed-forecas.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "wind",
+        "wind speed",
+        "transfer learning",
+        "ELM",
+        "AR",
+        "Spain",
+        "wind power",
+        "data scarcity"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1080/15435075.2025.2574524"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1080/15435075.2025.2574524"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/",
+      "headline": "Prévision solaire : ce que disent 500 articles (2017–2023)",
+      "name": "Prévision solaire : ce que disent 500 articles (2017–2023)",
+      "description": "La fouille de 500 articles (2017–2023) montre qui mène la recherche en prévision solaire, quelles méthodes montent et quelles métriques restent rares.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/from-trends-to-insights-a-text-mining-an.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "fouille de textes",
+        "prévision solaire",
+        "bibliométrie",
+        "LSTM",
+        "CNN",
+        "Chine",
+        "métriques",
+        "revue de littérature"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.3390/en18195231"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.3390/en18195231"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.3390/en18195231",
+      "url": "https://doi.org/10.3390/en18195231",
+      "name": "From Trends to Insights: A Text Mining Analysis of Solar Energy Forecasting (2017–2023)",
+      "headline": "From Trends to Insights: A Text Mining Analysis of Solar Energy Forecasting (2017–2023)",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.3390/en18195231"
+      },
+      "datePublished": "2025-10-01",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0004-0183-2156",
+          "name": "Mohammed Asloune"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-6267-9632",
+          "name": "Gilles Notton"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "19",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "18",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Energies",
+            "issn": "1996-1073"
+          }
+        }
+      },
+      "pageStart": "5231",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/",
+      "headline": "Solar forecasting: what 500 papers say (2017–2023)",
+      "name": "Solar forecasting: what 500 papers say (2017–2023)",
+      "description": "Mining 500 papers (2017–2023) shows who leads solar forecasting research, which methods are rising and which metrics are still rare.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/from-trends-to-insights-a-text-mining-an.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "text mining",
+        "solar forecasting",
+        "bibliometrics",
+        "LSTM",
+        "CNN",
+        "China",
+        "metrics",
+        "literature review"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.3390/en18195231"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.3390/en18195231"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/",
+      "headline": "Estimer l’erreur d’une prévision solaire avant de prévoir",
+      "name": "Estimer l’erreur d’une prévision solaire avant de prévoir",
+      "description": "La variabilité du soleil sur un site suffit pour estimer l’erreur d’une prévision, de 1 à 6 heures et à 24 heures : modèles linéaires sur 60 sites.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/a-simple-method-for-quickly-estimating-s.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "erreur de prévision",
+        "variabilité solaire",
+        "RMSE",
+        "indice de ciel clair",
+        "SURFRAD",
+        "Philippe Lauret",
+        "modèle linéaire"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113821"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113821"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/",
+      "headline": "Estimate a solar forecast error before forecasting",
+      "name": "Estimate a solar forecast error before forecasting",
+      "description": "How variable the sun is at a site is enough to estimate a forecast error, 1 to 6 hours and 24 hours ahead: linear models built on 60 sites.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/a-simple-method-for-quickly-estimating-s.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "forecast error",
+        "solar variability",
+        "RMSE",
+        "clear sky index",
+        "SURFRAD",
+        "Philippe Lauret",
+        "linear model"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113821"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113821"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/",
+      "headline": "LQL-Equiv : logiciel libre de dose équivalente (2025)",
+      "name": "LQL-Equiv : logiciel libre de dose équivalente (2025)",
+      "description": "LQL-Equiv, logiciel libre (licence MIT), calcule la dose équivalente EQD₂ et la BED en radiothérapie avec les modèles LQ et LQL. Recherche seulement.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/new-release-lql-equiv-open-source-softwa.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "LQL-Equiv",
+        "EQD2",
+        "BED",
+        "radiothérapie",
+        "linéaire-quadratique",
+        "fractionnement",
+        "logiciel libre",
+        "Daniel Julian"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.16739882"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.16739882"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/",
+      "headline": "LQL-Equiv: open software for equivalent dose (2025)",
+      "name": "LQL-Equiv: open software for equivalent dose (2025)",
+      "description": "LQL-Equiv, open software (MIT License), computes the equivalent dose EQD₂ and the BED in radiotherapy with the LQ and LQL models. Research only.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/new-release-lql-equiv-open-source-softwa.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "LQL-Equiv",
+        "EQD2",
+        "BED",
+        "radiotherapy",
+        "linear-quadratic",
+        "fractionation",
+        "open source",
+        "Daniel Julian"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.16739882"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.16739882"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/",
+      "headline": "Quelles entrées pour prévoir le soleil en Algérie ?",
+      "name": "Quelles entrées pour prévoir le soleil en Algérie ?",
+      "description": "Huit méthodes pour choisir les données d’entrée d’une prévision solaire, à Ghardaïa et à Alger : à une heure, les plus simples suffisent.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/comparative-study-of-feature-selection-t.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "sélection de variables",
+        "information mutuelle",
+        "LASSO",
+        "SHAP",
+        "RFE",
+        "gradient boosting",
+        "Algérie",
+        "Ghardaïa",
+        "Alger",
+        "prévision solaire"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.3390/su17146400"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.3390/su17146400"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.3390/su17146400",
+      "url": "https://doi.org/10.3390/su17146400",
+      "name": "Comparative Study of Feature Selection Techniques for Machine Learning-Based Solar Irradiation Forecasting to Facilitate the Sustainable Development of Photovoltaics: Application to Algerian Climatic Conditions",
+      "headline": "Comparative Study of Feature Selection Techniques for Machine Learning-Based Solar Irradiation Forecasting to Facilitate the Sustainable Development of Photovoltaics: Application to Algerian Climatic Conditions",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.3390/su17146400"
+      },
+      "datePublished": "2025-07-12",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Saïd Benkaciali",
+          "sameAs": "https://scholar.google.com/citations?user=-1EkSPwAAAAJ"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-6267-9632",
+          "name": "Gilles Notton"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "14",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "17",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Sustainability",
+            "issn": "2071-1050"
+          }
+        }
+      },
+      "pageStart": "6400",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/",
+      "headline": "Which inputs to forecast the sun in Algeria?",
+      "name": "Which inputs to forecast the sun in Algeria?",
+      "description": "Eight ways to choose the input data of a solar forecast, in Ghardaïa and Algiers: one hour ahead, the simplest ones are enough.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/comparative-study-of-feature-selection-t.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "feature selection",
+        "mutual information",
+        "LASSO",
+        "SHAP",
+        "RFE",
+        "gradient boosting",
+        "Algeria",
+        "Ghardaïa",
+        "Algiers",
+        "solar forecasting"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.3390/su17146400"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.3390/su17146400"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/",
+      "headline": "Radiothérapie : devant un même cas, peu d’accord",
+      "name": "Radiothérapie : devant un même cas, peu d’accord",
+      "description": "Devant les mêmes cas cliniques de radiothérapie, les réponses des participants ne se recoupent qu’à 25,83 % en moyenne. Modèles de dose LQ et LQL comparés.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/improving-clinical-decision-making-in-ra.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "radiothérapie",
+        "LQ",
+        "LQL",
+        "décision clinique",
+        "BED",
+        "indice de Jaccard",
+        "Sousse",
+        "ré-irradiation",
+        "physique médicale"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.clon.2025.103893"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.clon.2025.103893"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/",
+      "headline": "Radiotherapy: little agreement on the same cases",
+      "name": "Radiotherapy: little agreement on the same cases",
+      "description": "Faced with the same radiotherapy cases, participants’ answers overlap by only 25.83 % on average. The LQ and LQL dose models compared.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/improving-clinical-decision-making-in-ra.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "radiotherapy",
+        "LQ",
+        "LQL",
+        "clinical decision",
+        "BED",
+        "Jaccard index",
+        "Sousse",
+        "re-irradiation",
+        "medical physics"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.clon.2025.103893"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.clon.2025.103893"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/",
+      "headline": "Prévoir le soleil sans modèle de ciel clair",
+      "name": "Prévoir le soleil sans modèle de ciel clair",
+      "description": "Une ELM apprend le cycle du jour directement sur les mesures : la prévision solaire à court terme peut se passer d’un modèle de ciel clair.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/on-the-importance-of-clearsky-model-in-s.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "ciel clair",
+        "clearsky",
+        "McClear",
+        "ELM",
+        "ARMA",
+        "prévision solaire à court terme",
+        "GHI",
+        "intervalles"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113490"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113490"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1016/j.solener.2025.113490",
+      "url": "https://doi.org/10.1016/j.solener.2025.113490",
+      "name": "On the importance of clearsky model in short-term solar radiation forecasting",
+      "headline": "On the importance of clearsky model in short-term solar radiation forecasting",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1016/j.solener.2025.113490"
+      },
+      "datePublished": "2025-04-11",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0242-7377",
+          "name": "Cyril Voyant"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-3144-5945",
+          "name": "Milan Despotovic"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-6267-9632",
+          "name": "Gilles Notton"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-1471-1092",
+          "name": "Yves-Marie Saint-Drenan"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0004-0183-2156",
+          "name": "Mohammed Asloune"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-3480-1784",
+          "name": "Luis Garcia-Gutierrez"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "volumeNumber": "294",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Solar Energy",
+          "issn": "0038-092X"
+        }
+      },
+      "pageStart": "113490"
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/",
+      "headline": "Forecasting the sun without a clear-sky model",
+      "name": "Forecasting the sun without a clear-sky model",
+      "description": "An ELM learns the daily cycle directly from the measurements: short-term solar forecasting can do without a clear-sky model.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/on-the-importance-of-clearsky-model-in-s.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "clear sky",
+        "clearsky",
+        "McClear",
+        "ELM",
+        "ARMA",
+        "short-term solar forecasting",
+        "GHI",
+        "intervals"
+      ],
+      "about": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113490"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113490"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/",
+      "headline": "Visibilité académique : pourquoi publier ne suffit plus",
+      "name": "Visibilité académique : pourquoi publier ne suffit plus",
+      "description": "Un titre clair, un résumé explicite, un ORCID, un dépôt ouvert : comment aider un bon article à être trouvé. Essai de Cyril Voyant après vingt ans de recherche.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/academic-visibility-why-publishing-isn-t.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "visibilité académique",
+        "référencement",
+        "Google Scholar",
+        "libre accès",
+        "ORCID",
+        "métadonnées",
+        "publication"
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/",
+      "headline": "Academic visibility: why publishing isn’t enough",
+      "name": "Academic visibility: why publishing isn’t enough",
+      "description": "A clear title, an explicit abstract, an ORCID, an open repository: how to help a good paper be found. An essay by Cyril Voyant after twenty years of research.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/cards/academic-visibility-why-publishing-isn-t.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      "keywords": [
+        "academic visibility",
+        "academic SEO",
+        "Google Scholar",
+        "open access",
+        "ORCID",
+        "metadata",
+        "publishing"
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/#page",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/",
+      "headline": "FrugalCast : 34 modèles de prévision, aucun ne gagne partout",
+      "name": "FrugalCast : 34 modèles de prévision, aucun ne gagne partout",
+      "description": "Sur 19 séries réelles et trois horizons, 17 modèles différents arrivent premiers. FrugalCast, gratuit, montre lequel convient à vos données.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/frugalcast-maisons-fr.png",
+        "width": 1600,
+        "height": 900
+      },
+      "keywords": [
+        "FrugalCast",
+        "prévision",
+        "séries temporelles",
+        "banc d’essai",
+        "persistance",
+        "modèle de fondation",
+        "FrugalCast-FM",
+        "intervalles de prévision",
+        "CRPS",
+        "PICP",
+        "NICE",
+        "ARMA",
+        "ELM",
+        "BLEND",
+        "consommation électrique"
+      ],
+      "about": [
+        {
+          "@id": "https://frugalcast.cyrilvoyant.com/"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "https://www.cyrilvoyant.com/assets/news/frugalcast-19-series.csv"
+        }
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://frugalcast.cyrilvoyant.com/",
+      "url": "https://frugalcast.cyrilvoyant.com/",
+      "name": "FrugalCast",
+      "applicationCategory": "ScienceApplication",
+      "operatingSystem": "Web browser",
+      "softwareVersion": "2.0.1",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.24197717"
+      },
+      "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+      "sameAs": [
+        "https://huggingface.co/CyrilVoyant/FrugalCast-FM",
+        "https://doi.org/10.5281/zenodo.24197717"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://www.cyrilvoyant.com/assets/news/frugalcast-19-series.csv",
+      "url": "https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/",
+      "name": "FrugalCast: scores of 31 forecasting models on 19 real series and three horizons",
+      "description": "One row per series, horizon and model: nRMSE, NICE and rank, from the FrugalCast 2.0.1 test bench (1,629 scores).",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
+      },
+      "dateModified": "2026-12-24",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://www.cyrilvoyant.com/assets/news/frugalcast-19-series.csv"
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.cyrilvoyant.com/fr/charte-editoriale/#page",
+      "url": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "name": "Charte éditoriale : sources, vérification, corrections",
+      "description": "Qui écrit sur ce site, d’où viennent les chiffres, comment ils sont vérifiés, comment une erreur est corrigée, et quelle est la place de l’IA.",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Directeur de recherche",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/#website"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/fr/charte-editoriale/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/share/e166ea8c491a463d.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": [
+        "charte éditoriale",
+        "sources",
+        "vérification",
+        "corrections",
+        "auteur",
+        "contact",
+        "intelligence artificielle",
+        "indépendance",
+        "licence CC BY"
+      ],
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/editorial-policy/#page",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "NewsArticle",
+      "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/#page",
+      "url": "https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/",
+      "headline": "FrugalCast: 34 forecasting models and no single winner",
+      "name": "FrugalCast: 34 forecasting models and no single winner",
+      "description": "On 19 real series and three horizons, 17 different models come first. FrugalCast, a free tool in your browser, shows which one suits your data.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/#page"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/news/frugalcast-maisons-en.png",
+        "width": 1600,
+        "height": 900
+      },
+      "keywords": [
+        "FrugalCast",
+        "forecasting",
+        "time series",
+        "benchmark",
+        "persistence",
+        "foundation model",
+        "FrugalCast-FM",
+        "prediction intervals",
+        "CRPS",
+        "PICP",
+        "NICE",
+        "ARMA",
+        "ELM",
+        "BLEND",
+        "electricity use"
+      ],
+      "about": [
+        {
+          "@id": "https://frugalcast.cyrilvoyant.com/"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "https://www.cyrilvoyant.com/assets/news/frugalcast-19-series.csv"
+        }
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/#page",
+        "inLanguage": "fr"
+      }
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.cyrilvoyant.com/editorial-policy/#page",
+      "url": "https://www.cyrilvoyant.com/editorial-policy/",
+      "name": "Editorial policy: sources, checks and corrections",
+      "description": "Who writes on this site, where the figures come from, how they are checked, how an error is corrected, and what part AI plays.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/",
+        "jobTitle": "Research Director",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Mines Paris – PSL",
+          "url": "https://www.minesparis.psl.eu/"
+        },
+        "sameAs": [
+          "https://orcid.org/0000-0003-0242-7377",
+          "https://scholar.google.com/citations?user=aUlP6agAAAAJ"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/#website"
+      },
+      "mainEntityOfPage": "https://www.cyrilvoyant.com/editorial-policy/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publishingPrinciples": "https://www.cyrilvoyant.com/editorial-policy/",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/share/cde031619ae2eb15.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": [
+        "editorial policy",
+        "sources",
+        "fact checking",
+        "corrections",
+        "author",
+        "contact",
+        "artificial intelligence",
+        "independence",
+        "CC BY license"
+      ],
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/charte-editoriale/#page",
+        "inLanguage": "fr"
       }
     }
   ]

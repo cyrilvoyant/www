@@ -616,6 +616,9 @@
      "@id": "cv:mae"
     },
     {
+     "@id": "cv:mroc"
+    },
+    {
      "@id": "cv:nice"
     },
     {
@@ -1152,11 +1155,11 @@
    "skos:definition": [
     {
      "@language": "fr",
-     "@value": "La combinaison convexe de la persistance et de la persistance cyclique : deux poids positifs de somme 1, λ et 1 − λ, calculés à chaque moment du cycle."
+     "@value": "La combinaison convexe de la persistance et de la persistance cyclique : deux poids positifs de somme 1, λ et 1 − λ, calculés à chaque moment du cycle, le plus souvent par moindres carrés."
     },
     {
      "@language": "en",
-     "@value": "The convex combination of persistence and cyclic persistence: two positive weights adding up to 1, λ and 1 − λ, computed at each moment of the cycle."
+     "@value": "The convex combination of persistence and cyclic persistence: two positive weights adding up to 1, λ and 1 − λ, computed at each moment of the cycle, most often by least squares."
     }
    ],
    "skos:altLabel": [
@@ -1347,6 +1350,9 @@
      "@id": "cv:elm"
     },
     {
+     "@id": "cv:mroc"
+    },
+    {
      "@id": "cv:persistence"
     }
    ],
@@ -1418,6 +1424,9 @@
     },
     {
      "@id": "cv:mimo"
+    },
+    {
+     "@id": "cv:mroc"
     },
     {
      "@id": "cv:persistence"
@@ -2271,6 +2280,9 @@
      "@id": "cv:mae"
     },
     {
+     "@id": "cv:mroc"
+    },
+    {
      "@id": "cv:nrmse"
     },
     {
@@ -2294,6 +2306,90 @@
    "dcterms:source": [
     {
      "@id": "https://doi.org/10.1016/j.seta.2025.104588"
+    }
+   ]
+  },
+  {
+   "@id": "cv:mroc",
+   "@type": "skos:Concept",
+   "skos:inScheme": {
+    "@id": "cv:cv-concepts"
+   },
+   "skos:notation": "mroc",
+   "skos:prefLabel": [
+    {
+     "@language": "fr",
+     "@value": "MRoC"
+    },
+    {
+     "@language": "en",
+     "@value": "MRoC"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@language": "fr",
+     "@value": "Le gain de score obtenu chaque fois que la taille du modèle (son nombre de paramètres en mémoire) est multipliée par dix. Positif : le modèle plus gros aide. Proche de zéro : il n'apporte rien. Négatif : il fait moins bien."
+    },
+    {
+     "@language": "en",
+     "@value": "The skill gained each time the size of the model (its number of parameters in memory) is multiplied by ten. Positive: the larger model helps. Near zero: it brings nothing. Negative: it does worse."
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@language": "fr",
+     "@value": "rendement marginal de la complexité"
+    },
+    {
+     "@language": "fr",
+     "@value": "Marginal Return of Complexity"
+    },
+    {
+     "@language": "en",
+     "@value": "Marginal Return of Complexity"
+    }
+   ],
+   "schema:unitText": [
+    {
+     "@language": "fr",
+     "@value": "sans unité"
+    },
+    {
+     "@language": "en",
+     "@value": "dimensionless"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "cv:forecast-evaluation"
+    }
+   ],
+   "skos:related": [
+    {
+     "@id": "cv:ar2"
+    },
+    {
+     "@id": "cv:elm"
+    },
+    {
+     "@id": "cv:nice"
+    }
+   ],
+   "rdfs:seeAlso": [
+    {
+     "@id": "https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/"
+    },
+    {
+     "@id": "https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/"
+    },
+    {
+     "@id": "https://cyrilvoyant.github.io/methods/pv-elm.html"
+    }
+   ],
+   "dcterms:source": [
+    {
+     "@id": "https://doi.org/10.1016/j.egyai.2026.100990"
     }
    ]
   },

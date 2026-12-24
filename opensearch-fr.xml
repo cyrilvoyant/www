@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"><ShortName>Cyril Voyant</ShortName><Description>Rechercher sur le site de Cyril Voyant</Description><InputEncoding>UTF-8</InputEncoding><Image width="192" height="192" type="image/png">https://www.cyrilvoyant.com/assets/icon-192.png</Image><Url type="text/html" template="https://www.cyrilvoyant.com/fr/recherche/?q={searchTerms}"/></OpenSearchDescription>

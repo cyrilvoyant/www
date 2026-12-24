@@ -170,28 +170,28 @@
   }
   var st = { lb: 6, nh: 25, rg: "opt", cyc: true, day: 0, seed: 42, view: "test", run: 0, res: null, D: SYN, user: false };
   box.innerHTML =
-    '<div class="el-ctl"><label>' + T("Entrées : valeurs passées", "Inputs: past values") + " " + sel("el-lb", LBS, 6) + "</label>" +
+    '<div class="el-ctl"><label>' + T("Entrées : valeurs passées", "Inputs: past values") + " " + sel("el-lb", LBS, 6) + "</label>" +
     "<label>" + T("Neurones cachés", "Hidden neurons") + " " + sel("el-nh", NHS, 25) + "</label>" +
-    "<label>Ridge : λ " + '<select id="el-rg"><option value="opt" selected>' + OPT + ' (1, 10, 25)</option><option value="1">1</option><option value="10">10</option><option value="25">25</option><option value="1e-6">' + T("sans Ridge (10⁻⁶, presque 0)", "no Ridge (10⁻⁶, almost 0)") + "</option></select></label>" +
+    "<label>" + T("Ridge : λ ", "Ridge: λ ") + '<select id="el-rg"><option value="opt" selected>' + OPT + ' (1, 10, 25)</option><option value="1">1</option><option value="10">10</option><option value="25">25</option><option value="1e-6">' + T("sans Ridge (10⁻⁶, presque 0)", "no Ridge (10⁻⁶, almost 0)") + "</option></select></label>" +
     '<label class="el-chk"><span><input type="checkbox" id="el-cyc" checked> ' + T("+ 4 entrées d’horloge", "+ 4 clock inputs") + "</span><small>sin(2πh/24), cos(2πh/24), sin(2π" + T("j", "d") + "/365" + T(",", ".") + "25), cos(2π" + T("j", "d") + "/365" + T(",", ".") + "25)</small></label>" +
     '<button type="button" id="el-new">' + T("Relancer avec 100 nouveaux candidats", "Run again with 100 new candidates") + "</button></div>" +
-    '<p class="muted el-hint">' + T("Chaque réglage peut être fixé ou mis sur « optimiser » : un, deux ou les trois. Toutes les combinaisons sont alors essayées (recherche sur grille), avec 100 candidats chacune.", "Each setting can be fixed or set to “optimise”: one, two or all three. Every combination is then tried (grid search), with 100 candidates each.") + "</p>" +
+    '<p class="muted el-hint">' + T("Chaque réglage peut être fixé ou mis sur « optimiser » : un, deux ou les trois. Toutes les combinaisons sont alors essayées (recherche sur grille), avec 100 candidats chacune.", "Each setting can be fixed or set to “optimise”: one, two or all three. Every combination is then tried (grid search), with 100 candidates each.") + "</p>" +
     '<p class="el-msg el-status" id="el-optmsg" aria-live="polite"></p>' +
-    '<p class="el-tabs" role="group" aria-label="' + T("Période affichée", "Period shown") + '"><button type="button" data-v="train" aria-pressed="false">' + T("Apprentissage (80 %)", "Training (80%)") + '</button><button type="button" data-v="test" class="on" aria-pressed="true">' + T("Test (20 %, jamais vu)", "Test (20%, never seen)") + "</button></p>" +
+    '<p class="el-tabs" role="group" aria-label="' + T("Période affichée", "Period shown") + '"><button type="button" data-v="train" aria-pressed="false">' + T("Apprentissage (80 %)", "Training (80%)") + '</button><button type="button" data-v="test" class="on" aria-pressed="true">' + T("Test (20 %, jamais vu)", "Test (20%, never seen)") + "</button></p>" +
     '<svg id="el-plot" viewBox="0 0 640 250" role="img" aria-label="' + T("Mesure, prévisions de l’ELM et du modèle linéaire AR, persistance, sur trois jours", "Measurement, ELM and linear AR forecasts, persistence, over three days") + '"></svg>' +
     '<p class="el-scroll"><label for="el-day">' + T("Faire défiler les jours", "Scroll through the days") + '</label> <input type="range" id="el-day" min="0" max="0" step="1" value="0"> <span id="el-daylab" class="muted"></span></p>' +
     '<p class="el-leg"><span class="k3"></span>' + T("mesure", "measurement") + ' <span class="k4"></span>ELM <span class="k6"></span>' + T("AR (modèle linéaire)", "AR (linear model)") + ' <span class="k2"></span>' + T("persistance", "persistence") + "</p>" +
     '<div class="el-wrap" id="el-met" aria-live="polite"></div>' +
-    '<details class="el-more"><summary>' + T("Voir l’optimisation : les 100 candidats et la grille", "Show the optimisation: the 100 candidates and the grid") + "</summary>" +
+    '<details class="el-more"><summary>' + T("Voir l’optimisation : les 100 candidats et la grille", "Show the optimisation: the 100 candidates and the grid") + "</summary>" +
     '<div class="el-wrap" id="el-grid"></div>' +
     '<svg id="el-opt" viewBox="0 0 640 230" role="img" aria-label="' + T("Erreur de validation de chacun des 100 candidats", "Validation error of each of the 100 candidates") + '"></svg>' +
     '<p class="el-msg" id="el-optnote"></p></details>' +
-    '<details class="el-more"><summary>' + T("Voir le modèle retenu : schéma et comptes", "Show the model kept: diagram and counts") + "</summary>" +
-    '<svg id="el-net" viewBox="0 0 640 272" role="img" aria-label="' + T("Schéma du réseau retenu : entrées, couche cachée aléatoire et figée, poids de sortie ajustés", "Diagram of the network kept: inputs, random frozen hidden layer, fitted output weights") + '"></svg>' +
+    '<details class="el-more"><summary>' + T("Voir le modèle retenu : schéma et comptes", "Show the model kept: diagram and counts") + "</summary>" +
+    '<svg id="el-net" viewBox="0 0 640 272" role="img" aria-label="' + T("Schéma du réseau retenu : entrées, couche cachée aléatoire et figée, poids de sortie ajustés", "Diagram of the network kept: inputs, random frozen hidden layer, fitted output weights") + '"></svg>' +
     '<p class="el-leg"><span class="k5"></span>' + T("liaisons tirées au hasard, jamais modifiées", "connections drawn at random, never changed") + ' <span class="k4"></span>' + T("poids calculés en une résolution", "weights computed in one solve") + "</p>" +
     '<div class="el-cards"></div></details>' +
     '<details class="el-more el-user"><summary>' + T("Essayer avec mes données", "Try with my own data") + "</summary>" +
-    "<p>" + T("Collez une série à pas de temps régulier, une valeur par ligne (espaces et points-virgules acceptés ; virgule ou point décimal). De " + NMIN + " à " + NMAX + " valeurs : au-delà, seules les " + NMAX + " premières sont gardées. Les 80 premiers pour cent servent à l’apprentissage et à l’optimisation, les 20 derniers au test. Vos données restent dans votre navigateur : rien n’est envoyé.",
+    "<p>" + T("Collez une série à pas de temps régulier, une valeur par ligne (espaces et points-virgules acceptés ; virgule ou point décimal). De " + NMIN + " à " + NMAX + " valeurs : au-delà, seules les " + NMAX + " premières sont gardées. Les 80 premiers pour cent servent à l’apprentissage et à l’optimisation, les 20 derniers au test. Vos données restent dans votre navigateur : rien n’est envoyé.",
       "Paste a series with a regular time step, one value per line (spaces and semicolons accepted; decimal comma or point). From " + NMIN + " to " + NMAX + " values: beyond that, only the first " + NMAX + " are kept. The first 80 percent are used for training and optimisation, the last 20 percent for the test. Your data stay in your browser: nothing is sent.") + "</p>" +
     "<label>" + T("Pas de temps", "Time step") + ' <select id="el-spd"><option value="24">1 h</option><option value="48">30 min</option><option value="96">15 min</option><option value="144">10 min</option><option value="1">' + T("1 jour", "1 day") + "</option></select></label>" +
     '<textarea id="el-txt" rows="6" spellcheck="false" aria-label="' + T("Vos données", "Your data") + '" placeholder="412.5&#10;398.1&#10;…"></textarea>' +
@@ -300,18 +300,18 @@
       row("RMSE" + (st.user ? "" : " (W)"), function (m) { return m.rmse; }, fv, "min") +
       row("nRMSE", function (m) { return m.nrmse; }, f3, ok && "min") +
       row("nMAE", function (m) { return m.nmae; }, f3, ok && "min") +
-      row("nMBE", function (m) { return m.nmbe; }, function (x) { return ok ? f(100 * x, 1) + " %" : "–"; }, ok && "abs") +
+      row("nMBE", function (m) { return m.nmbe; }, function (x) { return ok ? f(x, 3) : "–"; }, ok && "abs") +
       row("R²", function (m) { return m.r2; }, function (x) { return f(x, 3); }, "max") +
       row(T("Moyenne des mesures", "Mean of the measurements") + (st.user ? "" : " (W)"), function (m) { return m.mean; }, fv, null) + "</tbody></table>" +
-      '<p class="muted el-hint">' + T("En gras : le meilleur des trois modèles sur le test. AR : modèle linéaire sur les mêmes entrées (" + R.ar.coefs + " coefficients). nRMSE, nMAE et nMBE sont divisés par la moyenne des mesures de la période : l’apprentissage et le test n’ont pas la même moyenne, donc un RMSE plus grand peut donner un nRMSE plus petit. Pour comparer deux périodes, regardez le RMSE et le R² ; pour comparer deux modèles sur la même période, le nRMSE.",
+      '<p class="muted el-hint">' + T("En gras : le meilleur des trois modèles sur le test. AR : modèle linéaire sur les mêmes entrées (" + R.ar.coefs + " coefficients). nRMSE, nMAE et nMBE sont divisés par la moyenne des mesures de la période : l’apprentissage et le test n’ont pas la même moyenne, donc un RMSE plus grand peut donner un nRMSE plus petit. Pour comparer deux périodes, regardez le RMSE et le R² ; pour comparer deux modèles sur la même période, le nRMSE.",
         "In bold: the best of the three models on the test set. AR: linear model on the same inputs (" + R.ar.coefs + " coefficients). nRMSE, nMAE and nMBE are divided by the mean of the measurements of the period: training and test do not have the same mean, so a larger RMSE can give a smaller nRMSE. To compare two periods, look at RMSE and R²; to compare two models on the same period, nRMSE.") + "</p>";
     if (!isFinite(R.test.rmse)) msg = "";
     else if (R.test.rmse > R.pers.rmse) msg = T("Ici, l’ELM fait moins bien que la persistance sur le test.", "Here the ELM does worse than persistence on the test set.");
-    else if (R.test.rmse > 1.25 * R.train.rmse) msg = T("L’erreur de test dépasse nettement l’erreur d’apprentissage : le modèle a appris du bruit (sur-apprentissage).", "The test error is well above the training error: the model has learnt noise (overfitting).");
-    else msg = T("L’erreur de test reste proche de l’erreur d’apprentissage : le modèle généralise.", "The test error stays close to the training error: the model generalizes.");
+    else if (R.test.rmse > 1.25 * R.train.rmse) msg = T("L’erreur de test dépasse nettement l’erreur d’apprentissage : le modèle a appris du bruit (sur-apprentissage).", "The test error is well above the training error: the model has learnt noise (overfitting).");
+    else msg = T("L’erreur de test reste proche de l’erreur d’apprentissage : le modèle généralise.", "The test error stays close to the training error: the model generalizes.");
     if (msg) msg += R.test.rmse < R.ar.test.rmse ? T(" Face au modèle linéaire AR, l’ELM gagne ", " Against the linear AR model, the ELM gains ") + fv(R.ar.test.rmse - R.test.rmse) + T(unit() + " de RMSE", unit() + " in RMSE") + (ok ? " (" + f(R.ar.test.nrmse - R.test.nrmse, 3) + T(" de nRMSE)", " in nRMSE)") : "") + "."
-      : T(" Le modèle linéaire AR fait ici aussi bien ou mieux que l’ELM : la couche non linéaire n’apporte rien.", " The linear AR model does as well as or better than the ELM here: the non-linear layer brings nothing.");
-    q("#el-met").insertAdjacentHTML("beforeend", '<p class="el-msg">' + msg + clipNote(R) + (ok ? "" : T(" La moyenne des mesures n’est pas positive : les erreurs normalisées ne sont pas affichées.", " The mean of the measurements is not positive: normalized errors are not shown.")) + "</p>");
+      : T(" Le modèle linéaire AR fait ici aussi bien ou mieux que l’ELM : la couche non linéaire n’apporte rien.", " The linear AR model does as well as or better than the ELM here: the non-linear layer brings nothing.");
+    q("#el-met").insertAdjacentHTML("beforeend", '<p class="el-msg">' + msg + clipNote(R) + (ok ? "" : T(" La moyenne des mesures n’est pas positive : les erreurs normalisées ne sont pas affichées.", " The mean of the measurements is not positive: normalized errors are not shown.")) + "</p>");
     q(".el-cards").innerHTML =
       card(T("Réglages retenus", "Settings kept"), P.best.lb + " · " + nh + " · " + lamTxt(P.best.lam), T("entrées · neurones · λ", "inputs · neurons · λ")) +
       card(T("Coefficients ajustés", "Fitted coefficients"), String(nh), T("les poids de sortie β, un par neurone", "the output weights β, one per neuron")) +
@@ -321,7 +321,7 @@
   }
   function clipNote(R) {
     if (!st.user) return "";
-    return " " + (R.S.D.clip ? T("Vos valeurs sont toutes positives ou nulles : les prévisions négatives sont ramenées à 0.", "Your values are all non-negative: negative forecasts are set to 0.") : T("Vos données contiennent des valeurs négatives : les prévisions ne sont pas bornées à 0.", "Your data contain negative values: forecasts are not bounded at 0."));
+    return " " + (R.S.D.clip ? T("Vos valeurs sont toutes positives ou nulles : les prévisions négatives sont ramenées à 0.", "Your values are all non-negative: negative forecasts are set to 0.") : T("Vos données contiennent des valeurs négatives : les prévisions ne sont pas bornées à 0.", "Your data contain negative values: forecasts are not bounded at 0."));
   }
   function start() {
     var id = ++st.run, D = st.D, grid = st.rg === "opt" ? GRID : [st.rg];
@@ -341,7 +341,7 @@
       } while (c < NCAND && performance.now() - t1 < 60);
       if (c < NCAND) {
         drawGrid(P); drawOpt(vals, cell.c, false);
-        msgEl.textContent = (multi ? P.lbs[ci] + T(" entrées, ", " inputs, ") + nh + T(" neurones. ", " neurons. ") : "") + T("Candidat ", "Candidate ") + c + " / 100. " + T("Meilleur jusqu’ici : n° ", "Best so far: no. ") + (cell.c + 1) + ", " + fv(cell.cv) + unit() + ", λ = " + lamTxt(cell.lam) + ".";
+        msgEl.textContent = (multi ? P.lbs[ci] + T(" entrées, ", " inputs, ") + nh + T(" neurones. ", " neurons. ") : "") + T("Candidat ", "Candidate ") + c + " / 100. " + T("Meilleur jusqu’ici : n° ", "Best so far: no. ") + (cell.c + 1) + ", " + fv(cell.cv) + unit() + ", λ = " + lamTxt(cell.lam) + ".";
         setTimeout(slice, 0); return;
       }
       P.cv[ci][cj] = cell.cv;
@@ -351,10 +351,10 @@
       P.cur = null; drawGrid(P); var B = P.best; drawOpt(B.vals, B.c, true);
       var R = refit(B.S, B.L, B.lam); st.res = R;
       var lo = Math.min.apply(null, B.vals), hi = Math.max.apply(null, B.vals);
-      msgEl.innerHTML = "<strong>" + T("Retenu : ", "Kept: ") + B.lb + T(" entrées, ", " inputs, ") + B.nh + T(" neurones, λ = ", " neurons, λ = ") + lamTxt(B.lam) + T(", candidat n° ", ", candidate no. ") + (B.c + 1) + T(" sur 100", " of 100") + ".</strong>";
+      msgEl.innerHTML = "<strong>" + T("Retenu : ", "Kept: ") + B.lb + T(" entrées, ", " inputs, ") + B.nh + T(" neurones, λ = ", " neurons, λ = ") + lamTxt(B.lam) + T(", candidat n° ", ", candidate no. ") + (B.c + 1) + T(" sur 100", " of 100") + ".</strong>";
       q("#el-optnote").innerHTML =
         T("Pour ce réglage, l’erreur de validation va de ", "For this setting, the validation error ranges from ") + fv(lo) + T(" à ", " to ") + fv(hi) + unit() +
-        T(" selon le tirage : le hasard compte, d’où les 100 candidats. Chaque point est la moyenne de 4 validations successives, toujours sur des valeurs postérieures à l’ajustement. Le test n’a servi à aucun de ces choix.", " depending on the draw: chance matters, hence the 100 candidates. Each dot is the mean of 4 successive validations, always on values later than the fit. The test set played no part in these choices.");
+        T(" selon le tirage : le hasard compte, d’où les 100 candidats. Chaque point est la moyenne de 4 validations successives, toujours sur des valeurs postérieures à l’ajustement. Le test n’a servi à aucun de ces choix.", " depending on the draw: chance matters, hence the 100 candidates. Each dot is the mean of 4 successive validations, always on values later than the fit. The test set played no part in these choices.");
       drawPlot(); finish(R, P, performance.now() - t0);
     }
     slice();
@@ -375,10 +375,10 @@
   });
   q("#el-use").addEventListener("click", function () {
     var p = parse(q("#el-txt").value), n = p.values.length, m = q("#el-umsg");
-    if (n < NMIN) { m.textContent = T("Il faut au moins " + NMIN + " valeurs numériques ; " + n + " ont été lues.", "At least " + NMIN + " numeric values are needed; " + n + " were read."); return; }
+    if (n < NMIN) { m.textContent = T("Il faut au moins " + NMIN + " valeurs numériques ; " + n + " ont été lues.", "At least " + NMIN + " numeric values are needed; " + n + " were read."); return; }
     st.D = makeDataset(p.values, null, +q("#el-spd").value); st.user = true;
     var k = st.D.data.length, tr = Math.floor(RATIO * k);
-    m.textContent = T(k + " valeurs utilisées" + (n > NMAX ? " (sur " + n + " collées)" : "") + " : environ " + tr + " pour l’apprentissage et l’optimisation, " + (k - tr) + " pour le test." + (p.bad ? " " + p.bad + " élément(s) non numérique(s) ignoré(s)." : "") + " Toutes les valeurs sont notées (pas de masque de nuit).",
+    m.textContent = T(k + " valeurs utilisées" + (n > NMAX ? " (sur " + n + " collées)" : "") + " : environ " + tr + " pour l’apprentissage et l’optimisation, " + (k - tr) + " pour le test." + (p.bad ? " " + p.bad + " élément(s) non numérique(s) ignoré(s)." : "") + " Toutes les valeurs sont notées (pas de masque de nuit).",
       k + " values used" + (n > NMAX ? " (out of " + n + " pasted)" : "") + ": about " + tr + " for training and optimisation, " + (k - tr) + " for the test." + (p.bad ? " " + p.bad + " non-numeric item(s) ignored." : "") + " Every value is scored (no night mask).");
     start(); q("#el-optmsg").scrollIntoView({ block: "center", behavior: "smooth" });
   });

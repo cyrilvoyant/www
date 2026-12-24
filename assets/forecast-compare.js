@@ -13,14 +13,14 @@
     h: "Horizon", show: "Modèles affichés", metric: "Mesure de l’erreur", scope: "Instants comptés", day: "de jour", all: "jour et nuit",
     pre: "Six questions à poser aux données", m1: "L’erreur selon l’horizon", m2: "Prévisions et observation, du 30 mai au 2 juin 2022 (période de test), à l’horizon choisi", obs: "observation",
     names: { P: "persistance", Pc: "persistance cyclique", BLEND: "BLEND", AR: "autorégression AR", ELM: "ELM" },
-    none: "Cochez au moins un modèle.", hAria: "Horizon de prévision", best: "Le meilleur des modèles affichés à cet horizon : ", min: "min", kw: "kW", axis: "horizon de prévision",
+    none: "Cochez au moins un modèle.", hAria: "Horizon de prévision", best: "Le meilleur des modèles affichés à cet horizon : ", min: "min", kw: "kW", axis: "horizon de prévision",
     table: ["Modèle", "RMSE (kW)", "nRMSE", "nMAE", "NICE¹", "NICE²", "NICE³"], cap: "Tous les modèles à l’horizon ", errFor: "Erreur coloriée pour ", low: "prévision trop basse", high: "prévision trop haute",
-    oneL: "1 = persistance", over: "> 1 : moins bon que la persistance", good: " Entre 0 et 1 : meilleur que la persistance.", bad: " : moins bon que la persistance.",
+    oneL: "1 = persistance", over: "> 1 : moins bon que la persistance", good: " Entre 0 et 1 : meilleur que la persistance.", bad: " : moins bon que la persistance.",
     mon: ["mai", "juin"], first: "1er",
-    nNice: "NICE baisse avec l’horizon parce que l’erreur de la persistance monte plus vite que celle du modèle. L’erreur elle-même monte : choisissez la RMSE pour la voir.",
-    nFlat: "La persistance cyclique reste plate, et c’est juste : elle recopie la veille à la même heure, quel que soit l’horizon.",
-    nNight: "Sous 1 pour la persistance ? La référence de NICE est la persistance brute, qui se trompe aussi la nuit, alors que toutes les courbes sont mises à zéro la nuit. Ce n’est pas un gain de prévision.",
-    nMae: "La nMAE ne bouge pas entre « de jour » et « jour et nuit », et c’est juste : la nuit, erreur et production valent zéro, donc l’erreur moyenne et la production moyenne baissent dans la même proportion.",
+    nNice: "NICE baisse avec l’horizon parce que l’erreur de la persistance monte plus vite que celle du modèle. L’erreur elle-même monte : choisissez la RMSE pour la voir.",
+    nFlat: "La persistance cyclique reste plate, et c’est juste : elle recopie la veille à la même heure, quel que soit l’horizon.",
+    nNight: "Sous 1 pour la persistance ? La référence de NICE est la persistance brute, qui se trompe aussi la nuit, alors que toutes les courbes sont mises à zéro la nuit. Ce n’est pas un gain de prévision.",
+    nMae: "La nMAE ne bouge pas entre « de jour » et « jour et nuit », et c’est juste : la nuit, erreur et production valent zéro, donc l’erreur moyenne et la production moyenne baissent dans la même proportion.",
     nRmse: "Compter la nuit (environ la moitié des instants, avec une erreur nulle) fait baisser la RMSE mais monter la nRMSE, car la production moyenne baisse davantage. Il faut donc toujours annoncer les instants comptés."
   } : {
     h: "Horizon", show: "Models shown", metric: "Error measure", scope: "Times counted", day: "daytime", all: "day and night",
@@ -55,23 +55,23 @@
   // Each preset sets every control; its text is built from the data file, so no number is typed by hand.
   function presets() {
     return [
-      { b: fr ? "Tout de suite : 30 minutes" : "Right away: 30 minutes", h: M30, m: "RMSE", s: "day", mods: ["P", "AR", "ELM"], t: function () {
-        return fr ? "À 30 minutes, l’autorégression et le réseau de neurones font jeu égal (RMSE de " + kw("AR", M30) + " et " + kw("ELM", M30) + " kW). Ils gagnent environ " + gainPct("P", "AR", M30) + " % sur la persistance (" + kw("P", M30) + " kW). Le modèle le plus complexe n’apporte rien ici."
+      { b: fr ? "Tout de suite : 30 minutes" : "Right away: 30 minutes", h: M30, m: "RMSE", s: "day", mods: ["P", "AR", "ELM"], t: function () {
+        return fr ? "À 30 minutes, l’autorégression et le réseau de neurones font jeu égal (RMSE de " + kw("AR", M30) + " et " + kw("ELM", M30) + " kW). Ils gagnent environ " + gainPct("P", "AR", M30) + " % sur la persistance (" + kw("P", M30) + " kW). Le modèle le plus complexe n’apporte rien ici."
           : "At 30 minutes, the autoregression and the neural network are level (RMSE of " + kw("AR", M30) + " and " + kw("ELM", M30) + " kW). They gain about " + gainPct("P", "AR", M30) + "% on persistence (" + kw("P", M30) + " kW). The more complex model adds nothing here."; } },
-      { b: fr ? "Plus loin : 6 heures" : "Further ahead: 6 hours", h: H6, m: "RMSE", s: "day", mods: ["P", "AR", "ELM"], t: function () {
-        return fr ? "À 6 heures, la persistance décroche (" + kw("P", H6) + " kW) : elle recopie une valeur de l’autre bout de la journée. L’autorégression et l’ELM divisent cette erreur par environ 2,5 (" + kw("AR", H6) + " et " + kw("ELM", H6) + " kW)."
+      { b: fr ? "Plus loin : 6 heures" : "Further ahead: 6 hours", h: H6, m: "RMSE", s: "day", mods: ["P", "AR", "ELM"], t: function () {
+        return fr ? "À 6 heures, la persistance décroche (" + kw("P", H6) + " kW) : elle recopie une valeur de l’autre bout de la journée. L’autorégression et l’ELM divisent cette erreur par environ 2,5 (" + kw("AR", H6) + " et " + kw("ELM", H6) + " kW)."
           : "At 6 hours, persistence falls behind (" + kw("P", H6) + " kW): it copies a value from another part of the day. The autoregression and the ELM divide this error by about 2.5 (" + kw("AR", H6) + " and " + kw("ELM", H6) + " kW)."; } },
-      { b: fr ? "AR ou ELM ?" : "AR or ELM?", h: H6, m: "RMSE", s: "day", mods: ["AR", "ELM"], t: function () {
-        return fr ? "À 6 heures, l’ELM gagne environ " + gainPct("AR", "ELM", H6) + " % sur l’autorégression. Déplacez l’horizon : de 1 h à 6 h, ce gain reste de 3 à 5 %, et il est nul à 30 minutes. C’est à ce gain qu’il faut comparer le coût d’un modèle plus lourd."
+      { b: fr ? "AR ou ELM ?" : "AR or ELM?", h: H6, m: "RMSE", s: "day", mods: ["AR", "ELM"], t: function () {
+        return fr ? "À 6 heures, l’ELM gagne environ " + gainPct("AR", "ELM", H6) + " % sur l’autorégression. Déplacez l’horizon : de 1 h à 6 h, ce gain reste de 3 à 5 %, et il est nul à 30 minutes. C’est à ce gain qu’il faut comparer le coût d’un modèle plus lourd."
           : "At 6 hours, the ELM gains about " + gainPct("AR", "ELM", H6) + "% on the autoregression. Move the horizon: from 1 h to 6 h, this gain stays at 3 to 5%, and it is nil at 30 minutes. The cost of a heavier model must be weighed against this gain."; } },
       { b: fr ? "Recopier la veille" : "Copy the day before", h: 3, m: "RMSE", s: "day", mods: ["P", "Pc", "BLEND"], t: function () {
-        return fr ? "Recopier la veille coûte toujours " + kw("Pc", 3) + " kW. La persistance est meilleure jusqu’à 1,5 h, puis moins bonne dès 2 h (" + kw("P", 3) + " kW). BLEND, qui les combine sans aucun réseau, fait mieux que les deux à tous les horizons (" + kw("BLEND", 3) + " kW à 2 h)."
+        return fr ? "Recopier la veille coûte toujours " + kw("Pc", 3) + " kW. La persistance est meilleure jusqu’à 1,5 h, puis moins bonne dès 2 h (" + kw("P", 3) + " kW). BLEND, qui les combine sans aucun réseau, fait mieux que les deux à tous les horizons (" + kw("BLEND", 3) + " kW à 2 h)."
           : "Copying the day before always costs " + kw("Pc", 3) + " kW. Persistence is better up to 1.5 h, then worse from 2 h (" + kw("P", 3) + " kW). BLEND, which combines them with no network, beats both at every horizon (" + kw("BLEND", 3) + " kW at 2 h)."; } },
       { b: fr ? "Pire que la persistance" : "Worse than persistence", h: M30, m: "NICE2", s: "day", mods: ["P", "Pc", "BLEND"], t: function () {
-        return fr ? "À 30 minutes, recopier la veille fait moins bien que la persistance : NICE² > 1, la courbe sort du graphique par le haut. Elle n’y entre qu’à 2 h. BLEND reste sous 1 dès le départ (" + f(D.metrics.BLEND.NICE2_day[M30], 3) + ")."
+        return fr ? "À 30 minutes, recopier la veille fait moins bien que la persistance : NICE² > 1, la courbe sort du graphique par le haut. Elle n’y entre qu’à 2 h. BLEND reste sous 1 dès le départ (" + f(D.metrics.BLEND.NICE2_day[M30], 3) + ")."
           : "At 30 minutes, copying the day before does worse than persistence: NICE² > 1, the curve leaves the chart at the top. It only enters at 2 h. BLEND stays below 1 from the start (" + f(D.metrics.BLEND.NICE2_day[M30], 3) + ")."; } },
       { b: fr ? "Le piège de la nuit" : "The night trap", h: H6, m: "NICE2", s: "all", mods: ["P", "AR", "ELM"], t: function () {
-        return fr ? "En comptant la nuit, la persistance descend à " + f(D.metrics.P.NICE2_all[H6], 3) + " à 6 h : elle semble se battre elle-même. C’est un effet de périmètre, pas un progrès : le masque de nuit corrige des erreurs que la référence brute conserve."
+        return fr ? "En comptant la nuit, la persistance descend à " + f(D.metrics.P.NICE2_all[H6], 3) + " à 6 h : elle semble se battre elle-même. C’est un effet de périmètre, pas un progrès : le masque de nuit corrige des erreurs que la référence brute conserve."
           : "Counting the night, persistence falls to " + f(D.metrics.P.NICE2_all[H6], 3) + " at 6 h: it seems to beat itself. This is a scope effect, not progress: the night mask removes errors that the raw reference keeps."; } }
     ];
   }
@@ -184,7 +184,7 @@
     box.querySelector(".fc-h output").textContent = hl(h);
     chart1(box.querySelector(".fc-1"), key, hi, mods); chart2(box.querySelector(".fc-2"), hi, mods, box.querySelector(".fc-e").value);
     box.querySelector(".fc-note").textContent = notes(mk, sc, mods);
-    box.querySelector(".fc-yl").textContent = (fr ? "Ordonnée : " : "Y-axis: ") + METRICS.filter(function (m) { return m[0] === mk; })[0][1] + (mk === "RMSE" ? "" : fr ? ", sans unité" : ", unitless") + (isN ? (fr ? " (1 = persistance)" : " (1 = persistence)") : "");
+    box.querySelector(".fc-yl").textContent = (fr ? "Ordonnée : " : "Y-axis: ") + METRICS.filter(function (m) { return m[0] === mk; })[0][1] + (mk === "RMSE" ? "" : fr ? ", sans unité" : ", unitless") + (isN ? (fr ? " (1 = persistance)" : " (1 = persistence)") : "");
     // Best among the models shown, for the chosen metric (lower is better for all six).
     var best = mods.slice().sort(function (a, b) { return D.metrics[a][key][hi] - D.metrics[b][key][hi]; })[0], msg = L.none;
     if (best) {

@@ -122,11 +122,11 @@
     out.elm.textContent = fmt(e); out.pers.textContent = fmt(p);
     out.bElm.style.width = (mx ? 100 * e / mx : 0) + "%"; out.bPers.style.width = (mx ? 100 * p / mx : 0) + "%";
     var g = Math.round(100 * (1 - e / p));
-    out.gain.textContent = (fr ? "ELM : score d’intervalle " : "ELM: interval score ") + (g >= 0 ? "−" + g : "+" + (-g)) + (fr ? " % par rapport à la persistance" : "% vs persistence");
-    if (!p) out.gain.textContent = fr ? "Comparaison relative indéfinie : score de référence nul." : "Relative comparison undefined: reference score is zero.";
-    out.cov.textContent = (fr ? "PICP — bande nominale à 90 % : " : "PICP — nominal 90% band: ") +
-      Math.round(100 * s.elm[2] / s.elm[1]) + (fr ? " % du temps (ELM), " : "% of the time (ELM), ") +
-      Math.round(100 * s.pers[2] / s.pers[1]) + (fr ? " % (persistance)" : "% (persistence)");
+    out.gain.textContent = (fr ? "ELM : score d’intervalle " : "ELM: interval score ") + (g >= 0 ? "−" + g : "+" + (-g)) + (fr ? " % par rapport à la persistance" : "% vs persistence");
+    if (!p) out.gain.textContent = fr ? "Comparaison relative indéfinie : score de référence nul." : "Relative comparison undefined: reference score is zero.";
+    out.cov.textContent = (fr ? "PICP — bande nominale à 90 % : " : "PICP — nominal 90% band: ") +
+      Math.round(100 * s.elm[2] / s.elm[1]) + (fr ? " % du temps (ELM), " : "% of the time (ELM), ") +
+      Math.round(100 * s.pers[2] / s.pers[1]) + (fr ? " % (persistance)" : "% (persistence)");
     out.mil.textContent = "MIL — " + fmt(s.elm[3] / s.elm[1]) + " (ELM), " + fmt(s.pers[3] / s.pers[1]) + (fr ? " (persistance). N = " : " (persistence). N = ") + s.elm[1];
     if (c === D.obs.length - 1) box.setAttribute("data-check", (Math.abs(e - D.check.interval_score90_elm) < 0.5 && Math.abs(p - D.check.interval_score90_pers) < 0.5) ? "ok" : "fail");
   }
@@ -147,7 +147,7 @@
       dayFmt = new Intl.DateTimeFormat(fr ? "fr-FR" : "en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" });
       if (!box.querySelector(".pr-yl")) { var yl = document.createElement("small"); yl.className = "pr-yl"; yl.style.display = "block";
         var top = (D.ymax / 1000).toFixed(1).replace(".", fr ? "," : ".");
-        yl.textContent = fr ? "Ordonnée : puissance AC de la centrale (kW), de 0 en bas à " + top + " kW en haut du cadre. Abscisse : temps (heure de Paris), pas de 30 min ; fond teinté : nuit."
+        yl.textContent = fr ? "Ordonnée : puissance AC de la centrale (kW), de 0 en bas à " + top + " kW en haut du cadre. Abscisse : temps (heure de Paris), pas de 30 min ; fond teinté : nuit."
           : "Y-axis: plant AC power (kW), from 0 at the bottom to " + top + " kW at the top of the frame. X-axis: time (Paris time), 30-min steps; tinted background: night.";
         cv.parentNode.insertBefore(yl, cv); }
       colours(); prep(); size(); rng.max = String(D.obs.length - 1);

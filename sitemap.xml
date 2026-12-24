@@ -1,153 +1,190 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.cyrilvoyant.com/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/30-second-brief/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/about/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/ai-in-research/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/approach/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/cite/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/collaborate/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/complex-valued-forecasting/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/cv/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/data/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/a-propos/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/forecasting-with-less/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/gamma-index-forecast-validation/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/nice-forecast-evaluation/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/why-extreme-learning-machines/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/why-forecast-solar-power/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/attenuation-demi-epaisseur/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/congelation-energie-puissance/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/cop-carnot-machine-frigorifique/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/correlation-significativite-r2/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/courbe-roc/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/effet-compton/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/intervalles-regression/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/loi-normale/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/moteur-carnot/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/onde-electromagnetique/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/point-influent-regression/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/refroidissement-biot/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/soleil-saisons-utc/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/test-khi-deux/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/animations/test-student/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/approche/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/citer/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/collaborer/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/donnees/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/edition-scientifique-confiance/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/cours/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/correlation-regression/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/probabilites/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/statistiques-descriptives/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/cours-prevision-solaire/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-frigorifiques/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-moteurs/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/gaz-parfaits-et-reels/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/notions-de-thermodynamique/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/vapeur-d-eau/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed1-corrige/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed2-corrige/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ondes-electromagnetiques/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/excellence-rtvacos/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/fiche-30-secondes/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/ia-dans-la-recherche/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/le-fil/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/artu/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/autoevaluation-fair/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/blend/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/comparateur-previsions/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/doses-lq-lql/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/indice-gamma/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/modele-thyroide/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/nice/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/variabilite-previsibilite/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/prevision-complexe/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/projets-de-recherche/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/calculateur-bed-eqd2-lq-lql/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/lql-equiv/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/neutrons-atmospheriques-bnct/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/questioning-research/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/reference-prevision-solaire-deep-learning/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/satellite-irradiance/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/thyroid-radioiodine/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/tunnel-load-simulator/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/recits/websemantic/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/vue-d-ensemble/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/forecasting-with-less/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/gamma-index-forecast-validation/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/nice-forecast-evaluation/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/why-extreme-learning-machines/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/why-forecast-solar-power/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/overview/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/prevision-pv-reduction-dimension/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/prevision-solaire-faire-simple/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/prevision-solaire-modeles-frugaux/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/research-excellence-rtvacos/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/research-projects/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/scientific-publishing-trust/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/atmospheric-neutrons-bnct/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/bed-eqd2-calculator-lq-lql/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/lql-equiv/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/questioning-research/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/satellite-irradiance/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/solar-forecast-baseline-deep-learning/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/thyroid-radioiodine/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/tunnel-load-simulator/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/variability-memory-forecastability/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/stories/websemantic/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/correlation-regression/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/descriptive-statistics/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/probabilities/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/open-courses/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/teaching/solar-forecasting-course/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/the-thread/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/attenuation-half-value-layer/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/biot-cooling/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/carnot-heat-engine/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/chi-square-test/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/compton-scattering/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/correlation-significance-r-squared/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/electromagnetic-wave/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/fair-self-assessment/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/forecast-comparison/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/freezing-energy-power/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/influential-point-regression/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/normal-distribution/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/refrigerator-carnot-cop/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/regression-intervals/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/roc-curve/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/student-t-test/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/sun-seasons-utc/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/ontology/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/glossary/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/lexique/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/bib/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/pv-forecasting-modes/</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/modes-prevision-pv/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/modes-prevision-pv/</loc><lastmod>2026-11-10</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/modes-prevision-pv/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/jarque-bera-test/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/tools/extreme-learning-machine/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/</loc><lastmod>2026-11-13</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /></url>
-  <url><loc>https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/30-second-brief/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/about/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/ai-in-research/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/approach/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/cite/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/collaborate/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/complex-valued-forecasting/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/cv/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/data/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/a-propos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/forecasting-with-less/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/gamma-index-forecast-validation/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/nice-forecast-evaluation/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/why-extreme-learning-machines/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/why-forecast-solar-power/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/attenuation-demi-epaisseur/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/congelation-energie-puissance/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/cop-carnot-machine-frigorifique/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/correlation-significativite-r2/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/courbe-roc/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/effet-compton/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/intervalles-regression/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/loi-normale/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/moteur-carnot/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/onde-electromagnetique/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/point-influent-regression/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/refroidissement-biot/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/soleil-saisons-utc/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/test-khi-deux/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/animations/test-student/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/approche/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/citer/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/collaborer/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/donnees/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/edition-scientifique-confiance/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/bases-thermiques-aliments/cours/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/correlation-regression/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/probabilites/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/biostatistique/statistiques-descriptives/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/cours-prevision-solaire/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-frigorifiques/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/cycles-moteurs/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/gaz-parfaits-et-reels/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/notions-de-thermodynamique/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-industrielle/vapeur-d-eau/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed1-corrige/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ed2-corrige/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/enseignement/physique-pass/ondes-electromagnetiques/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/excellence-rtvacos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/fiche-30-secondes/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/ia-dans-la-recherche/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/le-fil/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/artu/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/autoevaluation-fair/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/blend/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/comparateur-previsions/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/doses-lq-lql/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/indice-gamma/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/modele-thyroide/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/nice/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/variabilite-previsibilite/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/prevision-complexe/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/projets-de-recherche/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/calculateur-bed-eqd2-lq-lql/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/lql-equiv/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/neutrons-atmospheriques-bnct/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/questioning-research/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/reference-prevision-solaire-deep-learning/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/satellite-irradiance/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/thyroid-radioiodine/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/tunnel-load-simulator/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/recits/websemantic/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/vue-d-ensemble/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/forecasting-with-less/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/gamma-index-forecast-validation/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/nice-forecast-evaluation/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/why-extreme-learning-machines/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/why-forecast-solar-power/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/overview/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/prevision-pv-reduction-dimension/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/prevision-solaire-faire-simple/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/prevision-solaire-modeles-frugaux/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/research-excellence-rtvacos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/research-projects/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/scientific-publishing-trust/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/atmospheric-neutrons-bnct/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/bed-eqd2-calculator-lq-lql/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/lql-equiv/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/questioning-research/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/satellite-irradiance/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/solar-forecast-baseline-deep-learning/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/thyroid-radioiodine/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/tunnel-load-simulator/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/variability-memory-forecastability/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/stories/websemantic/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/correlation-regression/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/descriptive-statistics/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/biostatistics/probabilities/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/open-courses/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/teaching/solar-forecasting-course/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/the-thread/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/attenuation-half-value-layer/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/biot-cooling/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/carnot-heat-engine/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/chi-square-test/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/compton-scattering/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/correlation-significance-r-squared/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/electromagnetic-wave/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/fair-self-assessment/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/forecast-comparison/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/freezing-energy-power/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/influential-point-regression/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/normal-distribution/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/refrigerator-carnot-cop/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/regression-intervals/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/roc-curve/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/student-t-test/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/sun-seasons-utc/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/ontology/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/glossary/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/lexique/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/bib/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/pv-forecasting-modes/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/modes-prevision-pv/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/modes-prevision-pv/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/modes-prevision-pv/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/pv-forecasting-modes/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/jarque-bera-test/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/jarque-bera-test/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/tools/extreme-learning-machine/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/tools/extreme-learning-machine/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /></url>
+  <url><loc>https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/" /></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/electre-carnot-mines-electrification/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/electre-carnot-mines-electrification/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/visiting-professor-at-the-university-of-kragujevac-serbia/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/visiting-professor-at-the-university-of-kragujevac-serbia/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/tunnel-load-simulator-an-open-source-generator-for-synthetic-road-tunnel/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/when-sunlight-stops-being-direct/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/when-sunlight-stops-being-direct/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/excellence-scientifique-a-l-ere-de-l-ia-du-seo-au-geo/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/invisible-research-has-no-impact-engineering-scientific-influence-in-the-ai-era/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/quality-control-framework-for-tilted-solar-irradiance/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/quality-control-framework-for-tilted-solar-irradiance/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/towards-personalized-radio-iodine-therapy-modeling-dynamics-and-clinical/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/grateful-to-be-included-in-the-2025-stanford-elsevier-top-2-scientists-ranking/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/transfer-learning-for-wind-speed-forecasting-a-scalable-approach-for-data/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/from-trends-to-insights-a-text-mining-analysis-of-solar-energy-forecasting-2017/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/a-simple-method-for-quickly-estimating-solar-irradiance-forecast-errors/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/new-release-lql-equiv-open-source-software-for-biologically-equivalent-dose/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/comparative-study-of-feature-selection-techniques-for-machine-learning-based/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/comparative-study-of-feature-selection-techniques-for-machine-learning-based/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/improving-clinical-decision-making-in-radiotherapy-a-comparative-analysis-of/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/on-the-importance-of-clearsky-model-in-short-term-solar-radiation-forecasting/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/academic-visibility-why-publishing-isn-t-enough-anymore/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/academic-visibility-why-publishing-isn-t-enough-anymore/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/"/></url>
+<url><loc>https://www.cyrilvoyant.com/fr/charte-editoriale/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/editorial-policy/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/charte-editoriale/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/editorial-policy/"/></url>
+<url><loc>https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/latest-publications-and-news/frugalcast-34-forecasting-models/"/></url>
+<url><loc>https://www.cyrilvoyant.com/editorial-policy/</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.cyrilvoyant.com/editorial-policy/"/><xhtml:link rel="alternate" hreflang="fr" href="https://www.cyrilvoyant.com/fr/charte-editoriale/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyrilvoyant.com/editorial-policy/"/></url>
 </urlset>

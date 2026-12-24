@@ -13,3 +13,110 @@
 .xs-crumbs span[aria-current] { color: #172536; }
 .xs-foot { font: 13.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #46586a; }
 @media (max-width: 600px) { .xs-bar .xs-in { gap: 2px 12px; } .xs-bar .xs-lang { margin-left: 0; } }
+/* One line at every width: a round search button, short names (23 December 2026). */
+.xs-bar .xs-in > a { white-space: nowrap; padding-block: 4px; }
+.xs-bar .xs-in { max-width: 1600px; padding-inline: 28px; }
+.xs-bar .site-search { margin-left: auto; }
+@media (min-width: 721px) { .xs-bar .xs-in > .xs-lang { box-shadow: none; } }
+.xs-bar .site-search button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: #172536; }
+.xs-bar .site-search + .xs-lang { margin-left: 0; }
+@media (min-width: 721px) and (max-width: 1200px) { .xs-bar .xs-in { gap: 4px 10px; padding-inline: 14px; } }
+@media (min-width: 721px) and (max-width: 1349px) { .xs-bar .site-search { display: none; } .xs-bar .site-search + .xs-lang { margin-left: auto; } }
+/* On a phone: only the name and the language here, all the links are in the menu just below. */
+@media (max-width: 999px) and (scripting: enabled) { .xs-bar .xs-in > a:not(.xs-name):not(.xs-lang):not(.xs-logo) { display: none; } .xs-bar .xs-in > .xs-lang { margin-left: auto; box-shadow: none; } }
+.ic { flex: none; width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.24em; }
+.xs-bar, .xs-bar *, .site-tree, .site-tree * { box-sizing: border-box; } main code { overflow-wrap: anywhere; } main pre code { overflow-wrap: normal; }
+/* The visual guide: one colour per section, a title band, icons before section titles */
+main { --pc: #07569a; } main[data-sec=tools] { --pc: #2f7a4b; } main[data-sec=courses] { --pc: #8a6410; } main[data-sec=codes] { --pc: #9a4330; } main[data-sec=home] { --pc: #2b4a6b; }
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 34px; align-items: center; margin: 14px 0 26px; padding: 26px 30px; border: 1px solid color-mix(in srgb, var(--pc) 22%, #fff); border-radius: 20px; background: linear-gradient(112deg, color-mix(in srgb, var(--pc) 11%, #fff), #fff 78%); }
+main .page-head h1 { margin: 0; } .page-head h1 + p { margin: 14px 0 0; } main .page-head p.subtitle { margin: 12px 0 0; }
+/* a title that opens a box needs no empty line above it; the legend of a table takes the width of the text */
+main :is(.note, .try, .run, .theory, .on-www, .fc, .cx) > h2:first-child { margin-top: .55em; }
+/* Greek letters: Segoe UI (Windows) puts the accents of σ̂ or κ̄ beside the letter, Calibri puts them right; other systems keep their own font */
+@font-face { font-family: "CV Greek"; src: local("Calibri"); unicode-range: U+0300-036F, U+0370-03FF; size-adjust: 107%; }
+@font-face { font-family: "CV Greek"; font-weight: 600 900; src: local("Calibri Bold"); unicode-range: U+0300-036F, U+0370-03FF; size-adjust: 107%; }
+@font-face { font-family: "CV Greek"; font-style: italic; src: local("Calibri Italic"); unicode-range: U+0300-036F, U+0370-03FF; size-adjust: 107%; }
+body { font-family: "CV Greek", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+main .ai-explanation + div { margin-top: 16px; }
+main .ai-explanation ~ details { margin-top: 10px; }
+main table:not(.cvt-table) > caption { display: block; width: auto; max-width: 64rem; margin: 0 0 8px; text-align: left; } .page-head .eyebrow { margin: 0 0 8px; }
+main .page-head .page-art { display: block; width: clamp(180px, 19vw, 262px); height: auto; margin: 0; border: 1px solid color-mix(in srgb, var(--pc) 16%, #fff); border-radius: 14px; background: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--pc) 13%, transparent); }
+main h2 > .ic.hi { width: 1.62em; height: 1.62em; margin: 0 .5em 0 0; padding: .3em; border-radius: .46em; background: color-mix(in srgb, var(--pc) 12%, #fff); color: var(--pc); vertical-align: -.44em; }
+main h2 > .ic.hi { display: inline-block; }
+main h2:has(> .ic.hi) { padding-left: 2.12em; text-indent: -2.12em; }
+main h2:has(> .ic.hi) > * { text-indent: 0; }
+main summary h2:has(> .ic.hi) { padding-left: 0; text-indent: 0; }
+main .cvt-btn { margin: 3px 0; }
+/* a formula and the punctuation that follows it stay on the same line; a long formula can still be cut inside */
+@media (max-width: 600px) {
+  main .cvt-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 6px; }
+  main .cvt-row > span { grid-column: 1; grid-row: 1; }
+  main .cvt-row > output { grid-column: 2; grid-row: 1; min-width: 0; text-align: right; }
+  main .cvt-row > input[type=range] { grid-column: 1 / -1; grid-row: 2; width: 100%; margin-inline: 0; }
+  main .cvt-sticky .cvt-grid:not(:has(> :nth-child(5))) { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  main .st-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .st-control :is(select, input[type=range]) { width: 100%; max-width: 100%; box-sizing: border-box; }
+}
+:where(main) :where(select, input, button) { font-family: inherit; }
+:where(.bnct-mc, .bnct-lab) :is(select, button) { font-size: .95rem; }
+:where(main) input[type=range] { accent-color: var(--link); }
+main p > select { font: inherit; padding: 5px 8px; border: 1px solid #aebfcb; border-radius: 8px; background: #fff; color: inherit; margin: 3px 8px 3px 4px; }
+main p > input[type=range] { vertical-align: middle; }
+.nw { white-space: nowrap; } .nw > :is(span, math) { white-space: normal; } .nw.s > :is(span, math) { white-space: nowrap; }
+main .btns:has(> button), main .st-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Every frame of a page ends at the same place; the text inside keeps a comfortable length */
+@media (min-width: 1000px) {
+  main :is(.brief, aside.thread, .theory, .links-box, details, blockquote, ol.steps, dl.pf-defs, pre) { max-width: none; }
+  main :is(p.brief, p.collab-note, p.med-note, p.formula, p.reader-key, p.note, p.rtv-eq) { max-width: none; padding-right: max(16px, calc(100% - 64rem)); }
+  main :is(ol.steps > li, dl.pf-defs > div) { padding-right: max(16px, calc(100% - 64rem)); }
+}
+main .cvt-grid > .cvt-num:only-child { grid-column: 1 / -1; }
+main .principle { border-radius: 1em; }
+main .st-lab > :first-child { margin-top: 0; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 1000; padding: 10px 14px; background: #172536; color: #fff; border-radius: 0 0 6px 6px; }
+.skip-link:focus { top: 0; color: #fff; }
+main .principle { display: inline-block; text-wrap: balance; } /* pill */
+main summary > h2 + .pe-more, main summary > h3 + .pe-more { margin-left: .7em; }
+main blockquote { overflow-wrap: anywhere; }
+/* The title bar: the word of the current section is bold, but every word keeps the place of its bold form, so nothing moves from one section to the next */
+.xs-bar .xs-in > a[data-t] { display: inline-grid; justify-items: center; }
+.xs-bar .xs-in > a[data-t]::after { content: attr(data-t); content: attr(data-t) / ""; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+.xs-bar .xs-in > .xs-here { border-bottom: 0; box-shadow: inset 0 -2px #f0c75e; }
+@media (max-width: 480px) { .xs-bar .xs-in > a { line-height: 32px; min-height: 32px; } .xs-bar .xs-in > .xs-lang { display: grid; place-content: center; width: 38px; height: 38px; padding: 0; line-height: 1; } }
+@media (min-width: 760px) and (max-width: 939px) { .site-tree .site-search input { padding-inline: 6px; } .site-layout.site-layout { grid-template-columns: 206px minmax(0, 1fr); gap: 6px; padding: 0 8px; } .site-maincol main.site-main, .site-maincol main { padding-left: 18px; padding-right: 18px; } .page-head { padding: 20px; gap: 14px 20px; } main .page-head .page-art { width: 150px; } .course-catalogue .course-entry { grid-template-columns: 180px 1fr; } }
+main summary > h2, main summary > h3 { display: inline; }
+.xs-bar .site-search { align-items: center; gap: 5px; } .xs-bar .site-search input { width: 150px; padding: 5px 8px; border: 1px solid #8fa3b8; border-radius: 5px; font: inherit; } .xs-bar .site-search button { border: 1px solid #8fa3b8; border-radius: 5px; background: #fff; cursor: pointer; } .xs-bar .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (min-width: 1350px) { .xs-bar .site-search { display: flex; } } @media (min-width: 1350px) and (max-width: 1439px) { .xs-bar .site-search input { width: 112px; padding-inline: 6px; } } @media (max-width: 720px) { .xs-bar .xs-in > .site-search { display: none; } }
+main .ic.br { width: 1.5em; height: 1.5em; margin-right: .4em; color: var(--pc); vertical-align: -.38em; }
+@media (max-width: 720px) { .page-head { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 18px; border-radius: 16px; } main .page-head .page-art { order: -1; width: 136px; border-radius: 10px; box-shadow: none; } }
+@media print { .page-head { border: 0; padding: 0; background: none; } .page-art { display: none !important; } }
+/* The complexity ladder: seven boxes, 0 to 6 */
+main figure.lvl { container-type: inline-size; max-width: none; } main figure.lvl .lvl-steps { grid-template-columns: repeat(7, minmax(0, 1fr)); } main figure.lvl .lvl-step { min-height: calc(104px + var(--h) * 24px); overflow-wrap: break-word; hyphens: auto; }
+.lvl-step.cmp { border-style: dashed; border-color: #8fa3b8; background: #fff; color: #41566b; } .lvl-step .lvl-flag a { color: inherit; text-underline-offset: 2px; } .lvl-step .lvl-flag { line-height: 1.45; }
+@container (max-width: 760px) { main figure.lvl .lvl-steps { grid-template-columns: minmax(0, 1fr); gap: 5px; } main figure.lvl .lvl-step { order: calc(7 - var(--h)); min-height: 0; width: calc(46% + var(--h) * 9%); flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; border-radius: 3px 8px 8px 3px; font-size: .86rem; } main figure.lvl .lvl-flag { flex-basis: 100%; margin: 0; padding: 0; } }
+/* Courses */
+.course-catalogue .course-entry { margin: 18px 0; padding: 20px; border: 1px solid #d3dee9; border-radius: 18px; background: #fff; transition: box-shadow .18s ease; } .course-catalogue .course-entry:hover { box-shadow: 0 10px 28px #17253617; }
+.course-catalogue .course-entry .ce-img img { border: 1px solid #eadfc4; border-radius: 14px; background: linear-gradient(135deg, #fbf6e9, #fff 70%); }
+main .course-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .course-tools a { padding: 5px 13px; border: 1px solid #c3d3e2; border-radius: 999px; background: #f6f9fc; font-size: .92rem; text-decoration: none; } .course-tools a:hover { border-color: #07569a; background: #e8f1f9; }
+.course-entry .go a { display: inline-block; padding: 9px 20px; border-radius: 999px; background: #07569a; color: #fff; font-weight: 650; text-decoration: none; } .course-entry .go a:hover { background: #064680; }
+/* Breadcrumb, same look on both sites */
+main .xs-crumbs, main .crumbs { display: block; width: auto; margin: 10px 0 0; padding: 0; border: 0; font: .85rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #46586a; }
+/* On the same topic: understand, try, redo, learn */
+main .same-topic { display: block; max-width: none; margin: 44px 0 8px; padding: 22px 24px 20px; border: 1px solid #d3dee9; border-radius: 16px; background: linear-gradient(135deg, #f1f6fb, #fff 70%); font-size: 1rem; }
+main .same-topic h2 { max-width: none; margin: 0 0 14px; font-size: 1.22rem; }
+.same-topic > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 178px), 1fr)); gap: 16px 24px; }
+main .same-topic h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: .84rem; letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+.same-topic .st-u { --c: #07569a; } .same-topic .st-t { --c: #2f7a4b; } .same-topic .st-r { --c: #9a4330; } .same-topic .st-l { --c: #83600a; } .same-topic .st-n { --c: #5a4b86; }
+.same-topic h3 .ic { width: 20px; height: 20px; }
+main .same-topic ul { max-width: none; margin: 0; padding: 0; list-style: none; } .same-topic li { margin: 0; padding: 0; }
+.same-topic li a { display: block; padding: 5px 0; color: #172536; font-size: .97rem; line-height: 1.4; text-decoration: none; } .same-topic li a:hover { color: var(--c); text-decoration: underline; }
+@media (max-width: 720px) { main .same-topic { padding: 18px 16px; } .same-topic li a { padding: 9px 0; } }
+.site-maincol > footer { width: 100%; max-width: 1280px; box-sizing: border-box; margin: 26px 0 0; font-size: .9rem; } footer .brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; } footer .brand img { width: 110px; height: auto; }
+.page-date { font-size: .88rem; color: #46586a; }
+/* Mines Paris - PSL and O.I.E., the same mark as in FrugalCast. */
+.xs-bar .xs-in { padding-block: 0; min-height: 47px; }
+.xs-bar .xs-in > .xs-logo { flex: none; display: flex; align-self: stretch; align-items: center; gap: 10px; padding: 0 12px 0 10px; text-decoration: none; border-radius: 6px; }
+.xs-bar .xs-logo img { display: block; width: auto; height: 40px; } .xs-bar .xs-logo:hover { background: #ffffff14; } .xs-oie { padding-left: 10px; border-left: 1px solid #ffffff73; color: #fff; font-size: 15px; font-weight: 650; line-height: 26px; letter-spacing: .02em; white-space: nowrap; }
+.xs-bar .xs-logo:focus-visible { outline: 3px solid #f0c75e; outline-offset: -3px; }
+@media (max-width: 1240px) { .xs-bar .xs-in > .xs-logo { padding-inline: 4px; gap: 7px; } .xs-bar .xs-logo img { height: 32px; } .xs-oie { padding-left: 7px; font-size: 13px; line-height: 22px; } }
+@media (max-width: 720px) { .xs-bar .xs-in { padding-inline: 0 12px; } .xs-bar .xs-in > .xs-logo { padding-inline: 10px; } }

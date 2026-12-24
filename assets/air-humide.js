@@ -3,7 +3,7 @@
   if (!lab) return;
   const controls = ['temperature', 'pressure', 'water'].map(id => lab.querySelector('#humid-' + id));
   const [temperature, pressure, water] = controls;
-  const plot = lab.querySelector('svg');
+  const plot = lab.querySelector('.humid-figure svg');
   const summary = lab.querySelector('[data-humid-status]');
   const number = (value, digits = 1) =>
     value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -62,7 +62,7 @@
     const rh = 100 * vaporPressure(vapor, p) / saturationPressure(t);
     const dew = dewPoint(vaporPressure(vapor, p));
     const threshold = dewPoint(vaporPressure(total, p));
-    show('rh', number(Math.min(100, rh)) + ' %');
+    show('rh', number(Math.min(100, rh)) + ' %');
     show('dew', dew === null ? 'Air sec' : dew < -45 ? '< −45 °C' : number(dew) + ' °C');
     show('vapor', number(vapor, 2) + ' g/kg');
     show('liquid', number(condensate, 2) + ' g/kg');
@@ -73,7 +73,7 @@
     } else if (threshold >= 0) {
       summary.textContent = 'En refroidissant à pression constante, la condensation débute à ' + number(threshold) + ' °C.';
     } else {
-      summary.textContent = 'La saturation n’est pas atteinte entre 0 et 40 °C pour cette quantité d’eau.';
+      summary.textContent = 'La saturation n’est pas atteinte entre 0 et 40 °C pour cette quantité d’eau.';
     }
     draw(t, p, total, vapor, threshold);
   }

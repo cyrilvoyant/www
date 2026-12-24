@@ -88,7 +88,7 @@ cv:forecast-evaluation a skos:Concept ;
     skos:altLabel "forecast verification"@en ;
     skos:definition "Une erreur n'a de sens que face à une référence : mêmes cibles, périmètre annoncé, plusieurs normes d'erreur, puis un test de la différence."@fr, "An error only makes sense against a reference: same targets, stated scope, several error norms, then a test of the difference."@en ;
     skos:broader cv:forecasting ;
-    skos:narrower cv:gamma-index, cv:mae, cv:nice, cv:nmae, cv:nrmse, cv:rmse ;
+    skos:narrower cv:gamma-index, cv:mae, cv:mroc, cv:nice, cv:nmae, cv:nrmse, cv:rmse ;
     skos:related cv:forecasting, cv:mae, cv:nice, cv:persistence, cv:rmse ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/>, <https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/>, <https://cyrilvoyant.github.io/methods/nice-metrics.html> ;
     dcterms:source <https://doi.org/10.1016/j.seta.2025.104588> .
@@ -198,7 +198,7 @@ cv:ar2 a skos:Concept ;
     skos:altLabel "second-order autoregression"@en ;
     skos:definition "Une régression sur les deux dernières valeurs connues. Brute : sans retirer le cycle. Elle sert à mesurer ce que le retrait du cycle rapporte."@fr, "A regression on the last two known values. Raw: without removing the cycle. It measures what removing the cycle brings."@en ;
     skos:broader cv:forecasting ;
-    skos:related cv:deseasonalization, cv:elm, cv:persistence ;
+    skos:related cv:deseasonalization, cv:elm, cv:mroc, cv:persistence ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/>, <https://www.cyrilvoyant.com/stories/variability-memory-forecastability/>, <https://cyrilvoyant.github.io/methods/solar-forecasting-made-simple.html> .
 
 cv:elm a skos:Concept ;
@@ -209,7 +209,7 @@ cv:elm a skos:Concept ;
     skos:altLabel "ELM"@en, "frugal learner"@en ;
     skos:definition "Une Extreme Learning Machine garde une couche cachée aléatoire et ajuste les sorties par une résolution analytique, ce qui évite un entraînement profond itératif."@fr, "The Extreme Learning Machine retains a random hidden layer and fits its output coefficients analytically, avoiding iterative deep-network training."@en ;
     skos:broader cv:forecasting ;
-    skos:related cv:ar2, cv:mimo, cv:persistence ;
+    skos:related cv:ar2, cv:mimo, cv:mroc, cv:persistence ;
     skos:exactMatch <http://www.wikidata.org/entity/Q21948731> ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/actualites/why-extreme-learning-machines/>, <https://www.cyrilvoyant.com/latest-publications-and-news/why-extreme-learning-machines/>, <https://cyrilvoyant.github.io/methods/pv-elm.html> ;
     dcterms:source <https://doi.org/10.1016/j.apenergy.2026.127599> .
@@ -346,9 +346,22 @@ cv:nice a skos:Concept ;
     skos:definition "L'erreur de la prévision divisée par celle de la persistance, aux mêmes dates et au même horizon. 0 : parfaite. 1 : autant d'erreur que la persistance. Au-dessus de 1, on l'écrit « > 1 » : moins bonne que la persistance."@fr, "The forecast error divided by that of persistence, at the same dates and horizon. 0: perfect. 1: as much error as persistence. Above 1 it is written “> 1”: worse than persistence."@en ;
     schema:unitText "sans unité"@fr, "dimensionless"@en ;
     skos:broader cv:forecast-evaluation ;
-    skos:related cv:artu, cv:blend, cv:forecast-evaluation, cv:horizon, cv:mae, cv:nrmse, cv:persistence, cv:rmse ;
+    skos:related cv:artu, cv:blend, cv:forecast-evaluation, cv:horizon, cv:mae, cv:mroc, cv:nrmse, cv:persistence, cv:rmse ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/nice/>, <https://www.cyrilvoyant.com/latest-publications-and-news/nice-forecast-evaluation/>, <https://cyrilvoyant.github.io/methods/nice-metrics.html> ;
     dcterms:source <https://doi.org/10.1016/j.seta.2025.104588> .
+
+cv:mroc a skos:Concept ;
+    skos:inScheme cv:cv-concepts ;
+    skos:notation "mroc" ;
+    skos:prefLabel "MRoC"@fr, "MRoC"@en ;
+    skos:altLabel "rendement marginal de la complexité"@fr, "Marginal Return of Complexity"@fr ;
+    skos:altLabel "Marginal Return of Complexity"@en ;
+    skos:definition "Le gain de score obtenu chaque fois que la taille du modèle (son nombre de paramètres en mémoire) est multipliée par dix. Positif : le modèle plus gros aide. Proche de zéro : il n'apporte rien. Négatif : il fait moins bien."@fr, "The skill gained each time the size of the model (its number of parameters in memory) is multiplied by ten. Positive: the larger model helps. Near zero: it brings nothing. Negative: it does worse."@en ;
+    schema:unitText "sans unité"@fr, "dimensionless"@en ;
+    skos:broader cv:forecast-evaluation ;
+    skos:related cv:ar2, cv:elm, cv:nice ;
+    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/actualites/energy-ai-frugal-forecasting/>, <https://www.cyrilvoyant.com/latest-publications-and-news/energy-ai-frugal-forecasting/>, <https://cyrilvoyant.github.io/methods/pv-elm.html> ;
+    dcterms:source <https://doi.org/10.1016/j.egyai.2026.100990> .
 
 cv:scv a skos:Concept ;
     skos:inScheme cv:cv-concepts ;

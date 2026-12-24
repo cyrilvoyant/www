@@ -10,75 +10,126 @@ Laboratory: Centre O.I.E. (Observation, Impacts, Energy), Mines Paris - PSL
 Adrien Chatel: https://orcid.org/0009-0006-5581-7685
 Ahmed A Ewees: https://orcid.org/0000-0002-0666-7055
 Alan Julien: https://orcid.org/0009-0003-0247-0663
+Alban Kuriqi: https://orcid.org/0000-0001-7464-8377
 Ali Omran Al-Sulttani: https://orcid.org/0000-0001-8734-5287
 Andreas Kazantzidis: https://orcid.org/0009-0005-6612-4991
+Andrei Damian: https://orcid.org/0000-0002-7682-8475
 Asaad M Armanuos: https://orcid.org/0000-0002-4134-0429
+Auline Rodler: https://orcid.org/0000-0002-2090-9487
+Azeddine Frimane: https://orcid.org/0000-0001-8427-0718
 Bilel Zerouali: https://orcid.org/0000-0003-4735-9750
 Candice Banes: https://orcid.org/0009-0003-6656-8168
+Carlos F. M. Coimbra: https://orcid.org/0000-0002-9428-3931
+Cédric Join: https://orcid.org/0000-0001-6304-1262
+Christian A. Gueymard: https://orcid.org/0000-0003-0362-4655
+Christophe Paoli: https://orcid.org/0000-0002-3093-1119
 Claudio Francesco Nicolosi: https://orcid.org/0009-0001-2962-6643
 David Taieb: https://orcid.org/0000-0002-0400-7600
 Dazhi Yang: https://orcid.org/0000-0003-2162-6873
+Dennis van der Meer: https://orcid.org/0000-0002-9473-4536
+Dimitrios P. Zafirakis: https://orcid.org/0000-0001-8440-8270
 Elena Magliaro: https://orcid.org/0009-0009-8057-1957
 Elke Lorenz: https://orcid.org/0000-0002-7475-1048
+Emmanuel Guillot: https://orcid.org/0000-0002-0552-0262
 Eric Postma: https://orcid.org/0000-0001-9627-1523
+Esmaeel Dodangeh: https://orcid.org/0000-0002-4554-3231
 Fei Wang: https://orcid.org/0000-0002-7332-9726
+Fernando Antonanzas-Torres: https://orcid.org/0000-0001-7395-425X
+Florent Montignac: https://orcid.org/0000-0003-3549-2319
+Frank Vignola: https://orcid.org/0000-0002-0457-2829
 Gabriel Chesnoiu: https://orcid.org/0009-0005-6831-7607
 Ghjuvan Antone Faggianelli: https://orcid.org/0000-0002-9954-5910
 Gilles Notton: https://orcid.org/0000-0002-6267-9632
+Gordon Reikard: https://orcid.org/0000-0003-2574-0745
 Guang-Bin Huang: https://orcid.org/0000-0002-2480-4965
+Hadrien Verbois: https://orcid.org/0000-0003-1997-9223
 Hai Tao: https://orcid.org/0000-0002-6156-1974
 Haifa Harrouch: https://orcid.org/0009-0001-5988-4803
 Hanene Guesmi: https://orcid.org/0009-0000-2389-1406
+Hans Georg Beyer: https://orcid.org/0000-0002-1713-465X
 Hassen Bouzgou: https://orcid.org/0000-0003-3685-1213
 Haytham El-Houari: https://orcid.org/0009-0004-8728-6562
+Hossein Bonakdari: https://orcid.org/0000-0001-6169-3654
+Ian Marius Peters: https://orcid.org/0000-0002-1725-0909
 Ilyes Abidi: https://orcid.org/0000-0002-9769-0188
+Isa Ebtehaj: https://orcid.org/0000-0002-6906-629X
 Jaap van den Herik: https://orcid.org/0000-0001-9751-761X
 Jamie M. Bright: https://orcid.org/0000-0002-9465-3453
+Jan G. De Gooijer: https://orcid.org/0000-0002-5434-8550
 Jan Kleissl: https://orcid.org/0000-0003-4364-0211
 Javier Almorox: https://orcid.org/0000-0003-1523-0979
+Javier Antonanzas: https://orcid.org/0000-0002-8042-9207
 Jean-Laurent Duchaud: https://orcid.org/0000-0001-7490-7260
 Jeroen Baas: https://orcid.org/0000-0001-8005-4153
+Jie Zhang: https://orcid.org/0000-0001-7478-5670
 Jihad A. Younis: https://orcid.org/0000-0001-7116-3251
 John P. A. Ioannidis: https://orcid.org/0000-0003-3118-6859
+John W. Boland: https://orcid.org/0000-0003-1132-7589
 Josselin Le Gal La Salle: https://orcid.org/0000-0003-0126-3796
+Kacem Gairaa: https://orcid.org/0000-0003-1730-1013
+Kahina Dahmani: https://orcid.org/0000-0003-2956-1525
 Kamel Abdeladim: https://orcid.org/0000-0001-5087-7538
+Konstantinos J. Chalvatzis: https://orcid.org/0000-0001-9829-7030
 Lionel Ménard: https://orcid.org/0009-0002-2156-8538
+Luigi Cirocco: https://orcid.org/0000-0002-7376-1295
 Luis Antonio García Gutiérrez: https://orcid.org/0000-0002-3480-1784
 Maher Jebali: https://orcid.org/0000-0002-1312-5537
 Maklewa Agoundedemba: https://orcid.org/0000-0001-7537-4080
+Mandeep Kaur Saggi: https://orcid.org/0000-0003-1428-6073
 Marc Muselli: https://orcid.org/0000-0002-2786-2749
 Marie Fusella Giuntini: https://orcid.org/0009-0002-2031-4077
+Marie-Laure Nivet: https://orcid.org/0000-0003-1425-4450
+Marius Paulescu: https://orcid.org/0000-0002-3232-243X
 Martin János Mayer: https://orcid.org/0000-0001-5631-6117
+Martin Leiva: https://orcid.org/0009-0002-0292-4912
 Mathieu David: https://orcid.org/0000-0002-7382-1294
 Mathilde Marchand-Lasserre: https://orcid.org/0009-0003-9067-9570
+Mawloud Guermoui: https://orcid.org/0000-0002-3691-9874
+Merlinde J. Kay: https://orcid.org/0000-0002-6003-2034
+Michel Fliess: https://orcid.org/0000-0001-7108-7084
 Milan Despotović: https://orcid.org/0000-0003-3144-5945
 Mohammed Asloune: https://orcid.org/0009-0004-0183-2156
 Mohammed Majeed Hameed: https://orcid.org/0000-0002-9366-9162
 Nadhir Al-Ansari: https://orcid.org/0000-0002-6790-2653
 Nadjem Bailek: https://orcid.org/0000-0001-9051-8548
 Nicolas Fichaux: https://orcid.org/0009-0008-2824-0387
+Olivier Liandrat: https://orcid.org/0009-0006-7092-2862
+Oscar Perpiñán-Lamigueiro: https://orcid.org/0000-0002-4134-7196
 Paolo Stringari: https://orcid.org/0000-0002-5403-9328
 Philippe Blanc: https://orcid.org/0000-0002-6345-0004
 Philippe Lauret: https://orcid.org/0000-0003-2959-6146
+Philippe Poggi: https://orcid.org/0000-0003-4622-5873
+Pierrick Haurant: https://orcid.org/0000-0002-5904-5487
 Rabab Triki: https://orcid.org/0000-0002-4532-4864
+Rabah Dizène: https://orcid.org/0009-0007-1634-179X
+Ravinesh Chand Deo: https://orcid.org/0000-0002-2290-6749
 Richard Perez: https://orcid.org/0000-0001-8064-3281
+Robert Blaga: https://orcid.org/0000-0002-1977-495X
 Rodanthi-Elisavet Mamouri: https://orcid.org/0000-0003-4836-8560
 Rodrigo Amaro e Silva: https://orcid.org/0000-0002-2813-150X
 Roy Boverhof: https://orcid.org/0000-0002-7299-680X
+Ruben Urraca: https://orcid.org/0000-0003-0453-1143
+Salim Heddam: https://orcid.org/0000-0002-8055-8463
 Shamsuddin Shahid: https://orcid.org/0000-0001-9621-6452
 Sinan Q Salih: https://orcid.org/0000-0003-0717-7506
+Soteris A. Kalogirou: https://orcid.org/0000-0002-3654-1437
+Stefano Alessandrini: https://orcid.org/0000-0003-2977-5697
+Sven Killinger: https://orcid.org/0000-0001-8197-5181
 Sylvain Cros: https://orcid.org/0000-0002-7702-2123
+Tao Hong: https://orcid.org/0000-0003-2421-7290
 Ted Soubdhan: https://orcid.org/0000-0002-6402-8438
 Thomas Carriere: https://orcid.org/0000-0003-3529-6801
 Ufuk Beyaztas: https://orcid.org/0000-0002-5208-4950
+Viorel Badescu: https://orcid.org/0000-0002-7708-5108
 Xavier Silvani: https://orcid.org/0000-0002-0387-1667
 Yoan Jheelan: https://orcid.org/0009-0002-2075-3571
+Yong Shuai: https://orcid.org/0000-0001-9379-9701
 Yves-Marie Saint-Drenan: https://orcid.org/0000-0003-1471-1092
 Zaher Mundher Yaseen: https://orcid.org/0000-0003-3344-214X
 Zhao Zhen: https://orcid.org/0000-0001-5406-6441
 
 /* SITE */
-Last update: 2026-11-04
+Last update: 2026-12-24
 Language: English, French
 Licence of texts and courses: CC BY 4.0
 Standards: HTML5, schema.org JSON-LD, Atom, sitemap, llms.txt

@@ -56,15 +56,15 @@
     var labels=[T('ARTU (table publiée)','ARTU (published table)'),T('Persistance','Persistence'),T('Moyenne passée','Historical mean')];
     function draw() {
       result=calculate(tables,state);
-      box.querySelectorAll('[data-value]').forEach(function(o){var key=o.dataset.value;o.textContent=fmt(state[key],key==='phi'?1:key==='cycle'?2:0);});
+      box.querySelectorAll('[data-value]').forEach(function(o){var key=o.dataset.value;o.textContent=fmt(state[key],key==='phi'||key==='cycle'?2:0);});
       if($('[data-h-unit]'))$('[data-h-unit]').textContent=T('pas',state.h===1?'step':'steps');
       box.querySelectorAll('[data-case]').forEach(function(e){var cases={random:[0,0],memory:[.9,0],cycle:[.7,.2]},v=cases[e.dataset.case];e.setAttribute('aria-pressed',String(state.phi===v[0]&&state.cycle===v[1]));});
       var c=result.coeff,w=c.weights;
       $('[data-coeff]').innerHTML='<span><b>ρ(h) = '+fmt(result.r1,3)+'</b> · <b>ρ(2h) = '+fmt(result.r2,3)+'</b>'+help('rho',T('les corrélations','correlations'))+'</span><span><b>K = '+fmt(c.K,3)+'</b>'+help('K','K')+' · <b>α = '+fmt(c.alpha,3)+'</b>'+help('alpha','alpha')+'</span>';
-      $('[data-train]').textContent=T('Les corrélations (Pearson entre paires décalées) et la moyenne utilisent les 960 premières valeurs seulement. Après 24 pas de tampon, 480 cibles servent au test : les coefficients restent fixes, les dernières mesures disponibles avancent avec chaque origine de prévision.','Correlations (Pearson on lagged pairs) and the mean use only the first 960 values. After a 24-step buffer, 480 targets form the test: coefficients stay fixed while the latest available measurements advance with each forecast origin.');
+      $('[data-train]').textContent=T('Les corrélations (Pearson entre paires décalées) et la moyenne utilisent les 960 premières valeurs seulement. Après 24 pas de tampon, 480 cibles servent au test : les coefficients restent fixes, les dernières mesures disponibles avancent avec chaque origine de prévision.','Correlations (Pearson on lagged pairs) and the mean use only the first 960 values. After a 24-step buffer, 480 targets form the test: coefficients stay fixed while the latest available measurements advance with each forecast origin.');
       var names=[T('Poids de la dernière valeur connue','Weight of the last known value'),T('Poids de la valeur h pas plus tôt','Weight of the value h steps earlier'),T('Poids de la moyenne passée','Weight of the historical mean')];
       $('[data-weights]').innerHTML=w.map(function(x,i){return '<div><span>'+names[i]+'</span><strong>'+fmt(x,3)+'</strong><small>'+['S = α + K','−P = −αK','1 + P − S'][i]+help(i===1?'P':'S',i===1?'P':'S')+'</small></div>';}).join('');
-      $('[data-sum]').innerHTML=T('Somme des poids = ','Sum of weights = ')+fmt(w.reduce(function(s,x){return s+x;},0),3)+T('. Ils peuvent être négatifs : ARTU n’est pas nécessairement une ','. They may be negative: ARTU is not necessarily a ')+'<a href="https://cyrilvoyant.github.io/methods/persistence-blend'+(fr?'-fr.html#theorie':'.html#theory')+'">'+T('combinaison convexe','convex combination')+'</a>.';
+      $('[data-sum]').innerHTML=T('Somme des poids = ','Sum of weights = ')+fmt(w.reduce(function(s,x){return s+x;},0),3)+T('. Ils peuvent être négatifs : ARTU n’est pas nécessairement une ','. They may be negative: ARTU is not necessarily a ')+'<a href="https://cyrilvoyant.github.io/methods/persistence-blend'+(fr?'-fr.html#theorie':'.html#theory')+'">'+T('combinaison convexe','convex combination')+'</a>.';
       var reference=result.metrics[1].rmse;
       function nice(m){return reference===0?T('indéfini','undefined'):m.rmse/reference>1?'&gt; 1':fmt(m.rmse/reference,2);}
       $('[data-live-nice]').innerHTML=nice(result.metrics[0]);
@@ -73,10 +73,10 @@
       $('[data-table]').innerHTML='<table><caption>'+T('480 prévisions sur les mêmes cibles nouvelles','480 forecasts on the same new targets')+'</caption><thead><tr><th>'+T('Référence','Reference')+'</th><th>nRMSE</th><th>MAE<br>W/m²</th><th>NICE²</th></tr></thead><tbody>'+result.metrics.map(function(m,i){return '<tr><th>'+labels[i]+'</th><td>'+fmt(m.nrmse,3)+'</td><td>'+fmt(800*m.mae,1)+'</td><td>'+nice(m)+'</td></tr>';}).join('')+'</tbody></table>';
       var sensitivity=[.01,.05,.1].map(function(R){return calculate(tables,{phi:state.phi,cycle:state.cycle,h:state.h,R:R,seed:state.seed});});
       var scores=sensitivity.map(function(z){return z.metrics[0].nrmse;});
-      $('[data-sensitivity]').textContent=T('Même série, autres tables : la nRMSE ARTU va de ','Same series, different tables: ARTU nRMSE ranges from ')+fmt(Math.min.apply(null,scores),5)+T(' à ',' to ')+fmt(Math.max.apply(null,scores),5)+T('. Si elle reste presque stable, ce n’est pas un bug : les poids changent sans modifier beaucoup les erreurs sur ce signal. R n’est pas une garantie de gain.','. If it stays nearly constant, that is not a bug: the weights change without greatly affecting errors on this signal. R is not a guarantee of improvement.');
+      $('[data-sensitivity]').textContent=T('Même série, autres tables : la nRMSE ARTU va de ','Same series, different tables: ARTU nRMSE ranges from ')+fmt(Math.min.apply(null,scores),5)+T(' à ',' to ')+fmt(Math.max.apply(null,scores),5)+T('. Si elle reste presque stable, ce n’est pas un bug : les poids changent sans modifier beaucoup les erreurs sur ce signal. R n’est pas une garantie de gain.','. If it stays nearly constant, that is not a bug: the weights change without greatly affecting errors on this signal. R is not a guarantee of improvement.');
       var best=result.metrics.reduce(function(b,m,i){return m.nrmse<result.metrics[b].nrmse?i:b;},0);
       $('[data-verdict]').textContent=T('Pour ce signal et cet horizon, la plus petite nRMSE est obtenue par ','For this signal and horizon, the lowest nRMSE belongs to ')+labels[best]+T('. Ce résultat simulé n’établit pas une supériorité générale d’ARTU.','. This simulated result does not establish ARTU’s general superiority.');
-      $('[data-warnings]').textContent=T('Table R = ','Table R = ')+fmt(state.R,2)+T(' : hypothèse de bruit, pas un bouton qui ajoute du bruit à la série. Interpolation bilinéaire de K et α comme dans le code source. ',' : a noise assumption, not a control that adds noise to the series. Bilinear interpolation of K and α follows the source code. ')+(result.clipped?T('Générateur : ','Generator: ')+result.clipped+T(' valeurs bornées à [0,05 ; 1,15]. ',' values bounded to [0.05, 1.15]. '):'')+(result.negative?T('Attention : ','Warning: ')+result.negative+T(' prévisions négatives ; ce réglage ne convient pas à une irradiance physique sans garde-fou justifié. Aucune borne basse n’est ajoutée ici. ',' negative forecasts; this setting is unsuitable for physical irradiance without a justified safeguard. No lower clipping is added here. '):'')+(result.capped?result.capped+T(' prévisions plafonnées à β = 1,2.',' forecasts capped at β = 1.2.'):'');
+      $('[data-warnings]').textContent=T('Table R = ','Table R = ')+fmt(state.R,2)+T(' : hypothèse de bruit, pas un bouton qui ajoute du bruit à la série. Interpolation bilinéaire de K et α comme dans le code source. ',': a noise assumption, not a control that adds noise to the series. Bilinear interpolation of K and α follows the source code. ')+(result.clipped?T('Générateur : ','Generator: ')+result.clipped+T(' valeurs bornées à [0,05 ; 1,15]. ',' values bounded to [0.05, 1.15]. '):'')+(result.negative?T('Attention : ','Warning: ')+result.negative+T(' prévisions négatives ; ce réglage ne convient pas à une irradiance physique sans garde-fou justifié. Aucune borne basse n’est ajoutée ici. ',' negative forecasts; this setting is unsuitable for physical irradiance without a justified safeguard. No lower clipping is added here. '):'')+(result.capped?result.capped+T(' prévisions plafonnées à β = 1,2.',' forecasts capped at β = 1.2.'):'');
       map(); explain();
     }
     function map() {
@@ -89,7 +89,7 @@
       }
       var L=62,top=28,side=310,step=side/(grid.n-1);
       function color(z){var u=(z-min)/(max-min||1);return 'hsl('+(210-185*u)+',55%,'+(92-48*u)+'%)';}
-      var s='<title>'+T('Carte des coefficients ARTU ; point calculé depuis la série simulée','ARTU coefficient map; point calculated from the simulated series')+'</title>';
+      var s='<title>'+T('Carte des coefficients ARTU ; point calculé depuis la série simulée','ARTU coefficient map; point calculated from the simulated series')+'</title>';
       for(var ii=0;ii<grid.n-1;ii++)for(var jj=0;jj<grid.n-1;jj++){
         var r1=grid.start+(ii+.5)*grid.step,r2=grid.start+(jj+.5)*grid.step,c=lookup(tables,r1,r2,state.R);
         var value=field==='S'?c.S:field==='K'?c.K:c.alpha;
@@ -106,8 +106,8 @@
       svg.setAttribute('viewBox','0 0 440 515');
       svg.innerHTML=s;
       mapGeometry={L:L,top:top,side:side,field:field};
-      $('[data-map-caption]').textContent=T('Le cercle représente votre série. Touchez ou survolez la carte pour lire une autre case, sans déplacer ce cercle. * Gris : paires qui ne respectent pas la cohérence des corrélations d’un processus stationnaire.','The circle represents your series. Tap or hover to inspect another cell without moving that circle. * Grey: pairs that violate stationary-correlation consistency.');
-      var title=field==='S'?T('S = α + K : poids de la dernière mesure.','S = α + K: weight of the latest measurement.'):field==='K'?T('K : coefficient de la table, utilisé pour calculer les poids.','K: a table coefficient used to calculate the weights.'):T('α (alpha) : coefficient de la table, utilisé pour calculer les poids.','α (alpha): a table coefficient used to calculate the weights.');
+      $('[data-map-caption]').textContent=T('Le cercle représente votre série. Touchez ou survolez la carte pour lire une autre case, sans déplacer ce cercle. * Gris : paires qui ne respectent pas la cohérence des corrélations d’un processus stationnaire.','The circle represents your series. Tap or hover to inspect another cell without moving that circle. * Grey: pairs that violate stationary-correlation consistency.');
+      var title=field==='S'?T('S = α + K : poids de la dernière mesure.','S = α + K: weight of the latest measurement.'):field==='K'?T('K : coefficient de la table, utilisé pour calculer les poids.','K: a table coefficient used to calculate the weights.'):T('α (alpha) : coefficient de la table, utilisé pour calculer les poids.','α (alpha): a table coefficient used to calculate the weights.');
       $('[data-field-description]').textContent=title;
       if(cursor)inspectMap(cursor[0],cursor[1]);
     }
@@ -116,7 +116,7 @@
       r1=Math.max(-1,Math.min(1,r1));r2=Math.max(-1,Math.min(1,r2));cursor=[r1,r2];
       var g=mapGeometry,c=lookup(tables,r1,r2,state.R),px=g.L+(r1+1)*g.side/2,py=g.top+(1-r2)*g.side/2;
       var group=$('[data-map-cursor]');group.setAttribute('visibility','visible');group.querySelector('path').setAttribute('d','M'+(px-12)+','+py+'H'+(px+12)+'M'+px+','+(py-12)+'V'+(py+12));
-      $('[data-map-readout]').textContent=T('Case inspectée — ','Inspected cell — ')+'ρ(h) = '+fmt(r1,2)+' · ρ(2h) = '+fmt(r2,2)+' · '+g.field+' = '+fmt(g.field==='S'?c.S:g.field==='K'?c.K:c.alpha,3)+(r2<2*r1*r1-1?T(' — zone grise : paire hors condition de cohérence.',' — grey area: pair violates the consistency condition.'):'');
+      $('[data-map-readout]').textContent=T('Case inspectée — ','Inspected cell — ')+'ρ(h) = '+fmt(r1,2)+' · ρ(2h) = '+fmt(r2,2)+' · '+g.field+' = '+fmt(g.field==='S'?c.S:g.field==='K'?c.K:c.alpha,3)+(r2<2*r1*r1-1?T(' — zone grise : paire hors condition de cohérence.',' — grey area: pair violates the consistency condition.'):'');
     }
     function explain() {
       var target=result.cut+Number($('[data-instant]').value),origin=target-state.h,c=result.coeff;
@@ -124,8 +124,8 @@
       var raw=terms.reduce(function(a,b){return a+b;},0),f=Math.min(raw,1.2),actual=result.k[target];
       $('[data-instant-value]').textContent=target;
       $('[data-instant]').setAttribute('aria-valuetext',T('Pas ','Step ')+target);
-      $('[data-calculation]').textContent=T('Cible au pas ','Target at step ')+target+T(' ; dernière mesure au pas ','; last measurement at step ')+origin+'. '+fmt(c.weights[0],3)+' × '+fmt(result.k[origin],3)+' + ('+fmt(c.weights[1],3)+') × '+fmt(result.k[origin-state.h],3)+' + '+fmt(c.weights[2],3)+' × '+fmt(result.mean,3)+' = '+fmt(raw,4)+'.';
-      $('[data-point]').textContent=T('Rapport à la tendance prévu : ','Forecast ratio to trend: ')+fmt(f,3)+T(' ; valeur observée simulée : ','; simulated observed value: ')+fmt(actual,3)+'. '+T('Avec un ciel clair fixé à 800 W/m² pour cette illustration : ','With clear-sky irradiance fixed at 800 W/m² for this illustration: ')+fmt(800*f,1)+T(' W/m² prévus contre ',' W/m² forecast against ')+fmt(800*actual,1)+' W/m².';
+      $('[data-calculation]').textContent=T('Cible au pas ','Target at step ')+target+T(' ; dernière mesure au pas ','; last measurement at step ')+origin+'. '+fmt(c.weights[0],3)+' × '+fmt(result.k[origin],3)+' + ('+fmt(c.weights[1],3)+') × '+fmt(result.k[origin-state.h],3)+' + '+fmt(c.weights[2],3)+' × '+fmt(result.mean,3)+' = '+fmt(raw,4)+'.';
+      $('[data-point]').textContent=T('Rapport à la tendance prévu : ','Forecast ratio to trend: ')+fmt(f,3)+T(' ; valeur observée simulée : ','; simulated observed value: ')+fmt(actual,3)+'. '+T('Avec un ciel clair fixé à 800 W/m² pour cette illustration : ','With clear-sky irradiance fixed at 800 W/m² for this illustration: ')+fmt(800*f,1)+T(' W/m² prévus contre ',' W/m² forecast against ')+fmt(800*actual,1)+' W/m².';
       plot(target);
     }
     function plot(target) {

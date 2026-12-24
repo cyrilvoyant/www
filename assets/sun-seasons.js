@@ -18,12 +18,12 @@
   var L = fr ? {
     date: "Date", time: "Instant (UTC)", year: "▶ Une année", day: "▶ Une journée", stop: "❚❚ Pause", months: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
     jun: "solstice de juin", sep: "équinoxe de septembre", dec: "solstice de décembre", mar: "équinoxe de mars", sun: "Soleil", north: "N",
-    zen: "Le Soleil est au zénith à la latitude ", ns: ["N", "S"], seasonsN: ["printemps", "été", "automne", "hiver"], hemN: "Hémisphère nord : ", hemS: "hémisphère sud : ",
-    dist: "Facteur de distance E0 = ", distNote: " (1 à la distance moyenne, 1,033 début janvier quand la Terre est au plus près : ce n'est pas la distance qui fait les saisons, c'est l'inclinaison).",
+    zen: "Le Soleil est au zénith à la latitude ", ns: ["N", "S"], seasonsN: ["printemps", "été", "automne", "hiver"], hemN: "Hémisphère nord : ", hemS: "hémisphère sud : ",
+    dist: "Facteur de distance E0 = ", distNote: " (1 à la distance moyenne, 1,033 début janvier quand la Terre est au plus près : ce n'est pas la distance qui fait les saisons, c'est l'inclinaison).",
     len: "durée du jour", rise: "lever", set: "coucher", noon: "midi solaire", local: "heure légale", now: "maintenant", elev: "hauteur du Soleil",
     night: "nuit", dayL: "jour", hm: function (m) { var h = Math.floor(m / 60), mn = Math.round(m - 60 * h); if (mn === 60) { h++; mn = 0; } return h ? h + " h " + String(mn).padStart(2, "0") : mn + " min"; },
     g0: "éclairement G0 (W/m²)", h0: "énergie par jour (kWh/m²)", utcAx: "heure UTC", dayAx: "mois de l'année", heat: "Hors atmosphère, sur un plan horizontal, selon la date (horizontal) et l'heure UTC (vertical)",
-    ex: ["25/10/2026 : Paris passe à l'heure d'hiver", "29/03/2026 : Paris passe à l'heure d'été", "04/10/2026 : Sydney passe à l'heure d'été"],
+    ex: ["25/10/2026 : Paris passe à l'heure d'hiver", "29/03/2026 : Paris passe à l'heure d'été", "04/10/2026 : Sydney passe à l'heure d'été"],
     dup: "heure vue deux fois", miss: "une heure sautée juste avant", utcCol: "UTC (une seule horloge)", same: "même instant"
   } : {
     date: "Date", time: "Instant (UTC)", year: "▶ One year", day: "▶ One day", stop: "❚❚ Pause", months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -185,9 +185,9 @@
       }
       if (r[3]) {
         var share = lit / 120, ev = events(r[3].lat, r[3].lon, st.n), lab = seg.reduce(function (m, z) { return z.xy[0] > m.xy[0] ? z : m; });
-        tx(sS, cx + R + 8, lab.xy[1] + 4, r[1] + " · " + Math.round(100 * share) + (fr ? " %" : "%"), { fill: r[2], "font-weight": "700" });
-        out += "<b style=\"color:" + r[2] + "\">" + r[1] + (fr ? "</b> : " : "</b>: ") + (fr ? "le cercle de latitude passe " : "the circle of latitude spends ") + "<b>" + Math.round(100 * share) + (fr ? " %</b>" : "%</b>") +
-          (fr ? " de son tour dans la lumière, soit " : " of its turn in the light, i.e. ") + L.hm(1440 * share) + (fr ? " ; durée du jour avec la réfraction : " : "; day length with refraction: ") + "<b>" + L.hm(ev.len) + "</b>.<br>";
+        tx(sS, cx + R + 8, lab.xy[1] + 4, r[1] + " · " + Math.round(100 * share) + (fr ? " %" : "%"), { fill: r[2], "font-weight": "700" });
+        out += "<b style=\"color:" + r[2] + "\">" + r[1] + (fr ? "</b> : " : "</b>: ") + (fr ? "le cercle de latitude passe " : "the circle of latitude spends ") + "<b>" + Math.round(100 * share) + (fr ? " %</b>" : "%</b>") +
+          (fr ? " de son tour dans la lumière, soit " : " of its turn in the light, i.e. ") + L.hm(1440 * share) + (fr ? " ; durée du jour avec la réfraction : " : "; day length with refraction: ") + "<b>" + L.hm(ev.len) + "</b>.<br>";
       }
     });
     sOut.innerHTML = out;
@@ -209,9 +209,9 @@
       var ax = cx - foot / 2, bx = cx + foot / 2;
       el("path", { d: "M" + ax + " " + gy + "L" + (ax - L0 * dx) + " " + (gy - L0 * dy) + "L" + (bx - L0 * dx) + " " + (gy - L0 * dy) + "L" + bx + " " + gy + "Z", fill: "#f0c75e", opacity: .55 }, sB);
       el("line", { x1: ax, x2: bx, y1: gy, y2: gy, stroke: c.c, "stroke-width": 6 }, sB);
-      tx(sB, x0, 16, c.n + (fr ? " à midi : Soleil à " : " at noon: Sun at ") + num(e, 0) + "°", { fill: c.c, "font-weight": "700" });
+      tx(sB, x0, 16, c.n + (fr ? " à midi : Soleil à " : " at noon: Sun at ") + num(e, 0) + "°", { fill: c.c, "font-weight": "700" });
       tx(sB, x0, 148, (fr ? "1 m² de rayons → " : "1 m² of rays → ") + num(1 / Math.sin(er), 2) + (fr ? " m² de sol" : " m² of ground"), { fill: c.c });
-      tx(sB, x0, 33, (fr ? "énergie du jour : " : "energy of the day: ") + num(h0(c.lat, c.lon, st.n), 1) + " kWh/m²", {});
+      tx(sB, x0, 33, (fr ? "énergie du jour : " : "energy of the day: ") + num(h0(c.lat, c.lon, st.n), 1) + " kWh/m²", {});
     });
   }
 
@@ -292,7 +292,7 @@
       });
       var ltn = local(T0 + ev.noon * 60000, c.tz);
       var eve = ev.rise < 0 ? (fr ? " (la veille)" : " (previous day)") : "", nxt = ev.set >= 1440 ? (fr ? " (le lendemain)" : " (next day)") : "";
-      out += "<b style=\"color:" + c.c + "\">" + c.n + (fr ? "</b> : " : "</b>: ") + L.len + " <b>" + L.hm(ev.len) + "</b> · " + L.rise + " " + hhmm(ev.rise) + " UTC" + eve + " · " + L.noon + " <b>" + hhmm(ev.noon) + " UTC</b> = " + ltn.hm + " " + L.local + " · " + L.set + " " + hhmm(ev.set) + " UTC" + nxt + "<br>";
+      out += "<b style=\"color:" + c.c + "\">" + c.n + (fr ? "</b> : " : "</b>: ") + L.len + " <b>" + L.hm(ev.len) + "</b> · " + L.rise + " " + hhmm(ev.rise) + " UTC" + eve + " · " + L.noon + " <b>" + hhmm(ev.noon) + " UTC</b> = " + ltn.hm + " " + L.local + " · " + L.set + " " + hhmm(ev.set) + " UTC" + nxt + "<br>";
     });
     el("line", { x1: X(st.m), x2: X(st.m), y1: 8, y2: 292, stroke: "#c0392b", "stroke-width": 2.5 }, sR);
     // what each city is living at the chosen instant: one UTC instant, two legal times, two skies
@@ -301,12 +301,12 @@
     var now = "<b>" + hhmm(st.m) + " UTC</b> " + (fr ? "(trait rouge) est le même instant pour les deux villes. " : "(red line) is the same instant for both cities. ");
     CITIES.forEach(function (c) {
       var off = offset(c), o = (off >= 0 ? "+" : "−") + Math.abs(off / 60), lt = local(T0 + st.m * 60000, c.tz).hm, isUp = up(c, st.m), b = gap(c, -1), a = gap(c, 1);
-      now += "<br><b style=\"color:" + c.c + "\">" + c.n + (fr ? "</b> : UTC " : "</b>: UTC ") + o + " h = <b>" + lt + (fr ? "</b> ; " : "</b>; ") +
+      now += "<br><b style=\"color:" + c.c + "\">" + c.n + (fr ? "</b> : UTC " : "</b>: UTC ") + o + " h = <b>" + lt + (fr ? "</b> ; " : "</b>; ") +
         (isUp ? (fr ? "jour, Soleil levé depuis " : "day, Sun up for ") + L.hm(b) + (fr ? ", coucher dans " : ", sunset in ") + L.hm(a)
               : (fr ? "nuit, Soleil couché depuis " : "night, Sun down for ") + L.hm(b) + (fr ? ", lever dans " : ", sunrise in ") + L.hm(a)) + ".";
     });
     var chg = CITIES.filter(function (c) { return local(T0, c.tz).off !== local(T0 + 86399000, c.tz).off; }).map(function (c) { return c.n; });
-    rOut.innerHTML = '<p class="sun-now">' + now + "</p>" + out + (chg.length ? (fr ? "Ce jour-là, l'horloge de " + chg.join(" et de ") + " change : la graduation de la bande montre le décalage à 12:00 UTC." : "On this day the clock of " + chg.join(" and ") + " changes: the band's scale shows the offset at 12:00 UTC.") : "");
+    rOut.innerHTML = '<p class="sun-now">' + now + "</p>" + out + (chg.length ? (fr ? "Ce jour-là, l'horloge de " + chg.join(" et de ") + " change : la graduation de la bande montre le décalage à 12:00 UTC." : "On this day the clock of " + chg.join(" and ") + " changes: the band's scale shows the offset at 12:00 UTC.") : "");
   }
 
   // ------------------------------------------------------------------ 4. double seasonality: heat maps, then the two cycles

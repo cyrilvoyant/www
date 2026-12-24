@@ -18,13 +18,14 @@
   }
   function fp(p) {
     if (!isFinite(p)) return '—';
-    if (p < 1e-4) return EN ? '< 0.0001' : '< 0,0001';
+    if (p < 1e-4) return EN ? '<\u00a00.0001' : '<\u00a00,0001';
     return fmt(p, p < 0.01 ? 4 : 3);
   }
+  function pe(p) { return p < 1e-4 ? 'p\u00a0' + fp(p) : 'p = ' + fp(p); }
   function pct(p) {
-    if (p < 1e-4) return EN ? '< 0.01%' : '< 0,01 %';
+    if (p < 1e-4) return EN ? '<\u00a00.01%' : '<\u00a00,01\u00a0%';
     var v = p * 100, s = fmt(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : (v < 1 ? 2 : 1));
-    return EN ? s + '%' : s + ' %';
+    return EN ? s + '%' : s + ' %';
   }
 
   /* ---------- special functions ---------- */
@@ -140,7 +141,7 @@
   var uid = 0;
   function slider(parent, label, min, max, step, value, fn, unit) {
     var id = 'bl-' + (++uid), w = h('label', { 'class': 'st-control', 'for': id });
-    var sp = h('span', null, label + ' : '); var out = h('output', { 'for': id }); sp.appendChild(out);
+    var sp = h('span', null, label + (EN ? ': ' : ' : ')); var out = h('output', { 'for': id }); sp.appendChild(out);
     var inp = h('input', { type: 'range', id: id, min: min, max: max, step: step, value: value });
     w.appendChild(sp); w.appendChild(inp); parent.appendChild(w);
     var o = { input: inp, wrap: w, get: function () { return +inp.value; }, set: function (v) { inp.value = v; show(); } };
@@ -179,10 +180,10 @@
       '<span class="bl-gauge-fill" style="width:' + w.toFixed(1) + '%"></span><span class="bl-gauge-alpha" style="left:' + wa.toFixed(1) + '%"></span>' +
       '<span class="bl-gauge-lab" style="left:' + wa.toFixed(1) + '%">' + T('seuil α ', 'α threshold ') + pct(alpha) + '</span></div>' +
       '<div class="bl-gauge-scale"><span>0</span><span>' + (p > max ? '› ' : '') + pct(max) + '</span></div>' +
-      '<p><strong>p = ' + fp(p) + ' (' + pct(p) + ')</strong>. ' +
-      (rej ? T('p est sous le seuil de ' + pct(alpha) + ' : <strong>on rejette H₀</strong> (' + h0 + '). Le résultat est significatif (' + h1 + ').',
+      '<p><strong>' + pe(p) + ' (' + pct(p) + ')</strong>. ' +
+      (rej ? T('p est sous le seuil de ' + pct(alpha) + ' : <strong>on rejette H₀</strong> (' + h0 + '). Le résultat est significatif (' + h1 + ').',
         'p is below the ' + pct(alpha) + ' threshold: <strong>reject H₀</strong> (' + h0 + '). The result is significant (' + h1 + ').')
-        : T('p atteint ou dépasse le seuil de ' + pct(alpha) + ' : <strong>on ne rejette pas H₀</strong> (' + h0 + ').',
+        : T('p atteint ou dépasse le seuil de ' + pct(alpha) + ' : <strong>on ne rejette pas H₀</strong> (' + h0 + ').',
           'p meets or exceeds the ' + pct(alpha) + ' threshold: <strong>do not reject H₀</strong> (' + h0 + ').')) + '</p>';
   }
 
@@ -269,7 +270,7 @@
   /* ======================= 1. Z test against a population value ======================= */
   LABS.ztest = function (lab) {
     lab.appendChild(h('p', { 'class': 'st-intro' }, T(
-      'On compare la moyenne observée <b>X̄</b> d’un échantillon de <b>n</b> patients à une valeur de référence de la population <b>μ₀</b>, dont l’écart-type <b>σ</b> est connu. L’écart X̄ − μ₀ est divisé par l’erreur standard <b>σ/√n</b> (la dispersion attendue d’une moyenne de n valeurs) : c’est le score <b>z</b>. Sous H₀ (μ = μ₀), z suit la loi normale centrée réduite.',
+      'On compare la moyenne observée <b>X̄</b> d’un échantillon de <b>n</b> patients à une valeur de référence de la population <b>μ₀</b>, dont l’écart-type <b>σ</b> est connu. L’écart X̄ − μ₀ est divisé par l’erreur standard <b>σ/√n</b> (la dispersion attendue d’une moyenne de n valeurs) : c’est le score <b>z</b>. Sous H₀ (μ = μ₀), z suit la loi normale centrée réduite.',
       'We compare the observed mean <b>X̄</b> of a sample of <b>n</b> patients with a population reference value <b>μ₀</b> whose standard deviation <b>σ</b> is known. The gap X̄ − μ₀ is divided by the standard error <b>σ/√n</b> (the expected spread of a mean of n values): this is the score <b>z</b>. Under H₀ (μ = μ₀), z follows the standard normal law.')));
     var mark = presets(lab, [['pam', T('Pression artérielle, n = 36 (cours)', 'Blood pressure, n = 36 (course)')], ['read1', T('Lecture, patient 1 (cours)', 'Reading, patient 1 (course)')], ['read2', T('Patient 2', 'Patient 2')], ['read3', T('Patient 3', 'Patient 3')]], preset);
     var ctl = block(lab, 'st-controls');
@@ -278,9 +279,9 @@
     var sg = slider(ctl, T('σ, écart-type de la population', 'σ, population standard deviation'), 1, 50, 0.5, 15, upd);
     var nn = slider(ctl, T('n, nombre de patients', 'n, number of patients'), 1, 200, 1, 36, upd);
     var side = select(ctl, T('Hypothèse H₁', 'Hypothesis H₁'), [['two', T('μ ≠ μ₀ (bilatéral)', 'μ ≠ μ₀ (two-sided)')], ['left', T('μ < μ₀ (unilatéral à gauche)', 'μ < μ₀ (one-sided, left)')], ['right', T('μ > μ₀ (unilatéral à droite)', 'μ > μ₀ (one-sided, right)')]], upd);
-    var al = select(ctl, T('Risque accepté α', 'Accepted risk α'), [['0.05', '5 %'], ['0.01', '1 %'], ['0.1', '10 %']], upd);
+    var al = select(ctl, T('Risque accepté α', 'Accepted risk α'), [['0.05', '5 %'], ['0.01', '1 %'], ['0.1', '10 %']], upd);
     var chart = svg(lab, 720, 300, T('Loi normale centrée réduite, zone de rejet et score z observé', 'Standard normal law, rejection zone and observed z score')); chart.dataset.u = ++uid;
-    lab.appendChild(h('p', { 'class': 'st-legend' }, '<span><i style="background:#e8a5a0"></i>' + T('zone de rejet : aire totale α', 'rejection zone: total area α') + '</span><span><i style="background:repeating-linear-gradient(45deg,#1d5f8a 0 2px,#fff 2px 5px)"></i>' + T('aire p au-delà du z observé', 'area p beyond the observed z') + '</span><span><i style="background:#c4581c"></i>' + T('z observé', 'observed z') + '</span>'));
+    lab.appendChild(h('p', { 'class': 'st-legend' }, '<span><i style="background:#e8a5a0"></i>' + T('zone de rejet : aire totale α', 'rejection zone: total area α') + '</span><span><i style="background:repeating-linear-gradient(45deg,#1d5f8a 0 2px,#fff 2px 5px)"></i>' + T('aire p au-delà du z observé', 'area p beyond the observed z') + '</span><span><i style="background:#c4581c"></i>' + T('z observé', 'observed z') + '</span>'));
     var unitsLine = h('p', { 'class': 'st-note' }); lab.appendChild(unitsLine);
     var met = block(lab, 'st-metrics'), ver = h('div'); lab.appendChild(ver);
     function preset(k) {
@@ -295,7 +296,7 @@
       if (sd2 === 'two') { rej = [[-L, -zc], [zc, L]]; pa = [[-L, -Math.abs(z)], [Math.abs(z), L]]; }
       else if (sd2 === 'left') { rej = [[-L, -zc]]; pa = [[-L, z]]; } else { rej = [[zc, L]]; pa = [[z, L]]; }
       densityChart(chart, normPdf, [-L, L], 0.42, rej, pa, z, T('score z (écarts à μ₀ en erreurs standard σ/√n)', 'z score (gap to μ₀ in standard errors σ/√n)'), 'z = ' + fmt(z, 2));
-      unitsLine.innerHTML = T('Lecture dans l’unité de mesure : z = −2, 0 et +2 correspondent à X̄ = ', 'In the unit of measurement: z = −2, 0 and +2 correspond to X̄ = ') + fmt(m0 - 2 * se, 1) + ', ' + fmt(m0, 1) + T(' et ', ' and ') + fmt(m0 + 2 * se, 1) + '.';
+      unitsLine.innerHTML = T('Lecture dans l’unité de mesure : z = −2, 0 et +2 correspondent à X̄ = ', 'In the unit of measurement: z = −2, 0 and +2 correspond to X̄ = ') + fmt(m0 - 2 * se, 1) + ', ' + fmt(m0, 1) + T(' et ', ' and ') + fmt(m0 + 2 * se, 1) + '.';
       metrics(met, [[T('Erreur standard σ/√n', 'Standard error σ/√n'), fmt(se, 2)], [T('Score z', 'z score'), fmt(z, 2), T('z = (X̄ − μ₀)/(σ/√n)', 'z = (X̄ − μ₀)/(σ/√n)')],
         [T('Valeur critique', 'Critical value'), (sd2 === 'two' ? '±' : (sd2 === 'left' ? '−' : '+')) + fmt(zc, 2), T('limite de la zone de rejet', 'edge of the rejection zone')], ['p-value', fp(p)]]);
       verdict(ver, p, a, 'μ = μ₀ = ' + fmt(m0, 0), sd2 === 'two' ? 'μ ≠ μ₀' : (sd2 === 'left' ? 'μ < μ₀' : 'μ > μ₀'));
@@ -308,13 +309,13 @@
   LABS.twosample = function (lab) {
     var A = [118, 121, 124, 126, 128, 130, 133, 136], B0 = [125, 128, 131, 133, 135, 138, 141];
     lab.appendChild(h('p', { 'class': 'st-intro' }, T(
-      'Deux groupes de 8 patients : la pression artérielle systolique (en mmHg, millimètres de mercure) sous traitement A et sous traitement B (valeurs construites pour l’exemple). Le test de Student compare l’écart des moyennes à sa dispersion. <b>Déplacez le point orange</b> du groupe B (curseur ou glisser) : la courbe du bas montre pour quelles positions p passe sous 0,05.',
+      'Deux groupes de 8 patients : la pression artérielle systolique (en mmHg, millimètres de mercure) sous traitement A et sous traitement B (valeurs construites pour l’exemple). Le test de Student compare l’écart des moyennes à sa dispersion. <b>Déplacez le point orange</b> du groupe B (curseur ou glisser) : la courbe du bas montre pour quelles positions p passe sous 0,05.',
       'Two groups of 8 patients: systolic blood pressure (in mmHg, millimetres of mercury) under treatment A and under treatment B (values built for the example). The Student t test compares the gap between the means with their spread. <b>Move the orange point</b> of group B (slider or drag): the bottom curve shows for which positions p falls below 0.05.')));
     var ctl = block(lab, 'st-controls');
     var mv = slider(ctl, T('Point orange du groupe B', 'Orange point of group B'), 100, 220, 0.5, 128, upd, 'mmHg');
     var chart = svg(lab, 720, 210, T('Les deux groupes, leurs moyennes et le point mobile', 'The two groups, their means and the moving point'));
     var met = block(lab, 'st-metrics'), ver = h('div'); lab.appendChild(ver);
-    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Pour quelles positions du point le résultat est-il significatif ?', 'For which positions of the point is the result significant?')));
+    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Pour quelles positions du point le résultat est-il significatif ?', 'For which positions of the point is the result significant?')));
     var pc = svg(lab, 720, 230, T('p en fonction de la position du point orange', 'p as a function of the orange point position'));
     var note = h('p', { 'class': 'st-reading' }); lab.appendChild(note);
     var xs = [], ps = []; for (var v = 100; v <= 220.001; v += 0.5) { xs.push(v); ps.push(ttest2(A, B0.concat([v])).p); }
@@ -342,7 +343,7 @@
       verdict(ver, r.p, 0.05, T('mêmes moyennes', 'equal means'), T('les moyennes diffèrent', 'the means differ'));
       pCurve(pc, xs, ps, x, T('position du point orange (mmHg)', 'position of the orange point (mmHg)'), 0.05);
       note.innerHTML = T('Le résultat est significatif quand le point orange est ', 'The result is significant when the orange point is ') + rangesText(R, 'mmHg', 1) +
-        T('. Plus loin, le point creuse encore l’écart des moyennes mais gonfle davantage la dispersion : p remonte au-dessus de 0,05. Un seul point peut donc créer ou effacer un résultat : regardez toujours les données.',
+        T('. Plus loin, le point creuse encore l’écart des moyennes mais gonfle davantage la dispersion : p remonte au-dessus de 0,05. Un seul point peut donc créer ou effacer un résultat : regardez toujours les données.',
           '. Further away, the point still widens the gap between the means but inflates the spread even more: p rises above 0.05 again. A single point can create or erase a result: always look at the data.');
     }
     upd(); return { preset: function () { mv.set(128); upd(); } };
@@ -359,7 +360,7 @@
         h0: T('chiffres équiprobables', 'equally likely digits'), h1: T('chiffres non équiprobables', 'digits not equally likely') }
     }, cur = null, key = 'serum';
     lab.appendChild(h('p', { 'class': 'st-intro' }, T(
-      'Pour des variables qualitatives (catégories), on compare les effectifs observés <b>O</b> aux effectifs attendus <b>E</b> sous H₀. Chaque case apporte (O − E)²/E ; leur somme est le <b>χ²</b>, comparé à la loi du χ² à <b>ddl</b> degrés de liberté. Cliquez une case pour la relier au curseur.',
+      'Pour des variables qualitatives (catégories), on compare les effectifs observés <b>O</b> aux effectifs attendus <b>E</b> sous H₀. Chaque case apporte (O − E)²/E ; leur somme est le <b>χ²</b>, comparé à la loi du χ² à <b>ddl</b> degrés de liberté. Cliquez une case pour la relier au curseur.',
       'For qualitative variables (categories), observed counts <b>O</b> are compared with the counts <b>E</b> expected under H₀. Each cell contributes (O − E)²/E; their sum is the <b>χ²</b>, compared with the χ² law with <b>df</b> degrees of freedom. Click a cell to link it to the slider.')));
     var mark = presets(lab, [['serum', T('Sérum et guérison (cours)', 'Serum and healing (course)')], ['cancer', T('Cancer de l’estomac et sexe (cours)', 'Stomach cancer and sex (course)')], ['digits', T('Table de chiffres au hasard (cours)', 'Random digit table (course)')]], preset);
     var tbl = h('div', { 'class': 'st-table bl-ctable' }); lab.appendChild(tbl);
@@ -369,9 +370,9 @@
     function rowTot(O) { return O[cur.cell[0]][0] + O[cur.cell[0]][1]; }
     function setCell(O, v) { var i = cur.cell[0], j = cur.cell[1]; if (pairOf()) { var tot = rowTot(O); O[i][1 - j] = tot - v; } O[i][j] = v; }
     var chart = svg(lab, 720, 300, T('Loi du χ², zone de rejet et χ² observé', 'χ² law, rejection zone and observed χ²')); chart.dataset.u = ++uid;
-    lab.appendChild(h('p', { 'class': 'st-legend' }, '<span><i style="background:#e8a5a0"></i>' + T('zone de rejet (aire 5 %)', 'rejection zone (area 5%)') + '</span><span><i style="background:repeating-linear-gradient(45deg,#1d5f8a 0 2px,#fff 2px 5px)"></i>' + T('aire p au-delà du χ² observé', 'area p beyond the observed χ²') + '</span>'));
+    lab.appendChild(h('p', { 'class': 'st-legend' }, '<span><i style="background:#e8a5a0"></i>' + T('zone de rejet (aire 5 %)', 'rejection zone (area 5%)') + '</span><span><i style="background:repeating-linear-gradient(45deg,#1d5f8a 0 2px,#fff 2px 5px)"></i>' + T('aire p au-delà du χ² observé', 'area p beyond the observed χ²') + '</span>'));
     var met = block(lab, 'st-metrics'), ver = h('div'); lab.appendChild(ver);
-    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('À partir de quel effectif le résultat devient-il significatif ?', 'From which count does the result become significant?')));
+    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('À partir de quel effectif le résultat devient-il significatif ?', 'From which count does the result become significant?')));
     var pc = svg(lab, 720, 230, T('p en fonction de l’effectif de la case choisie', 'p as a function of the chosen cell count')), note = h('p', { 'class': 'st-reading' }); lab.appendChild(note);
     function preset(k) { key = k; var p = P[k]; cur = JSON.parse(JSON.stringify(p)); cur.rows = p.rows; cur.cols = p.cols; mark(k); draw(false); }
     function draw(fromSlider) {
@@ -391,12 +392,12 @@
       var cr = chi2Crit(r.df, 0.05), xmax = Math.max(cr * 2.2, Math.min(r.chi2 * 1.15, cr * 4)), ymax = r.df <= 2 ? 0.5 : chi2Pdf(r.df - 2, r.df) * 1.25;
       densityChart(chart, function (x) { return chi2Pdf(x, r.df); }, [0, xmax], ymax, [[cr, xmax]], [[r.chi2, xmax]], r.chi2, T('valeur du χ² (somme des contributions)', 'χ² value (sum of contributions)'), 'χ² = ' + fmt(r.chi2, 2));
       metrics(met, [[T('Effectif total N', 'Total count N'), r.N + ''], ['χ²', fmt(r.chi2, 3)], [T('Degrés de liberté', 'Degrees of freedom'), r.df + '', cur.fit ? T('cases − 1', 'cells − 1') : T('(lignes − 1)(colonnes − 1)', '(rows − 1)(columns − 1)')],
-        [T('χ² critique (5 %)', 'Critical χ² (5%)'), fmt(cr, 3), T('lu dans la table', 'read in the table')], ['p-value', fp(r.p)]]);
+        [T('χ² critique (5 %)', 'Critical χ² (5%)'), fmt(cr, 3), T('lu dans la table', 'read in the table')], ['p-value', fp(r.p)]]);
       verdict(ver, r.p, 0.05, P[key].h0, P[key].h1);
       var xs = [], ps = [], keep = cur.O[cur.cell[0]][cur.cell[1]], vmax = pairOf() ? rowTot(cur.O) : cur.max, O2 = JSON.parse(JSON.stringify(cur.O));
       for (var v = 0; v <= vmax; v++) { setCell(O2, v); var q = chi2table(O2, cur.fit); xs.push(v); ps.push(isFinite(q.p) ? q.p : 1); }
       var lab2 = cur.rows[cur.cell[0]] + ' × ' + cur.cols[cur.cell[1]];
-      pCurve(pc, xs, ps, keep, T('effectif de la case « ', 'count of the cell “') + lab2 + T(' »', '”'), 0.05);
+      pCurve(pc, xs, ps, keep, T('effectif de la case « ', 'count of the cell “') + lab2 + T(' »', '”'), 0.05);
       note.innerHTML = (pairOf() ? T('L’effectif du groupe restant fixe (l’autre case de la ligne prend le reste), le résultat est significatif quand cette case vaut ', 'With the group size fixed (the other cell of the row takes the rest), the result is significant when this cell is ') : T('Toutes les autres cases restant fixes, le résultat est significatif quand cette case vaut ', 'With all other cells fixed, the result is significant when this cell is ')) + rangesText(sigRanges(xs, ps, 0.05), '', 0) + '.';
     }
     preset('serum'); return { preset: preset };
@@ -407,7 +408,7 @@
     var X0 = [18, 20, 22, 25, 28, 30, 34, 40, 41, 42, 45, 48, 50, 51, 52, 54, 58, 60, 62], Y0 = [20, 19, 15, 20, 15, 18, 17, 18, 20, 12, 18, 17, 13, 18, 17, 14, 11, 18, 17];
     var slope = lab.getAttribute('data-focus') === 'slope';
     lab.appendChild(h('p', { 'class': 'st-intro' }, T(
-      '19 patients : l’âge <b>X</b> (en années) et un score de lecture <b>Y</b> (en points), nuage reconstitué à partir de la diapo 32 du cours. Le <b>point orange</b> est un patient extrême : déplacez-le (curseurs ou glisser), retirez-le, et suivez la droite des moindres carrés <b>Ŷ = aX + b</b>, la corrélation <b>r</b>, le <b>R²</b> et le test de Student sur la pente.',
+      '19 patients : l’âge <b>X</b> (en années) et un score de lecture <b>Y</b> (en points), nuage reconstitué à partir de la diapo 32 du cours. Le <b>point orange</b> est un patient extrême : déplacez-le (curseurs ou glisser), retirez-le, et suivez la droite des moindres carrés <b>Ŷ = aX + b</b>, la corrélation <b>r</b>, le <b>R²</b> et le test de Student sur la pente.',
       '19 patients: age <b>X</b> (in years) and a reading score <b>Y</b> (in points), point cloud reconstructed from course slide 32. The <b>orange point</b> is an extreme patient: move it (sliders or drag), remove it, and follow the least-squares line <b>Ŷ = aX + b</b>, the correlation <b>r</b>, <b>R²</b> and the Student t test on the slope.')));
     var mark = presets(lab, [['high', T('Point extrême en haut (r ≈ 0)', 'Extreme point at the top (r ≈ 0)')], ['low', T('Point extrême en bas (p ≈ 0,04)', 'Extreme point at the bottom (p ≈ 0.04)')], ['none', T('Sans le point extrême', 'Without the extreme point')]], preset);
     var ctl = block(lab, 'st-controls');
@@ -417,7 +418,7 @@
     var inc = check(opts, T('Inclure le point orange', 'Include the orange point'), true, upd);
     var cx = check(opts, T('Centrer X (soustraire X̄)', 'Centre X (subtract X̄)'), false, upd);
     var cy = check(opts, T('Centrer Y (soustraire Ȳ)', 'Centre Y (subtract Ȳ)'), false, upd);
-    var mode = slope ? 'res' : 'dec', seg = h('div', { 'class': 'bl-seg', role: 'group', 'aria-label': T('Que montrer sur le nuage ?', 'What to show on the scatter?') }, '<span>' + T('Sur le nuage, montrer :', 'On the scatter, show:') + '</span>'), segB = [];
+    var mode = slope ? 'res' : 'dec', seg = h('div', { 'class': 'bl-seg', role: 'group', 'aria-label': T('Que montrer sur le nuage ?', 'What to show on the scatter?') }, '<span>' + T('Sur le nuage, montrer :', 'On the scatter, show:') + '</span>'), segB = [];
     [['dec', T('la décomposition des écarts', 'the split of the deviations')], ['res', T('les résidus', 'the residuals')], ['none', T('le nuage seul', 'the scatter only')]].forEach(function (m) {
       var bt = h('button', { type: 'button', 'aria-pressed': m[0] === mode ? 'true' : 'false', 'data-k': m[0] }, m[1]); seg.appendChild(bt); segB.push(bt);
       bt.addEventListener('click', function () { mode = m[0]; segB.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-k') === mode ? 'true' : 'false'); }); upd(); });
@@ -429,9 +430,9 @@
     var met = block(lab, 'st-metrics');
     var vb = h('div', { 'class': 'bl-var' }); lab.appendChild(vb);
     var ver = h('div'); lab.appendChild(ver);
-    lab.appendChild(h('p', { 'class': 'st-note' }, T('En régression simple, tester r = 0 et tester la pente a = 0 est <b>le même test</b> : les deux statistiques t sont égales, avec n − 2 degrés de liberté (ce n’est plus vrai en régression multiple).',
+    lab.appendChild(h('p', { 'class': 'st-note' }, T('En régression simple, tester r = 0 et tester la pente a = 0 est <b>le même test</b> : les deux statistiques t sont égales, avec n − 2 degrés de liberté (ce n’est plus vrai en régression multiple).',
       'In simple regression, testing r = 0 and testing the slope a = 0 is <b>the same test</b>: both t statistics are equal, with n − 2 degrees of freedom (this no longer holds in multiple regression).')));
-    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Pour quels scores du point orange la pente est-elle significative ?', 'For which scores of the orange point is the slope significant?')));
+    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Pour quels scores du point orange la pente est-elle significative ?', 'For which scores of the orange point is the slope significant?')));
     var pc = svg(lab, 720, 230, T('p du test de la pente en fonction du score du point orange', 'p of the slope test as a function of the orange point score')), note = h('p', { 'class': 'st-reading' }); lab.appendChild(note);
     var box = [70, 20, 700, 320], st = {}, drag = false;
     chart.addEventListener('pointerdown', function (e) { if (cx.checked || cy.checked || !inc.checked) return; drag = true; chart.setPointerCapture(e.pointerId); move(e); });
@@ -464,30 +465,30 @@
       if (xd[0] <= 0 && xd[1] >= 0) s += '<circle cx="' + Xs(0) + '" cy="' + Ys(r.b) + '" r="6" fill="#fff" stroke="#193d5b" stroke-width="2.5"/><text class="st-axis" x="' + (Xs(0) + 10) + '" y="' + (Ys(r.b) - 10) + '">b = ' + fmt(r.b, 2) + '</text>';
       s += '</g>'; chart.innerHTML = s;
       var msg;
-      if (cx.checked && cy.checked) msg = T('X et Y centrés : la droite passe par l’origine, <b>b = 0</b>. On peut retirer la constante du modèle sans rien changer à la pente ni à r.', 'X and Y centred: the line goes through the origin, <b>b = 0</b>. The constant can be removed from the model without changing the slope or r.');
-      else if (cx.checked) msg = T('Seul X est centré : b = Ȳ = ' + fmt(raw.my, 2) + ', pas 0. Centrer X seul ne suffit pas.', 'Only X is centred: b = Ȳ = ' + fmt(raw.my, 2) + ', not 0. Centring X alone is not enough.');
-      else if (cy.checked) msg = T('Seul Y est centré : b = −aX̄ = ' + fmt(-raw.a * raw.mx, 2) + ', pas 0 en général. Centrer Y seul ne suffit pas.', 'Only Y is centred: b = −aX̄ = ' + fmt(-raw.a * raw.mx, 2) + ', not 0 in general. Centring Y alone is not enough.');
-      else msg = T('Données brutes : b = Ȳ − aX̄ = ' + fmt(r.b, 2) + ' (l’ordonnée à l’origine, valeur de la droite en X = 0). Cochez « Centrer X » et « Centrer Y » pour la faire disparaître.', 'Raw data: b = Ȳ − aX̄ = ' + fmt(r.b, 2) + ' (the intercept, value of the line at X = 0). Tick “Centre X” and “Centre Y” to make it vanish.');
+      if (cx.checked && cy.checked) msg = T('X et Y centrés : la droite passe par l’origine, <b>b = 0</b>. On peut retirer la constante du modèle sans rien changer à la pente ni à r.', 'X and Y centred: the line goes through the origin, <b>b = 0</b>. The constant can be removed from the model without changing the slope or r.');
+      else if (cx.checked) msg = T('Seul X est centré : b = Ȳ = ' + fmt(raw.my, 2) + ', pas 0. Centrer X seul ne suffit pas.', 'Only X is centred: b = Ȳ = ' + fmt(raw.my, 2) + ', not 0. Centring X alone is not enough.');
+      else if (cy.checked) msg = T('Seul Y est centré : b = −aX̄ = ' + fmt(-raw.a * raw.mx, 2) + ', pas 0 en général. Centrer Y seul ne suffit pas.', 'Only Y is centred: b = −aX̄ = ' + fmt(-raw.a * raw.mx, 2) + ', not 0 in general. Centring Y alone is not enough.');
+      else msg = T('Données brutes : b = Ȳ − aX̄ = ' + fmt(r.b, 2) + ' (l’ordonnée à l’origine, valeur de la droite en X = 0). Cochez « Centrer X » et « Centrer Y » pour la faire disparaître.', 'Raw data: b = Ȳ − aX̄ = ' + fmt(r.b, 2) + ' (the intercept, value of the line at X = 0). Tick “Centre X” and “Centre Y” to make it vanish.');
       cnote.innerHTML = msg;
       var M = [[T('Corrélation r', 'Correlation r'), fmt(r.r, 3), T('de −1 à 1', 'from −1 to 1')], ['R² = r²', fmt(r.r2, 3), pct(r.r2) + T(' de la variabilité totale de Y expliquée', ' of the total variability of Y explained')],
         [T('Pente a', 'Slope a'), fmt(r.a, 4), 'a = cov(X,Y)/s²ₓ'], [T('Ordonnée à l’origine b', 'Intercept b'), fmt(r.b, 2), 'b = Ȳ − aX̄'],
-        [T('t du test de r', 't of the test on r'), fmt(r.tR, 3), 'r√(n−2)/√(1−r²)'], [T('t du test de la pente', 't of the slope test'), fmt(r.tA, 3), 'a/σ̂ₐ'], [T('n et ddl', 'n and df'), r.n + ' ; ' + r.df, 'ddl = n − 2'], ['p-value', fp(r.p)]];
+        [T('t du test de r', 't of the test on r'), fmt(r.tR, 3), 'r√(n−2)/√(1−r²)'], [T('t du test de la pente', 't of the slope test'), fmt(r.tA, 3), 'a/σ̂ₐ'], [T('n et ddl', 'n and df'), r.n + (EN ? '; ' : ' ; ') + r.df, 'ddl = n − 2'], ['p-value', fp(r.p)]];
       if (slope) M = [M[2], M[5], M[4], M[6], M[7], M[0], M[1], M[3]];
       metrics(met, M);
       var e = r.sce / r.scy * 100;
       var SY = T('SC<sub>Y</sub>', 'SST'), SR = T('SC<sub>Ŷ</sub>', 'SSR'), SE = T('SC<sub>rés</sub>', 'SSE');
       vb.innerHTML = '<div class="bl-vt"><p class="bl-vt-title"><b>' + SY + ' = Σ(Y − Ȳ)² = ' + fmt(r.scy, 1) + '</b> ' + T('variation totale des scores autour de Ȳ', 'total variation of the scores around Ȳ') + ' <span>= ' + SR + ' + ' + SE + '</span></p>' +
         '<div class="bl-vt-bar" role="img" aria-label="R² ' + pct(r.r2) + '"><span style="width:' + e.toFixed(2) + '%;background:#087e8b"></span><span style="width:' + (100 - e).toFixed(2) + '%;background:#d6873e"></span></div>' +
-        '<div class="bl-vt-lab"><span style="color:#087e8b"><b>' + SR + ' = Σ(Ŷ − Ȳ)² = ' + fmt(r.sce, 1) + '</b><br>' + T('expliquée par la droite : ', 'explained by the line: ') + pct(r.r2) + ' = R²</span><span style="color:#a8571b;text-align:right"><b>' + SE + ' = Σe² = ' + fmt(r.scr, 1) + '</b><br>' + T('résiduelle : ', 'residual: ') + pct(1 - r.r2) + '</span></div></div>';
+        '<div class="bl-vt-lab"><span style="color:#087e8b"><b>' + SR + ' = Σ(Ŷ − Ȳ)² = ' + fmt(r.sce, 1) + '</b><br>' + T('expliquée par la droite : ', 'explained by the line: ') + pct(r.r2) + ' = R²</span><span style="color:#a8571b;text-align:right"><b>' + SE + ' = Σe² = ' + fmt(r.scr, 1) + '</b><br>' + T('résiduelle : ', 'residual: ') + pct(1 - r.r2) + '</span></div></div>';
       key.innerHTML = '<span><i style="background:#087e8b;height:4px"></i>' + T('droite Ŷ = aX + b', 'line Ŷ = aX + b') + '</span>' + (mode === 'none' ? '' : '<span><i style="border-top:2px dashed #193d5b;height:0;background:none"></i>' + T('moyenne Ȳ', 'mean Ȳ') + '</span>') +
-        (mode === 'dec' ? '<span><i style="background:#087e8b"></i>Ŷᵢ − Ȳ : ' + T('ce que la droite explique', 'what the line explains') + '</span><span><i style="background:#d6873e"></i>eᵢ = Yᵢ − Ŷᵢ : ' + T('le résidu', 'the residual') + '</span><span class="bl-keynote">' + T('Pour chaque patient, Yᵢ − Ȳ = (Ŷᵢ − Ȳ) + (Yᵢ − Ŷᵢ). Élevés au carré et additionnés, ces traits donnent la barre ci-dessous : R² est la part bleu-vert.', 'For each patient, Yᵢ − Ȳ = (Ŷᵢ − Ȳ) + (Yᵢ − Ŷᵢ). Squared and summed, these segments make the bar below: R² is the teal share.') + '</span>'
+        (mode === 'dec' ? '<span><i style="background:#087e8b"></i>Ŷᵢ − Ȳ : ' + T('ce que la droite explique', 'what the line explains') + '</span><span><i style="background:#d6873e"></i>eᵢ = Yᵢ − Ŷᵢ : ' + T('le résidu', 'the residual') + '</span><span class="bl-keynote">' + T('Pour chaque patient, Yᵢ − Ȳ = (Ŷᵢ − Ȳ) + (Yᵢ − Ŷᵢ). Élevés au carré et additionnés, ces traits donnent la barre ci-dessous : R² est la part bleu-vert.', 'For each patient, Yᵢ − Ȳ = (Ŷᵢ − Ȳ) + (Yᵢ − Ŷᵢ). Squared and summed, these segments make the bar below: R² is the teal share.') + '</span>'
         : mode === 'res' ? '<span><i style="background:#d6873e"></i>' + T('résidus eᵢ = Yᵢ − Ŷᵢ', 'residuals eᵢ = Yᵢ − Ŷᵢ') + '</span>' : '');
       verdict(ver, r.p, 0.05, T('pente nulle a = 0, pas de lien linéaire', 'zero slope a = 0, no linear link'), T('la pente n’est pas nulle', 'the slope is not zero'));
       if (inc.checked) {
         var xs = [], ps = []; for (var v = 0; v <= 30.001; v += 0.25) { xs.push(v); ps.push(regress(X0.concat([ox.get()]), Y0.concat([v])).p); }
         pCurve(pc, xs, ps, oy.get(), T('score du point orange (âge fixé à ', 'score of the orange point (age fixed at ') + ox.get() + T(' ans)', ' years)'), 0.05);
-        note.innerHTML = T('À cet âge, la pente est significative quand le score du point orange va ', 'At this age, the slope is significant when the orange point score goes ') + rangesText(sigRanges(xs, ps, 0.05), '', 1) + T('. Sans lui, p = ', '. Without it, p = ') + fp(regress(X0, Y0).p) + '.';
-      } else { pc.innerHTML = ''; note.innerHTML = T('Point orange retiré : 19 patients, p = ', 'Orange point removed: 19 patients, p = ') + fp(r.p) + '.'; }
+        note.innerHTML = T('À cet âge, la pente est significative quand le score du point orange va ', 'At this age, the slope is significant when the orange point score goes ') + rangesText(sigRanges(xs, ps, 0.05), '', 1) + T('. Sans lui, ', '. Without it, ') + pe(regress(X0, Y0).p) + '.';
+      } else { pc.innerHTML = ''; note.innerHTML = T('Point orange retiré : 19 patients, ', 'Orange point removed: 19 patients, ') + pe(r.p) + '.'; }
     }
     preset('high'); return { preset: preset };
   };
@@ -593,7 +594,7 @@
     var seed = 1, added = [], ALPHA = 0.05;
     var GREEN = '#2e8b57', AMBER = '#c77c11', RED = '#c0392b', FILL = { ok: '#a9d8bd', mid: '#f3d08f', no: '#f2aaa0' };
     lab.appendChild(h('div', { 'class': 'bl-key bl-h0' }, T(
-      '<p><b>Hypothèse nulle H₀ : les données suivent une loi normale.</b> Hypothèse alternative H₁ : elles ne suivent pas une loi normale.<br>Règle : on rejette H₀ (« pas normale ») si la p-value est inférieure à α = 5 %. Sinon, les données sont dites <i>compatibles</i> avec la loi normale.</p>',
+      '<p><b>Hypothèse nulle H₀ : les données suivent une loi normale.</b> Hypothèse alternative H₁ : elles ne suivent pas une loi normale.<br>Règle : on rejette H₀ (« pas normale ») si la p-value est inférieure à α = 5 %. Sinon, les données sont dites <i>compatibles</i> avec la loi normale.</p>',
       '<p><b>Null hypothesis H₀: the data follow a normal law.</b> Alternative H₁: they do not follow a normal law.<br>Rule: reject H₀ (“not normal”) when the p-value is below α = 5%. Otherwise the data are called <i>compatible</i> with the normal law.</p>')));
     var mark = presets(lab, [['normal', T('Normale', 'Normal')], ['skew', T('Asymétrique (queue à droite)', 'Skewed (right tail)')], ['tails', T('Queues épaisses', 'Heavy tails')], ['flat', T('Plate (uniforme)', 'Flat (uniform)')], ['bimodal', T('Deux bosses', 'Two humps')]], preset);
     var ctl = block(lab, 'st-controls');
@@ -612,15 +613,15 @@
     var banner = h('div', { 'class': 'bl-banner', role: 'status', 'aria-live': 'polite' }); lab.appendChild(banner);
     var grid = block(lab, 'bl-jbgrid');
     var hist = svg(grid, 600, 320, T('Histogramme de l’échantillon et loi normale de même moyenne et même écart-type', 'Sample histogram and normal law with the same mean and standard deviation'));
-    var qq = svg(grid, 380, 320, T('Droite de Henry : quantiles observés contre quantiles de la loi normale', 'Normal Q-Q plot: observed quantiles against normal quantiles'));
+    var qq = svg(grid, 380, 320, T('Droite de Henry : quantiles observés contre quantiles de la loi normale', 'Normal Q-Q plot: observed quantiles against normal quantiles'));
     hist.style.cursor = 'crosshair';
     lab.appendChild(h('p', { 'class': 'st-legend' }, '<span><i class="bl-swatch"></i>' + T('histogramme (couleur du verdict)', 'histogram (verdict colour)') + '</span><span><i style="background:#193d5b"></i>' + T('loi normale de même x̄ et s', 'normal law with the same x̄ and s') + '</span><span><i style="background:#e07b39"></i>' + T('points ajoutés', 'added points') + '</span>'));
-    lab.appendChild(h('p', { 'class': 'st-note' }, T('Cliquez sur l’histogramme pour ajouter un point à cet endroit. Sur le second graphique, la droite de Henry : si les données sont normales, les points suivent la droite.', 'Click on the histogram to add a point there. On the second chart, the normal Q-Q plot: if the data are normal, the points follow the line.')));
+    lab.appendChild(h('p', { 'class': 'st-note' }, T('Cliquez sur l’histogramme pour ajouter un point à cet endroit. Sur le second graphique, la droite de Henry : si les données sont normales, les points suivent la droite.', 'Click on the histogram to add a point there. On the second chart, the normal Q-Q plot: if the data are normal, the points follow the line.')));
     lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Trois tests de normalité, côte à côte', 'Three normality tests, side by side')));
     var cmp = h('div', { 'class': 'bl-tablewrap' }); lab.appendChild(cmp);
     var readingId = 'bl-verdict-help-' + (++uid);
     lab.appendChild(h('p', { 'class': 'st-reading', id: readingId }, T(
-      'Ici, « normale » signifie que les données sont compatibles avec une loi normale selon ce test au seuil de 5 %.',
+      'Ici, « normale » signifie que les données sont compatibles avec une loi normale selon ce test au seuil de 5 %.',
       'Here, “normal” means the data are compatible with a normal distribution in this test at the 5% level.')));
     lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Le test de Jarque-Bera en détail', 'The Jarque-Bera test in detail')));
     var met = block(lab, 'st-metrics');
@@ -629,7 +630,7 @@
     var ver = h('div'); lab.appendChild(ver);
     var warn = h('p', { 'class': 'st-note' }); lab.appendChild(warn);
     var conv = h('p', { 'class': 'st-note' }); lab.appendChild(conv);
-    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Un seul point extrême suffit-il à rejeter la normalité ?', 'Is a single extreme point enough to reject normality?')));
+    lab.appendChild(h('h3', { 'class': 'bl-h' }, T('Un seul point extrême suffit-il à rejeter la normalité ?', 'Is a single extreme point enough to reject normality?')));
     var pc = svg(lab, 720, 250, T('p des trois tests en fonction de la position du point extrême', 'p of the three tests as a function of the extreme point position'));
     var note = h('p', { 'class': 'st-reading' }); lab.appendChild(note);
     var view = null;
@@ -656,9 +657,9 @@
       // banner
       banner.className = 'bl-banner is-' + st.key; banner.style.borderColor = col;
       banner.innerHTML = '<strong style="color:' + col + '">' + (st.key === 'ok' ? T('✔ Distribution compatible avec une loi normale', '✔ Distribution compatible with a normal law')
-        : st.key === 'no' ? T('✘ Distribution non normale', '✘ Distribution not normal') : T('≈ Cas limite : les tests ne sont pas d’accord', '≈ Borderline: the tests disagree')) + '</strong>' +
-        '<span>' + (st.key === 'ok' ? T('Aucun des trois tests ne rejette H₀ (toutes les p-values ≥ 5 %). Cela ne prouve pas la normalité : rien ne permet de la rejeter.', 'None of the three tests rejects H₀ (all p-values ≥ 5%). This does not prove normality: nothing allows rejecting it.')
-          : st.key === 'no' ? T('Les trois tests rejettent H₀ (p < 5 %) : les données ne suivent pas une loi normale.', 'All three tests reject H₀ (p < 5%): the data do not follow a normal law.')
+        : st.key === 'no' ? T('✘ Distribution non normale', '✘ Distribution not normal') : T('≈ Cas limite : les tests ne sont pas d’accord', '≈ Borderline: the tests disagree')) + '</strong>' +
+        '<span>' + (st.key === 'ok' ? T('Aucun des trois tests ne rejette H₀ (toutes les p-values ≥ 5 %). Cela ne prouve pas la normalité : rien ne permet de la rejeter.', 'None of the three tests rejects H₀ (all p-values ≥ 5%). This does not prove normality: nothing allows rejecting it.')
+          : st.key === 'no' ? T('Les trois tests rejettent H₀ (p < 5 %) : les données ne suivent pas une loi normale.', 'All three tests reject H₀ (p < 5%): the data do not follow a normal law.')
             : T(st.c + ' test' + (st.c > 1 ? 's' : '') + ' sur 3 rejette' + (st.c > 1 ? 'nt' : '') + ' H₀. Regardez l’histogramme et la droite de Henry avant de conclure.', st.c + ' test' + (st.c > 1 ? 's' : '') + ' out of 3 reject' + (st.c > 1 ? '' : 's') + ' H₀. Look at the histogram and the Q-Q plot before concluding.')) + ' (n = ' + x.length + ')</span>';
       // histogram
       var lo = Math.min.apply(null, x), hi = Math.max.apply(null, x), pad = (hi - lo) * 0.06 || 1, a = lo - pad, b = hi + pad;
@@ -686,7 +687,7 @@
       });
       qq.innerHTML = q;
       // comparison table
-      var labels = [T('Test', 'Test'), T('Ce qu’il compare', 'What it compares'), T('Statistique', 'Statistic'), 'p', T('Verdict à 5 %', 'Verdict at 5%'), T('En clair', 'In plain words')];
+      var labels = [T('Test', 'Test'), T('Ce qu’il compare', 'What it compares'), T('Statistique', 'Statistic'), 'p', T('Verdict à 5 %', 'Verdict at 5%'), T('En clair', 'In plain words')];
       var lf = R.lf;
       var tests = [
         ['Jarque-Bera', T('asymétrie S et aplatissement C', 'skewness S and kurtosis C'), 'JB = ' + fmt(r.JB, 2), fp(r.p)],
@@ -704,24 +705,24 @@
         '</tr></thead><tbody role="rowgroup">' + body + '</tbody></table>';
       // Jarque-Bera detail
       metrics(met, [['n', r.n + ''], [T('Moyenne x̄', 'Mean x̄'), fmt(r.m, 2)], [T('Écart-type s', 'Standard deviation s'), fmt(r.s, 3), T('dénominateur n − 1', 'denominator n − 1')],
-        [T('Asymétrie S', 'Skewness S'), fmt(r.S, 3), T('S > 0 : queue à droite', 'S > 0: right tail')], [T('Excès d’aplatissement C', 'Excess kurtosis C'), fmt(r.C, 3), T('C > 0 : queues épaisses', 'C > 0: heavy tails')], ['JB', fmt(r.JB, 3), T('seuil 5,99', 'threshold 5.99')], ['p-value', fp(r.p)]]);
+        [T('Asymétrie S', 'Skewness S'), fmt(r.S, 3), T('S > 0 : queue à droite', 'S > 0: right tail')], [T('Excès d’aplatissement C', 'Excess kurtosis C'), fmt(r.C, 3), T('C > 0 : queues épaisses', 'C > 0: heavy tails')], ['JB', fmt(r.JB, 3), T('seuil 5,99', 'threshold 5.99')], ['p-value', fp(r.p)]]);
       var tot = Math.max(r.JB, 5.991), wS = r.partS / tot * 100, wC = r.partC / tot * 100, wc = 5.991 / tot * 100;
-      parts.innerHTML = '<p class="bl-h4">' + T('De quoi est fait JB ?', 'What is JB made of?') + '</p><div class="st-variance bl-jbbar" role="img" aria-label="JB ' + fmt(r.JB, 2) + '"><span style="width:' + wS.toFixed(1) + '%;background:#087e8b"></span><span style="width:' + wC.toFixed(1) + '%;background:#e0a066"></span><i style="left:' + wc.toFixed(1) + '%"></i></div>' +
+      parts.innerHTML = '<p class="bl-h4">' + T('De quoi est fait JB ?', 'What is JB made of?') + '</p><div class="st-variance bl-jbbar" role="img" aria-label="JB ' + fmt(r.JB, 2) + '"><span style="width:' + wS.toFixed(1) + '%;background:#087e8b"></span><span style="width:' + wC.toFixed(1) + '%;background:#e0a066"></span><i style="left:' + wc.toFixed(1) + '%"></i></div>' +
         '<p class="st-legend"><span><i style="background:#087e8b"></i>' + T('part de l’asymétrie (n/6)S² = ', 'skewness part (n/6)S² = ') + fmt(r.partS, 2) + '</span><span><i style="background:#e0a066"></i>' + T('part de l’aplatissement (n/24)C² = ', 'kurtosis part (n/24)C² = ') + fmt(r.partC, 2) + '</span><span><i style="background:#b03a2e"></i>' + T('seuil 5,99', 'threshold 5.99') + '</span></p>';
       var xmax = Math.max(14, Math.min(r.JB * 1.15, 40));
       densityChart(chart, function (v) { return chi2Pdf(v, 2); }, [0, xmax], 0.52, [[5.991, xmax]], [[r.JB, xmax]], r.JB, T('valeur de JB', 'value of JB'), 'JB = ' + fmt(r.JB, 2));
       verdict(ver, r.p, ALPHA, T('données issues d’une loi normale', 'data drawn from a normal law'), T('les données ne suivent pas une loi normale', 'the data do not follow a normal law'));
-      warn.textContent = T('Le seuil 5,99 (loi du χ² à 2 ddl) est asymptotique : fiable pour les grands échantillons, seulement indicatif avec quelques dizaines de valeurs (le cours demande n > 20). Avec n = ' + r.n + (r.n < 100 ? ', lire le verdict de Jarque-Bera avec prudence ; Shapiro-Wilk est mieux calibré pour les petits échantillons.' : '.'),
+      warn.textContent = T('Le seuil 5,99 (loi du χ² à 2 ddl) est asymptotique : fiable pour les grands échantillons, seulement indicatif avec quelques dizaines de valeurs (le cours demande n > 20). Avec n = ' + r.n + (r.n < 100 ? ', lire le verdict de Jarque-Bera avec prudence ; Shapiro-Wilk est mieux calibré pour les petits échantillons.' : '.'),
         'The 5.99 cutoff (χ² law with 2 df) is asymptotic: reliable for large samples, only indicative with a few dozen values (the course asks for n > 20). With n = ' + r.n + (r.n < 100 ? ', read the Jarque-Bera verdict with care; Shapiro-Wilk is better calibrated for small samples.' : '.'));
-      conv.innerHTML = T('Convention des logiciels (scipy, R) : moments divisés par n au lieu de s calculé avec n − 1. Ici : S = ', 'Software convention (scipy, R): moments divided by n instead of s computed with n − 1. Here: S = ') + fmt(r.S1, 3) + ', C = ' + fmt(r.C1, 3) + ', JB = ' + fmt(r.JB1, 3) + ', p = ' + fp(r.p1) + T('. L’écart diminue quand n grandit.', '. The gap shrinks as n grows.');
+      conv.innerHTML = T('Convention des logiciels (scipy, R) : moments divisés par n au lieu de s calculé avec n − 1. Ici : S = ', 'Software convention (scipy, R): moments divided by n instead of s computed with n − 1. Here: S = ') + fmt(r.S1, 3) + ', C = ' + fmt(r.C1, 3) + ', JB = ' + fmt(r.JB1, 3) + ', ' + pe(r.p1) + T('. L’écart diminue quand n grandit.', '. The gap shrinks as n grows.');
       // p of the three tests against the extreme point position
       var base = x0.concat(added), xs = [], pj = [], ps = [], pl = [];
       for (var t = -8; t <= 8.0001; t += 0.2) { var xx = base.concat([m0 + t * s0]), RR = normality(xx); xs.push(+t.toFixed(1)); pj.push(RR.jb.p); ps.push(RR.sw.p); pl.push(RR.lf.pr); }
       pCurveN(pc, xs, [[pj, '#087e8b', 'Jarque-Bera', ''], [ps, '#6a4c93', 'Shapiro-Wilk', '8 4'], [pl, '#8a6d1d', T('Kolmogorov-Smirnov (Lilliefors, plafonné à 0,10)', 'Kolmogorov-Smirnov (Lilliefors, capped at 0.10)'), '3 4']], add.checked ? ov.get() : null,
         T('position du point extrême (écarts-types s depuis la moyenne)', 'position of the extreme point (standard deviations s from the mean)'), ALPHA);
-      note.innerHTML = (add.checked ? '' : T('Cochez « Ajouter le point extrême » pour le placer. ', 'Tick “Add the extreme point” to place it. ')) +
+      note.innerHTML = (add.checked ? '' : T('Cochez « Ajouter le point extrême » pour le placer. ', 'Tick “Add the extreme point” to place it. ')) +
         T('Avec ces ' + base.length + ' valeurs, Jarque-Bera devient significatif ', 'With these ' + base.length + ' values, Jarque-Bera becomes significant ') + rangesText(sigRanges(xs, pj, ALPHA), T('écarts-types', 'standard deviations'), 1) +
-        T(' ; Shapiro-Wilk ', '; Shapiro-Wilk ') + rangesText(sigRanges(xs, ps, ALPHA), T('écarts-types', 'standard deviations'), 1) + '.';
+        T(' ; Shapiro-Wilk ', '; Shapiro-Wilk ') + rangesText(sigRanges(xs, ps, ALPHA), T('écarts-types', 'standard deviations'), 1) + '.';
     }
     preset('normal'); return { preset: preset };
   };
