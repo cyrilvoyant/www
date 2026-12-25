@@ -3003,7 +3003,7 @@
           "url": "https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -4184,7 +4184,7 @@
           "url": "https://www.cyrilvoyant.com/fr/outils/artu/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -20781,7 +20781,7 @@
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -21969,7 +21969,7 @@
           "url": "https://www.cyrilvoyant.com/tools/student-t-test/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -32743,7 +32743,7 @@
       "description": "Frugal AI at the edge: Cyril Voyant and colleagues show that a 53-parameter linear model forecasts PV power and weather on the sensor almost as well as, or better than, a 500 times larger ELM (Energy and AI, 2026).",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
@@ -32810,7 +32810,7 @@
       "description": "IA frugale en edge : Cyril Voyant et ses coauteurs montrent qu'un modèle linéaire de 53 paramètres prévoit la puissance PV et la météo sur le capteur presque aussi bien, ou mieux, qu'un ELM 500 fois plus gros (Energy and AI, 2026).",
       "inLanguage": "fr",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
@@ -35475,7 +35475,7 @@
       "description": "Sur 19 séries réelles et trois horizons, 17 modèles différents arrivent premiers. FrugalCast, gratuit, montre lequel convient à vos données.",
       "inLanguage": "fr",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
@@ -35576,13 +35576,13 @@
       "@type": "Dataset",
       "@id": "https://www.cyrilvoyant.com/assets/news/frugalcast-19-series.csv",
       "url": "https://www.cyrilvoyant.com/fr/actualites/frugalcast-34-forecasting-models/",
-      "name": "FrugalCast: scores of 31 forecasting models on 19 real series and three horizons",
-      "description": "One row per series, horizon and model: nRMSE, NICE and rank, from the FrugalCast 2.0.1 test bench (1,629 scores).",
+      "name": "FrugalCast : scores de 31 modèles de prévision sur 19 séries réelles et trois horizons",
+      "description": "Une ligne par série, horizon et modèle : nRMSE, NICE et rang, calculés avec FrugalCast 2.0.1 (1 629 scores).",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/csv",
@@ -35658,7 +35658,7 @@
       "description": "On 19 real series and three horizons, 17 different models come first. FrugalCast, a free tool in your browser, shows which one suits your data.",
       "inLanguage": "en",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant",

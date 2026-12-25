@@ -198,6 +198,7 @@ Description: Background, research, projects, recognition, publications, code and
 
 About
 I am a physicist and Research Director at Mines Paris – PSL, within the Centre Observation, Impacts, Energy (O.I.E.), and Visiting Professor at the University of Kragujevac, Serbia. I build physical and statistical models to inform decisions in energy and medicine, with people at the center and AI as one tool among others. Our work connects solar and photovoltaic forecasting, time series and frugal AI. My background also includes medical physics.
+Contact me
 In brief
 Physicist, Research Director at Mines Paris – PSL since 2024, after medical physics in radiotherapy from 2003 to 2024.
 Two fields, one way of working: energy forecasting and medical physics, with the model at the core, people at the center and AI as a tool at the edge.
@@ -1572,6 +1573,7 @@ Description: Parcours, recherche, projets, distinctions, publications, code et c
 
 À propos
 Je suis physicien et directeur de recherche à Mines Paris – PSL, au centre Observation, Impacts, Énergie (O.I.E.), et professeur invité à l'université de Kragujevac, en Serbie. Je construis des modèles physiques et statistiques pour éclairer des décisions en énergie et en médecine, l'humain au centre et l'IA comme un outil parmi d'autres. Nos travaux relient la prévision solaire et photovoltaïque, les séries temporelles et l'IA frugale. Mon parcours comprend aussi la physique médicale.
+Me contacter
 En bref
 Physicien, directeur de recherche à Mines Paris – PSL depuis 2024, après la physique médicale en radiothérapie, de 2003 à 2024.
 Deux domaines, une démarche : la prévision en énergie et la physique médicale, avec le modèle au cœur, l'humain au centre et l'IA comme outil en périphérie.
@@ -1918,11 +1920,11 @@ Description: BLEND combine persistance et persistance cyclique : une référence
 
 BLEND : une meilleure persistance sans entraîner de réseau neuronal
 Par Cyril Voyant, directeur de recherche, Mines Paris – PSL (O.I.E.) · ORCID
-Publié le 18 octobre 2026 · mis à jour le 24 décembre 2026 · 7 min de lecture
+Publié le 18 octobre 2026 · mis à jour le 25 décembre 2026 · 7 min de lecture
 L’essentiel
 BLEND mélange deux idées simples : répéter la dernière mesure, et répéter la mesure du même moment la veille.
 Le poids entre les deux se calcule par une formule directe, sans réseau de neurones à entraîner.
-Ses formules ont été vérifiées par ordinateur avec Lean 4 : 32 énoncés, tous acceptés. BLEND ne bat pas toutes les méthodes entraînées.
+Ses formules ont été vérifiées par ordinateur avec Lean 4 : 36 énoncés, tous acceptés. BLEND ne bat pas toutes les méthodes entraînées.
 Introduire la phase quotidienne (le moment de la journée) dans une prévision de persistance (qui recopie la dernière mesure) améliore les résultats sur les séries solaires étudiées, avec des écarts qui s’accentuent aux horizons plus longs (le délai entre la dernière mesure et l’instant prévu). Dans notre travail publié dans Applied Mathematical Modelling, BLEND (combinaison convexe de la persistance et de la persistance cyclique, c’est-à-dire de la valeur observée un cycle plus tôt) fournit cette référence directement sur l’éclairement brut, sans normalisation par un modèle externe de ciel clair.
 BLEND a été introduit par Voyant et al. dans Applied Mathematical Modelling (2026).
 L’idée
@@ -1930,7 +1932,7 @@ Le point de départ est physique et statistique : les propriétés de l’éclai
 Le test : simulations et 68 stations
 L’article associe simulations contrôlées et mesures de 68 stations espagnoles. Il compare des variantes de persistance, dont certaines utilisent des statistiques qui se répètent avec le cycle, à des références plus élaborées, et il évalue les différences entre modèles par des tests de Wilcoxon (tests de rangs qui comparent deux séries d’erreurs sans supposer de loi normale).
 Des formules vérifiées par ordinateur
-Les formules de BLEND ont ensuite été vérifiées avec Lean 4, un programme qui n’accepte une démonstration mathématique que si chaque étape est justifiée : 32 énoncés, tous acceptés, pour les cas général, stationnaire, cyclostationnaire et simplifié. L’un d’eux dit pourquoi BLEND est une référence sûre : avec le meilleur poids entre 0 et 1, son erreur quadratique moyenne ne dépasse jamais celle de la persistance simple, ni celle de la persistance cyclique. Les formules et le fichier de preuve.
+Les formules de BLEND ont ensuite été vérifiées avec Lean 4, un programme qui n’accepte une démonstration mathématique que si chaque étape est justifiée : 36 énoncés, tous acceptés, pour les cas général, stationnaire, cyclostationnaire et simplifié. L’un d’eux dit pourquoi BLEND est une référence sûre : avec le meilleur poids entre 0 et 1, son erreur quadratique moyenne ne dépasse jamais celle de la persistance simple, ni celle de la persistance cyclique. Les formules et le fichier de preuve.
 À quoi cela sert
 L’intérêt pratique est une référence analytique, lisible et peu coûteuse, à laquelle confronter un modèle entraîné. Les poids sont estimés sur les observations passées en forme fermée (par une formule directe), sans optimisation itérative. Les statistiques cycliques et les corrélations doivent donc être estimées correctement. BLEND ne gagne pas contre toutes les méthodes optimisées ; des modèles autorégressifs ou entraînés peuvent faire mieux dans certaines conditions. Le code MATLAB public permet de reproduire le protocole et de tester si cette simplicité convient à une autre série, au lieu de supposer que toute complexité supplémentaire sera utile. Les résultats portent sur les séries étudiées ; ils ne classent pas toutes les méthodes de prévision.
 Une étude suivante a placé BLEND à côté de modèles plus gros, sur une centrale photovoltaïque à Palaiseau. À 3 h, l’erreur rapportée à la persistance (NICEΣ) vaut 0,543 pour BLEND et ses 48 poids, 0,516 pour un modèle linéaire de 53 paramètres et 0,473 pour un réseau de neurones ELM d’environ 27 000 paramètres. À 30 minutes : 0,919, 0,859 et 0,826. Les premiers paramètres sont ceux qui rapportent le plus. L’étude expliquée.
@@ -1957,6 +1959,7 @@ Essayer dans votre navigateur
 Calculer les poids de BLEND : combinaison convexe de la persistance et de la persistance cyclique, sur des données PV réelles ou les vôtres.
 Explorer les coefficients et la table ARTU : ARTU est une référence d’ordre deux sur le rapport à la tendance ; ses poids dépendent de l’autocorrélation du signal (sa corrélation avec son propre passé) et de la qualité de la mesure.
 Comparer des prévisions : persistance, AR et ELM : AR : autorégression sur les dernières valeurs ; ELM : extreme learning machine ; erreur selon l’horizon (le délai de prévision) sur données publiques.
+Comparer les façons de prévoir la production photovoltaïque avec BLEND : modes de prévision PV.
 Cyril Voyant est directeur de recherche à Mines Paris – PSL, centre O.I.E. Il travaille sur la modélisation et la prévision en énergie, et sur la physique médicale.
 Parcours · ORCID · Google Scholar · Écrire
 Une erreur, une question ? Écrivez-moi. Sources, vérification et corrections : la charte éditoriale.
@@ -2044,10 +2047,10 @@ Description: Même nRMSE de 0,19 à 30 minutes pour un ELM et un modèle autoré
 Métriques NICE : quand la RMSE masque une différence entre prévisions solaires
 Même nRMSE, modèles différents : ce que révèle NICE
 Par Cyril Voyant, directeur de recherche, Mines Paris – PSL (O.I.E.) · ORCID
-Publié le 18 octobre 2026 · mis à jour le 24 décembre 2026 · 5 min de lecture
+Publié le 18 octobre 2026 · mis à jour le 25 décembre 2026 · 5 min de lecture
 L’essentiel
 À 30 minutes, deux modèles ont la même nRMSE, 0,19 ; NICEΣ les sépare : 0,75 contre 0,77.
-NICE divise l’erreur du modèle par celle de la persistance (répéter la dernière mesure) : sous 1, le modèle sert à quelque chose.
+NICE divise l’erreur du modèle par celle de la persistance (répéter la dernière mesure) : sous 1, le modèle fait mieux qu’elle sur ce score.
 Le score réunit trois façons de compter les erreurs : moyennes, grandes, extrêmes.
 À trente minutes d’horizon (le délai entre la dernière mesure et l’instant prévu), le tableau de notre étude NICE rapporte une nRMSE médiane arrondie (la RMSE divisée par la moyenne du signal) de 0,19 pour un modèle ELM (extreme learning machine, un petit réseau à couche cachée aléatoire) comme pour un modèle autorégressif (qui prévoit à partir des dernières valeurs). Le score composite NICEΣ, qui rapporte l’erreur du modèle à celle de la persistance (la prévision qui recopie la dernière mesure ; 0 : parfait, 1 : autant d’erreur que la persistance), donne pourtant 0,75 contre 0,77, avec une différence statistiquement significative dans le test rapporté. Le résultat n’est pas qu’une nouvelle notation : le choix de la métrique change la capacité à distinguer les prévisions.
 Les métriques NICEᵏ ont été introduites par Voyant et al. dans Sustainable Energy Technologies and Assessments (2025).
@@ -7232,7 +7235,7 @@ Description: Simulateurs scientifiques, animations interactives et calculateurs 
 Simulateurs, animations et calculateurs scientifiques
 Changez une valeur et observez : 45 outils pour le cours et la recherche.
 Par où commencer ?
-Choisir une prévision Un signal, des curseurs : voir quelle prévision gagne, et pourquoi. Juger ma prévision Comparer vos valeurs à la persistance avec NICE. Réviser un cours Statistiques, physique et thermique : un outil par notion. Comparer des doses LQ ou LQL, pour la recherche et l’enseignement.
+Choisir une prévision Un signal, des curseurs : voir quelle prévision gagne, et pourquoi. Juger ma prévision Comparer vos valeurs à la persistance avec NICE. Réviser un cours Test de Student, χ², ondes, thermique : un outil par notion. Comparer des doses LQ ou LQL, pour la recherche et l’enseignement.
 Rechercher un outil
 Domaine
 Langue de l’interface
@@ -8555,7 +8558,7 @@ Logiciel archivé NICEᵏ: normalized forecast errors compared with simple persi
 URL: https://www.cyrilvoyant.com/fr/recits/lql-equiv/
 Title: Équivalence de dose en radiothérapie : LQL-Equiv
 Language: fr
-Description: LQL-Equiv calcule l'équivalence de dose en radiothérapie par un modèle explicite. Version 2026 validée sur 4 438 schémas : 99,991 % de concordance avec 2014.
+Description: LQL-Equiv calcule l'équivalence de dose en radiothérapie par un modèle explicite. Sur 4 438 schémas, 99,991 % des valeurs concordent avec le logiciel de 2014.
 
 Calculer plutôt qu'apprendre : l'équivalence de dose en radiothérapie avec LQL-Equiv
 Quand le lien entre un schéma de radiothérapie et son effet biologique est connu, on le calcule directement. Ni données d'apprentissage ni intelligence artificielle : un modèle que l'on comprend, vérifié cas par cas.
@@ -9697,11 +9700,11 @@ Description: BLEND mixes persistence and cyclic persistence: a frugal forecast b
 
 BLEND: a better persistence forecast without training a neural network
 By Cyril Voyant, Research Director, Mines Paris – PSL (O.I.E.) · ORCID
-Published 18 October 2026 · updated 24 December 2026 · 7 min read
+Published 18 October 2026 · updated 25 December 2026 · 7 min read
 Key points
 BLEND mixes two simple ideas: repeat the last measurement, and repeat the measurement of the same moment the day before.
 The weight between the two comes from a direct formula, with no neural network to train.
-Its formulas have been checked by computer with Lean 4: 32 statements, all accepted. BLEND does not beat every trained method.
+Its formulas have been checked by computer with Lean 4: 36 statements, all accepted. BLEND does not beat every trained method.
 Accounting for daily phase (the time of day) improves persistence forecasts (which repeat the last measurement) on the solar series studied, with differences widening at longer lead times (the delay between the last measurement and the forecast time). In our Applied Mathematical Modelling paper, BLEND (a convex combination of persistence and cyclic persistence, the value observed one cycle earlier) supplies this baseline directly from raw irradiance, without normalizing observations by an external clear-sky model.
 BLEND was introduced by Voyant et al. in Applied Mathematical Modelling (2026).
 The idea
@@ -9709,7 +9712,7 @@ The starting point is physical and statistical: irradiance does not have the sam
 The test: simulations and 68 stations
 The paper combines controlled simulations with measurements from 68 Spanish stations. It compares persistence variants, some of which use statistics that repeat with the cycle, with more elaborate reference methods, and it evaluates the differences between models with Wilcoxon tests (rank tests that compare two series of errors without assuming a normal distribution).
 Formulas checked by computer
-The formulas of BLEND were then checked with Lean 4, a program that accepts a mathematical proof only when every step is justified: 32 statements, all accepted, for the general, stationary, cyclostationary and simplified cases. One of them says why BLEND is a safe reference: with the best weight between 0 and 1, its mean squared error is never above that of simple persistence nor that of cyclic persistence. The formulas and the proof file.
+The formulas of BLEND were then checked with Lean 4, a program that accepts a mathematical proof only when every step is justified: 36 statements, all accepted, for the general, stationary, cyclostationary and simplified cases. One of them says why BLEND is a safe reference: with the best weight between 0 and 1, its mean squared error is never above that of simple persistence nor that of cyclic persistence. The formulas and the proof file.
 What it is for
 The practical contribution is an interpretable, inexpensive analytical baseline against which to assess a trained model. Weights are estimated from historical observations in closed form (by a direct formula), without iterative optimization. Cyclic statistics and correlations therefore require appropriate estimation. BLEND does not outperform every optimized method; autoregressive or trained predictors can do better under some conditions. Public MATLAB code makes the protocol inspectable and supports testing whether this simplicity transfers to another series. That test is more informative than assuming that additional modeling complexity must improve the forecast. The paper’s evidence concerns the studied datasets, rather than a universal ranking of forecasting methods.
 A later study put BLEND next to larger models, at a photovoltaic plant in Palaiseau (France). Three hours ahead, the error relative to persistence (NICEΣ) is 0.543 for BLEND and its 48 weights, 0.516 for a linear model with 53 parameters and 0.473 for an ELM neural network with about 27,000 parameters. Thirty minutes ahead: 0.919, 0.859 and 0.826. The first parameters are those that bring the most. The study explained.
@@ -9822,10 +9825,10 @@ Description: Same nRMSE of 0.19 at 30 minutes for an ELM and an autoregressive m
 
 NICE metrics: when RMSE hides a difference between solar forecasts
 By Cyril Voyant, Research Director, Mines Paris – PSL (O.I.E.) · ORCID
-Published 18 October 2026 · updated 24 December 2026 · 4 min read
+Published 18 October 2026 · updated 25 December 2026 · 4 min read
 Key points
 At 30 minutes two models have the same nRMSE, 0.19; NICEΣ separates them: 0.75 against 0.77.
-NICE divides the error of the model by that of persistence (repeat the last measurement): below 1, the model is useful.
+NICE divides the error of the model by that of persistence (repeat the last measurement): below 1, the model beats it on this score.
 The score brings together three ways of counting errors: average, large, extreme.
 At a thirty-minute horizon (the delay between the last measurement and the forecast time), the NICE study reports a rounded median nRMSE (the RMSE divided by the mean of the signal) of 0.19 for both an ELM (extreme learning machine, a small network with a random hidden layer) and an autoregressive model (which forecasts from the latest values). The composite NICEΣ score, which compares the model’s error with that of persistence (the forecast that repeats the last measurement; 0 is perfect, 1 is as much error as persistence), nevertheless gives 0.75 versus 0.77, with a statistically significant difference in the reported test. The finding is more than a change of notation: the evaluation metric changes how effectively forecasts can be distinguished.
 The NICEᵏ metrics were introduced by Voyant et al. in Sustainable Energy Technologies and Assessments (2025).
@@ -13715,7 +13718,7 @@ Description: Scientific simulators, interactive animations, and course or resear
 Scientific simulators, animations and calculators
 Change a value and see what happens: 45 tools for courses and research.
 Where to start?
-Choose a forecast One signal, some sliders: see which forecast wins, and why. Judge my forecast Compare your values with persistence using NICE. Revise a course Statistics, physics and heat transfer: one tool per notion. Compare doses LQ or LQL, for research and education.
+Choose a forecast One signal, some sliders: see which forecast wins, and why. Judge my forecast Compare your values with persistence using NICE. Revise a course Student test, chi-square, waves, heat transfer: one tool per notion. Compare doses LQ or LQL, for research and education.
 Find a tool
 Field
 Interface language
@@ -19138,7 +19141,7 @@ Description: On eleven solar and weather series, a linear model of 53 or 149 par
 Frugal forecasting at the edge: a 53-parameter model is often enough
 On eleven solar and weather series, an extreme learning machine (ELM) 500 times larger than a linear model of 53 or 149 parameters brings little: a small gain on the eight solar series from one hour ahead, and a loss on all three weather series (15 comparisons out of 15).
 By Cyril Voyant, Research Director, Mines Paris – PSL (O.I.E.) · ORCID
-Published 18 December 2026 · updated 24 December 2026 · 6 min read
+Published 18 December 2026 · updated 25 December 2026 · 6 min read
 Key points
 Eleven series, six sites: a linear model of 53 or 149 parameters against an ELM (a small neural network) 500 times larger.
 On solar series the large model gains only a little, from one hour ahead; on temperature, pressure and humidity the small one wins every time.
@@ -19159,7 +19162,7 @@ Eleven series were measured at six sites: five photovoltaic power series, three 
 Both models read exactly the same thing: the last 24 hours of the series and the calendar.
 The small one is a linear autoregression (AR). It keeps 53 numbers in memory for solar series: 48 past measurements, four calendar variables and a constant. It keeps 149 for the weather series, measured every ten minutes.
 The large one is an extreme learning machine (ELM), a neural network with one hidden layer. It keeps about 27,000 numbers for solar series and 75,000 for weather series: 500 times more.
-The score, NICEΣ, is the forecast error divided by that of persistence, which repeats the last measurement. 0 is perfect; 1 is no better than persistence.
+The score, NICEΣ, compares the forecast with persistence, which repeats the last measurement: it is the mean of three error ratios (average, large, extreme errors). 0 is perfect; 1 is no better than persistence. Solar is scored in daytime only, weather day and night.
 The result: 500 times larger, barely better
 Forecast error 1 h ahead for each series, relative to persistence (1 = repeat the last value; lower is better). Blue dots: small linear model (AR, 53 or 149 parameters). Red diamonds: large model (ELM, about 27,000 to 75,000 parameters). Data: Table 2 of the paper.
 On solar series, the large model is a little better from one hour ahead. At 1 h, the widest gap is on irradiance at Alice Springs, Australia: 0.550 against 0.636. At 30 minutes, the order reverses at two plants, Oxelaëre and Risø: the small model is better there.
@@ -19174,11 +19177,11 @@ ELM (the large one) | about 27,000 | 0.826 | 0.473 | 0.388
 What does a model ten times larger bring?
 The paper proposes a simple measure: the skill gained each time the number of parameters kept in memory is multiplied by ten. This is the Marginal Return of Complexity (MRoC).
 MRoC = (error of the small model − error of the large one) / (log10 size of the large one − log10 size of the small one)
-At Alice Springs, going from 53 to 27,000 parameters spans 2.7 powers of ten: (0.636 − 0.550) / 2.7 = 0.032. This is the largest value measured on solar series at 1 h and 6 h. For air pressure at 1 h, MRoC is −0.22: the large model loses accuracy.
+At Alice Springs, for irradiance at 1 h, going from 53 to 27,000 parameters spans 2.7 powers of ten: (0.636 − 0.550) / 2.7 = 0.032. This is the largest solar value in Table 2 of the article. At 6 h, on the same series, the two models are level (0.240 and 0.239): MRoC is almost zero. For air pressure at 1 h, it is −0.22: the large model loses accuracy.
 The rule that follows: fit the linear model first, and add parameters only where MRoC is clearly positive. It is already applied: the SAPHIR Data Service forecasts temperature, humidity and pressure in Ajaccio with the 149-coefficient model. This service runs in the cloud today.
 When weather forecasts and satellites help
-At two plants, another kind of model was added: it also reads weather forecasts and satellite images. Up to one hour ahead it is roughly level with the ELM. Beyond that it is better: new information pays more than a larger model.
-Oxelaëre, in northern France, also shows a trap. When the electricity price turns negative, the plant disconnects from the grid and delivers nothing. The external model forecasts irradiance, then converts it into power: it does not see the disconnection. The ELM, which reads the last measured power, adapts to it in part.
+At two plants, Signes in southern France and Oxelaëre in the north, another kind of model was added: it also reads weather forecasts and satellite images. At Signes, the ELM is better at 30 minutes (0.84 against 0.98) and the two are level at 1 h (0.70 and 0.71). After that, the external model wins: 0.39 against 0.47 at 3 h. At these horizons, new information pays more than a larger model.
+Oxelaëre shows a trap. When the electricity price turns negative, the plant disconnects from the grid and delivers nothing. The external model forecasts irradiance, then converts it into power: it does not see the disconnection. The ELM, which reads the last measured power, adapts to it in part. Over all periods, it therefore looks better at every horizon. Without the negative-price periods, the external model is roughly level up to one hour, then wins, as at Signes.
 Photovoltaic power at Oxelaëre: NICEΣ error by horizon (lower is better; above 1: worse than persistence).
 Model and periods | 30 min | 1 h | 3 h | 10 h
 ELM, all periods | 0.92 | 0.81 | 0.60 | 0.53
@@ -19224,7 +19227,7 @@ Description: Sur onze séries solaires et météo, un modèle linéaire de 53 ou
 Frugalité et edge : un modèle de 53 paramètres suffit souvent pour prévoir
 Sur onze séries solaires et météorologiques, une machine d'apprentissage extrême (ELM) 500 fois plus grosse qu'un modèle linéaire de 53 ou 149 paramètres apporte peu : un petit gain sur les huit séries solaires à partir d'une heure, une perte sur les trois séries météorologiques (15 comparaisons sur 15).
 Par Cyril Voyant, directeur de recherche, Mines Paris – PSL (O.I.E.) · ORCID
-Publié le 18 décembre 2026 · mis à jour le 24 décembre 2026 · 6 min de lecture
+Publié le 18 décembre 2026 · mis à jour le 25 décembre 2026 · 7 min de lecture
 L’essentiel
 Onze séries, six sites : un modèle linéaire de 53 ou 149 paramètres face à un ELM (petit réseau de neurones) 500 fois plus gros.
 Sur le solaire, le gros modèle ne gagne qu’un peu, à partir d’une heure ; sur la température, la pression et l’humidité, le petit gagne à chaque fois.
@@ -19245,7 +19248,7 @@ Onze séries ont été mesurées sur six sites : cinq puissances photovoltaïque
 Les deux modèles lisent exactement la même chose : les dernières 24 heures de la série et le calendrier.
 Le petit est une autorégression linéaire (AR). Il garde 53 nombres en mémoire pour le solaire : 48 mesures passées, quatre variables de calendrier et une constante. Il en garde 149 pour la météo, mesurée toutes les dix minutes.
 Le gros est une machine d’apprentissage extrême (ELM), un réseau de neurones à une couche cachée. Il garde environ 27 000 nombres pour le solaire et 75 000 pour la météo : 500 fois plus.
-Le score, NICEΣ, est l’erreur de la prévision divisée par celle de la persistance, qui répète la dernière mesure. 0 est parfait ; 1 ne fait pas mieux que la persistance.
+Le score, NICEΣ, compare la prévision à la persistance, qui répète la dernière mesure : c’est la moyenne de trois rapports d’erreurs (erreurs moyennes, grandes, extrêmes). 0 est parfait ; 1 ne fait pas mieux que la persistance. Le solaire est noté de jour seulement, la météo jour et nuit.
 Le résultat : 500 fois plus gros, à peine meilleur
 Erreur de prévision à 1 h pour chaque série, rapportée à la persistance (1 = répéter la dernière valeur ; plus bas = mieux). Points bleus : petit modèle linéaire (AR, 53 ou 149 paramètres). Losanges rouges : gros modèle (ELM, environ 27 000 à 75 000 paramètres). Données : tableau 2 de l'article.
 Sur le solaire, le gros modèle est un peu meilleur à partir d’une heure. À 1 h, l’écart le plus grand est celui de l’éclairement à Alice Springs, en Australie : 0,550 contre 0,636. À 30 minutes, l’ordre s’inverse sur deux centrales, Oxelaëre et Risø : le petit modèle y est meilleur.
@@ -19260,11 +19263,11 @@ ELM (le gros) | environ 27 000 | 0,826 | 0,473 | 0,388
 Combien rapporte un modèle dix fois plus gros ?
 L’article propose une mesure simple : le gain de score obtenu chaque fois que le nombre de paramètres gardés en mémoire est multiplié par dix. C’est le rendement marginal de la complexité (MRoC, Marginal Return of Complexity).
 MRoC = (erreur du petit − erreur du gros) / (log10 taille du gros − log10 taille du petit)
-À Alice Springs, passer de 53 à 27 000 paramètres représente 2,7 puissances de dix : (0,636 − 0,550) / 2,7 = 0,032. C’est la plus grande valeur mesurée sur le solaire à 1 h et à 6 h. Pour la pression de l’air à 1 h, le MRoC vaut −0,22 : le gros modèle fait perdre de la précision.
+À Alice Springs, pour l’éclairement à 1 h, passer de 53 à 27 000 paramètres représente 2,7 puissances de dix : (0,636 − 0,550) / 2,7 = 0,032. C’est la plus grande valeur du tableau 2 de l’article pour le solaire. À 6 h, sur la même série, les deux modèles se valent (0,240 et 0,239) : le MRoC est presque nul. Pour la pression de l’air à 1 h, il vaut −0,22 : le gros modèle fait perdre de la précision.
 La règle qui en découle : ajuster d’abord le modèle linéaire, et n’ajouter des paramètres que là où le MRoC est nettement positif. Elle est déjà appliquée : le service SAPHIR prévoit la température, l’humidité et la pression à Ajaccio avec le modèle à 149 coefficients. Ce service tourne aujourd’hui dans le cloud.
 Quand la météo et les satellites aident
-Sur deux centrales, un autre type de modèle a été ajouté : il lit aussi des prévisions météorologiques et des images satellite. Jusqu’à une heure, il fait à peu près jeu égal avec l’ELM. Au-delà, il est meilleur : l’information nouvelle paie plus que la taille du modèle.
-Le cas d’Oxelaëre, dans le nord de la France, montre aussi un piège. Quand le prix de l’électricité devient négatif, la centrale se déconnecte du réseau et ne livre plus rien. Le modèle externe prévoit l’éclairement puis le convertit en puissance : il ne voit pas la coupure. L’ELM, qui lit la dernière puissance mesurée, s’y adapte en partie.
+Sur deux centrales, Signes, dans le sud de la France, et Oxelaëre, dans le nord, un autre type de modèle a été ajouté : il lit aussi des prévisions météorologiques et des images satellite. À Signes, l’ELM est meilleur à 30 minutes (0,84 contre 0,98) et les deux se valent à 1 h (0,70 et 0,71). Ensuite, le modèle externe l’emporte : 0,39 contre 0,47 à 3 h. À ces horizons, l’information nouvelle paie plus que la taille du modèle.
+Le cas d’Oxelaëre montre un piège. Quand le prix de l’électricité devient négatif, la centrale se déconnecte du réseau et ne livre plus rien. Le modèle externe prévoit l’éclairement puis le convertit en puissance : il ne voit pas la coupure. L’ELM, qui lit la dernière puissance mesurée, s’y adapte en partie. Sur toutes les périodes, il paraît donc meilleur à tous les horizons. Sans les périodes à prix négatif, le modèle externe fait à peu près jeu égal jusqu’à une heure, puis l’emporte, comme à Signes.
 Puissance photovoltaïque à Oxelaëre : erreur NICEΣ selon l’horizon (plus bas = mieux ; au-dessus de 1 : moins bien que la persistance).
 Modèle et périodes | 30 min | 1 h | 3 h | 10 h
 ELM, toutes les périodes | 0,92 | 0,81 | 0,60 | 0,53
@@ -21681,10 +21684,10 @@ Description: Sur 19 séries réelles et trois horizons, 17 modèles différents 
 FrugalCast : 34 modèles de prévision, aucun ne gagne partout
 Sur 19 séries réelles et trois horizons, 17 modèles différents arrivent premiers au moins une fois. FrugalCast est un banc d’essai gratuit, dans le navigateur : il montre lequel convient à vos données.
 Par Cyril Voyant, directeur de recherche, Mines Paris – PSL (O.I.E.) · ORCID
-Publié le 24 décembre 2026 · 8 min de lecture
+Publié le 24 décembre 2026 · mis à jour le 25 décembre 2026 · 8 min de lecture
 L’essentiel
 57 essais (19 séries, trois horizons) : 17 modèles différents arrivent premiers. Le gagnant le plus fréquent, un modèle à arbres de décision, l’emporte 13 fois.
-Une heure à l’avance, l’erreur (nRMSE) est de 0,095 pour la consommation moyenne de 276 maisons, et de 1,28 pour une seule maison.
+Une heure à l’avance, la plus petite erreur (nRMSE) parmi six modèles est de 0,095 pour la consommation moyenne de 276 maisons, et de 1,28 pour une seule maison.
 La page propose 34 modèles, dont un petit modèle de fondation, et vérifie aussi les plages de valeurs annoncées. Vos données restent dans votre navigateur.
 Quel niveau de complexité pour ce travail ? Niveaux 3 à 6 sur 6
 0 Question et données (avant le calcul)
@@ -21697,7 +21700,7 @@ Quel niveau de complexité pour ce travail ? Niveaux 3 à 6 sur 6
 Tous les niveaux sont essayés sur les mêmes séries : le gagnant change d’une série à l’autre.
 La question : faites-vous mieux qu’une règle simple ?
 La règle la plus simple s’appelle la persistance : dans une heure, ce sera comme maintenant. Elle ne coûte rien, et beaucoup de modèles ne font pas mieux. Il faut donc toujours se comparer à elle.
-FrugalCast fait cette comparaison sur vos propres données. Vous collez une série de mesures, vous choisissez jusqu’à quatre modèles parmi 34, vous cliquez sur « Run ». La page montre les prévisions, les erreurs, et dit si le modèle bat la persistance.
+FrugalCast fait cette comparaison sur vos propres données. Vous collez une série de mesures, vous choisissez quatre modèles parmi 34, vous cliquez sur « Run ». La page montre les prévisions, les erreurs, et dit si le modèle bat la persistance.
 Ouvrir FrugalCast (gratuit, sans compte, interface en anglais)
 Un exemple : l’électricité des maisons
 La même heure, la même ville (Sydney), le même outil. À gauche, la moyenne de 276 maisons ; à droite, une seule. Les plages, calculées, sont coupées à 0.
@@ -21731,7 +21734,7 @@ ARTU 2
 ELM, M-estimateur 2
 Nombre d’essais gagnés sur 57 (erreur RMSE la plus faible). Huit autres modèles gagnent un essai chacun : kNN, AR périodique, CLIPER, ELM Tikhonov, ELM Lp, lissage exponentiel, FrugalCast-FM et ELM ridge.
 Aucun modèle ne gagne partout. Le plus souvent premier, GB, l’emporte 13 fois sur 57.
-Les modèles linéaires sont les plus sûrs. ARMA fait mieux que la persistance 55 fois sur 57, AR 50 fois, GB 47 fois.
+Les modèles linéaires sont les plus sûrs. En nRMSE, ARMA fait mieux que la persistance 55 fois sur 57, AR 50 fois, GB 47 fois.
 Certaines séries ne se laissent pas prévoir. Pour l’euro face au dollar et le taux américain à dix ans, l’erreur du meilleur modèle vaut au moins 0,99 fois celle de la persistance : autant dire la même.
 Mes propres modèles sont notés comme les autres. L’AR à valeurs complexes gagne 4 essais, BLEND 3, ARTU 2, le modèle de fondation 1. Les ELM, de petits réseaux de neurones que j’utilise souvent, en gagnent 8.
 À lire avec prudence. Les 57 essais ne sont pas indépendants, les familles n’ont pas la même taille, et 31 des 34 modèles ont été notés, chacun sur les séries qui lui conviennent. Tous les scores, en tableau ouvert (CSV).
@@ -21746,13 +21749,13 @@ La largeur, plus une pénalité pour chaque mesure tombée dehors.
 CRPS : toute la distribution
 Il compare à la mesure l’ensemble des valeurs jugées possibles, et pas une seule plage. Pour une prévision réduite à un seul nombre, c’est l’erreur absolue moyenne.
 Moyenne de 276 maisons, une heure à l’avance, plage à 80 %. BLEND tient sa promesse avec une plage étroite ; le modèle de fondation est ici trop prudent.
-Sur cette série, la plage de BLEND contient 80 % des mesures, comme promis, avec une largeur de 0,20. Celle du modèle de fondation en contient 93 %, mais elle est plus de trois fois plus large (0,67). Elle est sûre, et peu utile.
+Sur cette série, la plage de BLEND contient 80 % des mesures, comme promis, avec une largeur de 0,20. Celle du modèle de fondation en contient 93 %, avec une largeur plus de trois fois plus grande (0,67) : pour une plage à 80 %, elle est trop prudente.
 Le modèle de fondation donne directement sa plage. Pour les autres, elle est construite avec leurs erreurs passées (méthode proche de la prévision conforme, ou loi normale). Ces plages sont vérifiées, pas garanties : un changement brutal peut les mettre en défaut. Pour comprendre pas à pas : la prévision probabiliste, à manipuler.
 Un modèle de fondation de 41 Mo
 Un modèle de fondation est appris une fois pour toutes, sur beaucoup de séries, puis utilisé tel quel sur des séries nouvelles. FrugalCast-FM est volontairement petit : un réseau de 2 000 neurones fixes (un ELM), ajusté une seule fois sur 191 séries. Il pèse 41 Mo et tourne dans le navigateur.
 Il lit les 96 dernières valeurs et donne les 24 suivantes, chacune avec toute sa distribution.
 FrugalCast-FM prolonge la consommation des 276 maisons de 24 heures (copie d’écran, interface en anglais).
-Son intérêt : une réponse immédiate, sans rien apprendre de votre série. Sa limite, mesurée ici : dans 56 essais sur 57, un autre modèle, appris sur la série, fait mieux. Il bat la persistance 28 fois sur 57. Il n’accepte que des valeurs positives ou nulles.
+Son intérêt : une réponse immédiate, sans rien apprendre de votre série. Sa limite, mesurée ici : dans 56 essais sur 57, un autre modèle, appris sur la série, fait mieux. En nRMSE, il bat la persistance 28 fois sur 57. Il n’accepte que des valeurs positives ou nulles.
 Il existe aussi pour Python et MATLAB : FrugalCast-FM sur Hugging Face.
 Tout ce que fait la page
 Vos données
@@ -21773,7 +21776,7 @@ Rien à installer
 Le calcul se fait dans votre navigateur et vos données n’en sortent pas. Attention : un lien partagé contient la série.
 Les résultats de quatre modèles sur la moyenne des 276 maisons (copie d’écran, interface en anglais). Une étoile signale un modèle qui fait moins bien que la persistance.
 Comment la comparaison reste honnête
-Les réglages sont choisis sur le passé seulement. Les mesures du test ne servent qu’à noter.
+Aucun modèle n’est réglé avec les mesures du test : elles servent à noter et, une fois connues, d’entrées pour les prévisions suivantes.
 Tous les modèles sont notés sur les mêmes mesures.
 Une valeur manquante peut être remplie pour calculer, mais elle n’est jamais notée.
 Les équations, les réglages et les limites sont écrits dans le protocole, et chaque version est archivée avec un DOI.
@@ -21874,10 +21877,10 @@ Description: On 19 real series and three horizons, 17 different models come firs
 FrugalCast: 34 forecasting models and no single winner
 On 19 real series and three horizons, 17 different models come first at least once. FrugalCast is a free test bench in your browser: it shows which one suits your data.
 By Cyril Voyant, Research Director, Mines Paris – PSL (O.I.E.) · ORCID
-Published 24 December 2026 · 7 min read
+Published 24 December 2026 · updated 25 December 2026 · 7 min read
 Key points
 57 trials (19 series, three horizons): 17 different models come first. The most frequent winner, a decision-tree model, wins 13 times.
-One hour ahead, the error (nRMSE) is 0.095 for the mean electricity use of 276 homes, and 1.28 for a single home.
+One hour ahead, the smallest error (nRMSE) among six models is 0.095 for the mean electricity use of 276 homes, and 1.28 for a single home.
 The page offers 34 models, a small foundation model among them, and also checks the announced ranges. Your data stay in your browser.
 What level of complexity for this work? Levels 3 to 6 of 6
 0 Question and data (before computing)
@@ -21890,7 +21893,7 @@ What level of complexity for this work? Levels 3 to 6 of 6
 All the levels are tried on the same series: the winner changes from one series to the next.
 The question: do you beat a simple rule?
 The simplest rule is called persistence: in one hour, it will be like now. It costs nothing, and many models do no better. So it is always worth comparing with it.
-FrugalCast makes this comparison on your own data. You paste a series of measurements, choose up to four models among 34, and click “Run”. The page shows the forecasts and the errors, and says whether the model beats persistence.
+FrugalCast makes this comparison on your own data. You paste a series of measurements, choose four models among 34, and click “Run”. The page shows the forecasts and the errors, and says whether the model beats persistence.
 Open FrugalCast (free, no account)
 An example: electricity in homes
 The same hours, the same city (Sydney), the same tool. On the left, the mean of 276 homes; on the right, a single one. The computed ranges are cut at 0.
@@ -21924,7 +21927,7 @@ ARTU 2
 ELM, M-estimator 2
 Number of trials won out of 57 (lowest RMSE). Eight other models win one trial each: kNN, periodic AR, CLIPER, ELM Tikhonov, ELM Lp, exponential smoothing, FrugalCast-FM and ELM ridge.
 No model wins everywhere. The most frequent winner, GB, comes first 13 times out of 57.
-Linear models are the safest. ARMA beats persistence 55 times out of 57, AR 50 times, GB 47 times.
+Linear models are the safest. By nRMSE, ARMA beats persistence 55 times out of 57, AR 50 times, GB 47 times.
 Some series can hardly be forecast. For the euro against the dollar and the US 10-year yield, the error of the best model is at least 0.99 times that of persistence: practically the same.
 My own models are scored like the others. The complex-valued AR wins 4 trials, BLEND 3, ARTU 2, the foundation model 1. The ELMs, small neural networks that I often use, win 8.
 Read this with care. The 57 trials are not independent, the families do not have the same size, and 31 of the 34 models were scored, each on the series that suit it. All the scores, as an open table (CSV).
@@ -21939,13 +21942,13 @@ The width, plus a penalty for each measurement that falls outside.
 CRPS: the whole distribution
 It compares with the measurement all the values judged possible, not just one range. For a forecast made of a single number, it is the mean absolute error.
 Mean of 276 homes, one hour ahead, 80% range. BLEND keeps its promise with a narrow range; the foundation model is too cautious here.
-On this series, the range of BLEND holds 80% of the measurements, as promised, with a width of 0.20. That of the foundation model holds 93%, but it is more than three times wider (0.67). It is safe, and of little use.
+On this series, the range of BLEND holds 80% of the measurements, as promised, with a width of 0.20. That of the foundation model holds 93%, with a width more than three times larger (0.67): for an 80% range, it is too cautious.
 The foundation model gives its range directly. For the others, it is built from their past errors (a method close to conformal prediction, or a normal distribution). These ranges are checked, not guaranteed: a sudden change can defeat them. To understand it step by step: probabilistic forecasting, hands on.
 A 41 MB foundation model
 A foundation model is trained once and for all, on many series, then used as it is on new ones. FrugalCast-FM is small on purpose: a network of 2,000 fixed neurons (an ELM), fitted only once, on 191 series. It weighs 41 MB and runs in the browser.
 It reads the last 96 values and gives the next 24, each with its whole distribution.
 FrugalCast-FM extends the electricity use of the 276 homes by 24 hours (screenshot).
-Its interest: an immediate answer, without learning anything from your series. Its limit, measured here: in 56 trials out of 57, another model, fitted on the series, does better. It beats persistence 28 times out of 57. It only accepts values that are positive or zero.
+Its interest: an immediate answer, without learning anything from your series. Its limit, measured here: in 56 trials out of 57, another model, fitted on the series, does better. By nRMSE, it beats persistence 28 times out of 57. It only accepts values that are positive or zero.
 It also exists for Python and MATLAB: FrugalCast-FM on Hugging Face.
 Everything the page does
 Your data
@@ -21966,7 +21969,7 @@ Nothing to install
 The calculation runs in your browser and your data do not leave it. Note that a shared link contains the series.
 The results of four models on the mean of 276 homes (screenshot). A star marks a model that does worse than persistence.
 How the comparison stays honest
-The settings are chosen on the past only. The measurements of the test are used for scoring, nothing else.
+No model is tuned with the test measurements: they are used for scoring and, once known, as inputs for the next forecasts.
 All the models are scored on the same measurements.
 A missing value can be filled to compute, but it is never scored.
 The equations, the settings and the limits are written in the protocol, and every version is archived with a DOI.
