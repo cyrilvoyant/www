@@ -100,7 +100,6 @@
         "sameAs": [
           "https://orcid.org/0000-0003-0242-7377",
           "https://www.wikidata.org/wiki/Q58251573",
-          "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
           "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
           "https://cv.hal.science/cyril-voyant",
           "https://github.com/cyrilvoyant",
@@ -276,7 +275,6 @@
         "sameAs": [
           "https://orcid.org/0000-0003-0242-7377",
           "https://www.wikidata.org/wiki/Q58251573",
-          "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
           "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
           "https://cv.hal.science/cyril-voyant",
           "https://github.com/cyrilvoyant",
@@ -2420,7 +2418,6 @@
         "sameAs": [
           "https://orcid.org/0000-0003-0242-7377",
           "https://www.wikidata.org/wiki/Q58251573",
-          "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
           "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
           "https://cv.hal.science/cyril-voyant",
           "https://github.com/cyrilvoyant",
@@ -2851,7 +2848,6 @@
         "sameAs": [
           "https://orcid.org/0000-0003-0242-7377",
           "https://www.wikidata.org/wiki/Q58251573",
-          "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
           "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
           "https://cv.hal.science/cyril-voyant",
           "https://github.com/cyrilvoyant",
@@ -9437,11 +9433,13 @@
         {
           "@type": "Dataset",
           "name": "XCOM: Photon Cross Sections Database",
+          "description": "Sections efficaces des photons et coefficients d'atténuation de tout élément, composé ou mélange, de 1 keV à 100 GeV : diffusion, effet photoélectrique et création de paires. Base de données du NIST.",
           "url": "https://physics.nist.gov/PhysRefData/Xcom/Text/intro.html",
           "creator": {
             "@type": "Organization",
             "name": "National Institute of Standards and Technology (NIST)"
-          }
+          },
+          "license": "https://www.nist.gov/open/license"
         },
         {
           "@type": "Book",
@@ -9879,11 +9877,13 @@
         {
           "@type": "Dataset",
           "name": "XCOM: Photon Cross Sections Database",
+          "description": "Sections efficaces des photons et coefficients d'atténuation de tout élément, composé ou mélange, de 1 keV à 100 GeV : diffusion, effet photoélectrique et création de paires. Base de données du NIST.",
           "url": "https://physics.nist.gov/PhysRefData/Xcom/Text/intro.html",
           "creator": {
             "@type": "Organization",
             "name": "National Institute of Standards and Technology (NIST)"
-          }
+          },
+          "license": "https://www.nist.gov/open/license"
         }
       ]
     },
@@ -10396,7 +10396,6 @@
         "sameAs": [
           "https://orcid.org/0000-0003-0242-7377",
           "https://www.wikidata.org/wiki/Q58251573",
-          "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
           "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
           "https://cv.hal.science/cyril-voyant",
           "https://github.com/cyrilvoyant",
@@ -10851,7 +10850,6 @@
       "sameAs": [
         "https://orcid.org/0000-0003-0242-7377",
         "https://www.wikidata.org/wiki/Q58251573",
-        "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
         "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
         "https://cv.hal.science/cyril-voyant",
         "https://github.com/cyrilvoyant",
@@ -15079,6 +15077,7 @@
       "@type": "Dataset",
       "@id": "https://doi.org/10.11583/DTU.17040767",
       "name": "The SOLETE dataset",
+      "description": "Mesures faites au même endroit, à Risø (Danemark), de juin 2018 à septembre 2019 : rayonnement global sur un plan horizontal (GHI) et dans le plan des panneaux (GTI), puissance d'une petite centrale photovoltaïque. Publié en accès libre par D. V. Pombo (DTU).",
       "url": "https://doi.org/10.11583/DTU.17040767",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
@@ -20675,7 +20674,6 @@
       "sameAs": [
         "https://orcid.org/0000-0003-0242-7377",
         "https://www.wikidata.org/wiki/Q58251573",
-        "https://sr.wikipedia.org/wiki/%D0%A1%D0%B8%D1%80%D0%B8%D0%BB_%D0%92%D0%BE%D0%B0%D1%98%D0%B0%D0%BD",
         "https://scholar.google.com/citations?user=aUlP6agAAAAJ",
         "https://cv.hal.science/cyril-voyant",
         "https://github.com/cyrilvoyant",
@@ -29467,6 +29465,7 @@
       "@type": "Dataset",
       "@id": "https://doi.org/10.11583/DTU.17040767",
       "name": "The SOLETE dataset",
+      "description": "Measurements made at the same place, Risø (Denmark), from June 2018 to September 2019: global irradiance on a horizontal plane (GHI) and in the plane of the panels (GTI), and power of a small photovoltaic plant. Published openly by D. V. Pombo (DTU).",
       "url": "https://doi.org/10.11583/DTU.17040767",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {

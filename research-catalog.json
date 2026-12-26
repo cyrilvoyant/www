@@ -2530,11 +2530,13 @@
     {
      "@type": "Dataset",
      "name": "XCOM: Photon Cross Sections Database",
+     "description": "Sections efficaces des photons et coefficients d'atténuation de tout élément, composé ou mélange, de 1 keV à 100 GeV : diffusion, effet photoélectrique et création de paires. Base de données du NIST.",
      "url": "https://physics.nist.gov/PhysRefData/Xcom/Text/intro.html",
      "creator": {
       "@type": "Organization",
       "name": "National Institute of Standards and Technology (NIST)"
-     }
+     },
+     "license": "https://www.nist.gov/open/license"
     },
     {
      "@type": "Book",
@@ -2641,11 +2643,13 @@
     {
      "@type": "Dataset",
      "name": "XCOM: Photon Cross Sections Database",
+     "description": "Sections efficaces des photons et coefficients d'atténuation de tout élément, composé ou mélange, de 1 keV à 100 GeV : diffusion, effet photoélectrique et création de paires. Base de données du NIST.",
      "url": "https://physics.nist.gov/PhysRefData/Xcom/Text/intro.html",
      "creator": {
       "@type": "Organization",
       "name": "National Institute of Standards and Technology (NIST)"
-     }
+     },
+     "license": "https://www.nist.gov/open/license"
     }
    ],
    "sections": [
