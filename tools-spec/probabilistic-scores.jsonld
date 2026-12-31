@@ -1,0 +1,206 @@
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "SoftwareApplication",
+  "LearningResource"
+ ],
+ "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/#tool-spec",
+ "identifier": "probabilistic-scores",
+ "name": "Score a probabilistic forecast: from MAE to CRPS",
+ "alternateName": "Noter une prévision probabiliste : de la MAE au CRPS",
+ "description": "One forecast says “500”, another “500, give or take 50”. How do you score them? Ten days, one band, one area, then the link between MAE, RMSE and CRPS. Pick a case or move two sliders: everything follows.",
+ "url": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/",
+ "sameAs": [
+  "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/",
+  "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+ ],
+ "inLanguage": [
+  "fr",
+  "en"
+ ],
+ "applicationCategory": "ScientificApplication",
+ "operatingSystem": "Any (web browser)",
+ "isAccessibleForFree": true,
+ "learningResourceType": "demo",
+ "author": {
+  "@type": "Person",
+  "name": "Cyril Voyant",
+  "identifier": "https://orcid.org/0000-0003-0242-7377"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "propertyID": "lab-b",
+   "name": "Offset",
+   "alternateName": "Décalage",
+   "description": "added to each forecast",
+   "value": 0,
+   "minValue": -150,
+   "maxValue": 150,
+   "unitText": "W/m²"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "lab-s",
+   "name": "Uncertainty",
+   "alternateName": "Incertitude",
+   "description": "the announced standard deviation",
+   "value": 50,
+   "minValue": 0,
+   "maxValue": 200,
+   "unitText": "W/m²"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "lab-t",
+   "name": "Uncertainty of the other",
+   "alternateName": "Incertitude de l’autre",
+   "value": 50,
+   "minValue": 0,
+   "maxValue": 100,
+   "unitText": "W/m²"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "lab-data",
+   "name": "Your data",
+   "alternateName": "Vos données"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "lab-unit",
+   "name": "Unit",
+   "alternateName": "Unité"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "preset:no-uncertainty",
+   "name": "No uncertainty",
+   "alternateName": "Sans incertitude",
+   "value": "{\"lab-b\": 0, \"lab-s\": 0}"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "preset:well-tuned",
+   "name": "Well tuned",
+   "alternateName": "Bien réglée",
+   "value": "{\"lab-b\": 0, \"lab-s\": 50}"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "preset:too-confident",
+   "name": "Too confident",
+   "alternateName": "Trop sûre d’elle",
+   "value": "{\"lab-b\": 0, \"lab-s\": 15}"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "preset:too-cautious",
+   "name": "Too cautious",
+   "alternateName": "Trop prudente",
+   "value": "{\"lab-b\": 0, \"lab-s\": 150}"
+  },
+  {
+   "@type": "PropertyValue",
+   "propertyID": "preset:shifted",
+   "name": "Shifted",
+   "alternateName": "Décalée",
+   "value": "{\"lab-b\": 50, \"lab-s\": 75}"
+  }
+ ],
+ "potentialAction": {
+  "@type": "Action",
+  "name": "Explore the tool",
+  "target": {
+   "@type": "EntryPoint",
+   "urlTemplate": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/",
+   "actionPlatform": "https://schema.org/DesktopWebPlatform"
+  },
+  "object": [
+   {
+    "@type": "PropertyValueSpecification",
+    "valueName": "lab-b",
+    "description": "Offset",
+    "valueRequired": false,
+    "minValue": -150,
+    "maxValue": 150,
+    "defaultValue": 0,
+    "stepValue": 1
+   },
+   {
+    "@type": "PropertyValueSpecification",
+    "valueName": "lab-s",
+    "description": "Uncertainty",
+    "valueRequired": false,
+    "minValue": 0,
+    "maxValue": 200,
+    "defaultValue": 50,
+    "stepValue": 1
+   },
+   {
+    "@type": "PropertyValueSpecification",
+    "valueName": "lab-t",
+    "description": "Uncertainty of the other",
+    "valueRequired": false,
+    "minValue": 0,
+    "maxValue": 100,
+    "defaultValue": 50,
+    "stepValue": 1
+   },
+   {
+    "@type": "PropertyValueSpecification",
+    "valueName": "lab-data",
+    "description": "Your data",
+    "valueRequired": false
+   },
+   {
+    "@type": "PropertyValueSpecification",
+    "valueName": "lab-unit",
+    "description": "Unit",
+    "valueRequired": false
+   }
+  ]
+ },
+ "citation": [
+  "https://doi.org/10.1016/j.solener.2019.10.041",
+  "https://doi.org/10.1016/j.solener.2025.113490",
+  "https://doi.org/10.1063/5.0128131",
+  "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+  "https://doi.org/10.1198/016214506000001437",
+  "https://doi.org/10.5194/hess-11-1267-2007",
+  "https://doi.org/10.5281/zenodo.24136645"
+ ],
+ "about": [
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#crps"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#mae"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#rmse"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#nmae"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#nrmse"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#picp"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#nmil"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#pit"
+  },
+  {
+   "@id": "https://www.cyrilvoyant.com/ontology/#prediction-interval"
+  }
+ ]
+}

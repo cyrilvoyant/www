@@ -121,7 +121,7 @@
     about: "Ces modèles sont expliqués ailleurs : ",
     capo: function (pc) { return [["0.5", "divisée par 2 (" + num(pc / 2, 2) + " kWc)"], ["1", "telle quelle (" + num(pc, 2) + " kWc)"], ["2", "doublée (" + num(2 * pc, 2) + " kWc)"]]; },
     modes: { pv: "PV direct", gti: "GTI puis PV", ghi: "GHI puis GTI puis PV" },
-    t1: "L’erreur des trois voies sur l’année d’évaluation", th: ["Voie", "RMSE (kW)", "nRMSE", "NICE¹", "NICE²", "NICE³", "NICE<sup>Σ</sup>"],
+    t1: "L’erreur des trois voies sur la période de test", th: ["Voie", "RMSE (kW)", "nRMSE", "NICE¹", "NICE²", "NICE³", "NICE<sup>Σ</sup>"],
     cap1: "Les trois voies, même modèle, même horizon : instants de jour du 15 janvier au 31 août 2019 (moitié de test, jamais vue pendant l’apprentissage)",
     t2: "D’où vient l’erreur finale ?", t3: "Trois jours : la mesure (en noir) et la prévision de chaque voie", t4: "Mois par mois : l’erreur des trois voies (RMSE, en kW)",
     r3: "RMSE sur ces 3 jours : ", fcLeg: "en couleur : la prévision de la voie, une voie par graphique",
@@ -158,7 +158,7 @@
     about: "These models are explained elsewhere: ",
     capo: function (pc) { return [["0.5", "halved (" + num(pc / 2, 2) + " kWp)"], ["1", "as is (" + num(pc, 2) + " kWp)"], ["2", "doubled (" + num(2 * pc, 2) + " kWp)"]]; },
     modes: { pv: "PV direct", gti: "GTI then PV", ghi: "GHI then GTI then PV" },
-    t1: "The error of the three routes over the evaluation year", th: ["Route", "RMSE (kW)", "nRMSE", "NICE¹", "NICE²", "NICE³", "NICE<sup>Σ</sup>"],
+    t1: "The error of the three routes over the test period", th: ["Route", "RMSE (kW)", "nRMSE", "NICE¹", "NICE²", "NICE³", "NICE<sup>Σ</sup>"],
     cap1: "The three routes, same model, same horizon: daytime from 15 January to 31 August 2019 (test half, never seen during training)",
     t2: "Where does the final error come from?", t3: "Three days: the measurement (black) and the forecast of each route", t4: "Month by month: the error of the three routes (RMSE, in kW)",
     r3: "RMSE over these 3 days: ", fcLeg: "in colour: the forecast of the route, one route per chart",
@@ -195,7 +195,7 @@
   var MODES = ["pv", "gti", "ghi"];
 
   var SEP = fr ? " : " : ": ";
-  function num(v, n) { var s = v.toFixed(n); return fr ? s.replace(".", ",").replace("-", "−") : s.replace("-", "−"); }
+  function num(v, n) { var s = v.toFixed(n).replace(/^-(0(?:\.0*)?)$/, "$1"); return fr ? s.replace(".", ",").replace("-", "−") : s.replace("-", "−"); }
   function pct(v) { return num(100 * v, 0) + (fr ? " %" : "%"); }
   function nice(v) { return !isFinite(v) ? "–" : v > 1.0005 ? '<span class="fp-over">' + L.over + "</span>" : num(v, 3); }
   function hl(H) { return H * 30 >= 60 ? num(H / 2, H % 2 ? 1 : 0) + " h" : H * 30 + " min"; }
@@ -233,7 +233,7 @@
       '<p class="fc-note">' + L.about + D.models.map(function (m) { return '<a href="' + LINK[m] + '">' + L.models[m] + "</a>"; }).join(" · ") + "</p>" +
       '<h3 class="fc-pt">' + L.t1 + '</h3><div class="fc-tw"><table class="fc-t" id="pvm-t"></table></div><p class="fc-out" id="pvm-best"></p><p class="fc-note" id="pvm-capn"></p>' +
       "<h3>" + L.t2 + '</h3><div class="pvm-cards" id="pvm-cards"></div>' +
-      "<h3>" + L.t3 + '</h3><div class="fc-leg" id="pvm-leg"></div><label class="fc-h pvm-day">' + L.day + SEP + '<output id="pvm-do"></output><input id="pvm-d" type="range" min="0" max="' + (Math.floor(S.n / 48) - 3) + '" step="1" value="' + st.d + '"></label><svg class="fc-svg" id="pvm-prof" role="img"></svg>' +
+      "<h3>" + L.t3 + '</h3><div class="fc-leg" id="pvm-leg"></div><label class="fc-h pvm-day">' + L.day + SEP + '<output id="pvm-do"></output><input id="pvm-d" type="range" min="0" max="' + (Math.floor(S.n / 48) - 3) + '" step="1" value="' + st.d + '" aria-label="' + L.day + '"></label><svg class="fc-svg" id="pvm-prof" role="img"></svg>' +
       "<h3>" + L.t4 + '</h3><svg class="fc-svg" id="pvm-mon" role="img"></svg><p class="fc-note">' + L.monNote + "</p>";
     var on = function (id, ev, f) { document.getElementById(id).addEventListener(ev, f); };
     on("pvm-m", "change", function (e) { st.m = e.target.value; draw(); });
@@ -363,7 +363,7 @@
       "<label>" + L.lim + sel("pvm-cs", L.limo(S.pc), "0") + "</label>" +
       "<label>" + L.ann + sel("pvm-ca", L.anno, "d1") + "</label>" +
       "<label>" + L.var + sel("pvm-cv", L.varo, "raw") + "</label>" +
-      '<label class="fc-h">' + L.ev + SEP + '<output id="pvm-eo"></output><input id="pvm-ce" type="range" min="0" max="' + (CU.events.length - 1) + '" step="1" value="0"></label></div>' +
+      '<label class="fc-h">' + L.ev + SEP + '<output id="pvm-eo"></output><input id="pvm-ce" aria-label="' + L.ev + '" type="range" min="0" max="' + (CU.events.length - 1) + '" step="1" value="0"></label></div>' +
       '<p class="fc-note" id="pvm-cctl"></p><div class="fc-leg" id="pvm-cleg"></div><svg class="fc-svg" id="pvm-cprof" role="img"></svg>' +
       '<div class="fc-tw"><table class="fc-t" id="pvm-ct"></table></div><div class="fc-out" id="pvm-cnote"></div>';
     var on = function (id, f) { document.getElementById(id).addEventListener(id === "pvm-ce" ? "input" : "change", f); };
@@ -391,6 +391,9 @@
     var marks = [{ i: 48 + CU.w0, c: "#a8431f", t: L.start + " (10:00 UTC)", w: 2.5 }, { i: 48 + CU.w1, c: "#a8431f", t: L.end, w: 1.2, dy: 14 }];
     if (st.ann === "h2") marks.push({ i: 48 + CU.i_known + 1, c: "var(--focus)", t: L.annMark, dash: "4 3", w: 1.5, dy: 28 });
     if (st.ann === "d1") marks.push({ i: 0, c: "var(--focus)", t: L.annD1, dash: "4 3", w: 1.5, dy: 28 });
+    var lg = document.getElementById("pvm-cleg"), an = lg.querySelector(".pvm-an"), mk = marks[2];
+    if (!an) { an = document.createElement("span"); an.className = "pvm-an"; lg.appendChild(an); }
+    an.innerHTML = mk ? '<i style="background:' + mk.c + '"></i>' + mk.t : "";
     var svg = document.getElementById("pvm-cprof"); svg.setAttribute("aria-label", L.cutT);
     profileChart(svg, meas, MODES.map(function (m2) { return { v: fc[m2], c: COL[m2], t: L.modes[m2] }; }), d0, 3, { zone: [[48 + CU.w0, 48 + CU.w1]], marks: marks });
     var triv = function (r) { return !r.fail && st.s === 0 && r.RMSE < 5e-4; };

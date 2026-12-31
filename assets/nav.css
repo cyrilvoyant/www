@@ -13,6 +13,24 @@
 .xs-crumbs span[aria-current] { color: #172536; }
 .xs-foot { font: 13.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #46586a; }
 @media (max-width: 600px) { .xs-bar .xs-in { gap: 2px 12px; } .xs-bar .xs-lang { margin-left: 0; } }
+/* Phones 320 px wide: long formulas scroll inside their own box, cards and sliders may shrink (18 pages were wider than the screen, 30 December 2026). */
+@media screen and (max-width: 361px) {
+  .ch-sum li, main > figure > figcaption, .pf-eqb > .eq, .pf-eqb > div { min-width: 0; max-width: 100%; overflow-x: auto; }
+  .thread-path .cards3, body #fair-tool .ft-letters, .fp-vf, .pf-defs { grid-template-columns: minmax(0, 1fr); }
+  .thread-path .card, .ft-letters .ft-card, .fp-vfn, .pf-defs > div { min-width: 0; overflow-wrap: anywhere; }
+  .ct-ctl .ct-sl, .ct-sl input[type=range], .cvt-row input[type=range] { min-width: 0; max-width: 100%; }
+  main { overflow-wrap: break-word; } main .nw { white-space: normal; } main .katex { font-size: 1.08em; }
+  main .eq { white-space: normal; } main details math[display=block] { font-size: .86em; }
+}
+/* “Skip to content”: the first lines are not hidden under the bar. */
+.site-maincol > main { scroll-margin-top: calc(var(--xs-h, 0px) + 62px); }
+main > .cite-page { margin-top: 16px; }
+/* Paper: the page only, without the menu, the search and the links to the other pages. */
+@media print {
+  .site-tree, .site-tree-trigger, .site-tree-backdrop, .xs-bar, .crumbs, .same-topic, .site-page-steps, .cookies, .skip { display: none !important; }
+  main figure.lvl .lvl-step.here { color: #1f6b45; }
+  .site-layout { display: block !important; padding: 0 !important; } .site-maincol, main { max-width: none !important; width: auto !important; }
+}
 /* One line at every width: a round search button, short names (23 December 2026). */
 .xs-bar .xs-in > a { white-space: nowrap; padding-block: 4px; }
 .xs-bar .xs-in { max-width: 1600px; padding-inline: 28px; }
@@ -120,3 +138,24 @@ main .same-topic ul { max-width: none; margin: 0; padding: 0; list-style: none; 
 .xs-bar .xs-logo:focus-visible { outline: 3px solid #f0c75e; outline-offset: -3px; }
 @media (max-width: 1240px) { .xs-bar .xs-in > .xs-logo { padding-inline: 4px; gap: 7px; } .xs-bar .xs-logo img { height: 32px; } .xs-oie { padding-left: 7px; font-size: 13px; line-height: 22px; } }
 @media (max-width: 720px) { .xs-bar .xs-in { padding-inline: 0 12px; } .xs-bar .xs-in > .xs-logo { padding-inline: 10px; } }
+
+/* the tool first (31 Dec 2026) */
+.page-head .go-tool { margin: 16px 0 0; }
+.go-tool a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #0b5394; color: #fff; font-weight: 700; text-decoration: none; }
+.go-tool a:hover, .go-tool a:focus-visible { background: #073a68; color: #fff; }
+.in-try, .in-numbers { margin: 34px 0 26px; } .in-try h2, .in-numbers h2 { margin-top: 0; }
+@media (max-width: 640px) { main:has(> #try-it, > #experience, > #fc, > #essayer, > #sun, > #pvm) .page-head .page-art, main:has(.lab) .page-head .page-art { display: none; } }
+@media print { .go-tool { display: none; } }
+
+/* Phones: the words of the drawings, 9 px or more on the screen (measured at 360 and 390 px, without a word outside its drawing or on another one) */
+@media (max-width: 640px) {
+  main .el-tick { font-size: 21px; } main .el-sig { font-size: 19px; } main .el-cap { font-size: 20px; }
+  main #el-net, main #el-plot, main #el-opt, main #pvm-prof, main #pvm-cprof, main #lp-mol svg, main #lp-otto svg, main #lp-pv svg, main #l8-lev svg, main #l8-spec svg { overflow: visible; margin-top: 10px; }
+  main .fc-svg .pvm-pt { font-size: 22px; } main .fc-svg .pvm-mk { display: none; }
+  main #lp-mol svg text, main #lp-otto svg text, main #lp-pv svg text, main #l8-spec svg text { font-size: 18px; } main #l8-lev svg text { font-size: 15.5px; }
+  main #air-humide svg text { font-size: 17px; }
+  main #experience svg[viewBox="0 0 640 262"] text { font-size: 20px; } main #bnct-mc svg text { font-size: 17.5px; }
+  main .rtv-anim .rtv-lab { font-size: 16px; }
+}
+/* "In brief": air between the points */
+main .brief li + li { margin-top: .5em; }

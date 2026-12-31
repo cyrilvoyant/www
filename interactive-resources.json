@@ -56,6 +56,24 @@
       }
     },
     {
+      "id": "probabilistic-scores",
+      "domain": "energy",
+      "kind": "demo",
+      "interface_language": "both",
+      "name": {
+        "fr": "Noter une prévision probabiliste : de la MAE au CRPS",
+        "en": "Score a probabilistic forecast: from MAE to CRPS"
+      },
+      "task": {
+        "fr": "Une prévision dit « 500 », une autre « 500, à 50 près ». Comment les noter ? Dix jours, une bande, une aire, puis le lien entre MAE, RMSE et CRPS. Choisissez un cas ou bougez deux curseurs : tout suit.",
+        "en": "One forecast says “500”, another “500, give or take 50”. How do you score them? Ten days, one band, one area, then the link between MAE, RMSE and CRPS. Pick a case or move two sliders: everything follows."
+      },
+      "url": {
+        "fr": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/",
+        "en": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+      }
+    },
+    {
       "id": "blend",
       "domain": "energy",
       "kind": "calculator",
@@ -143,6 +161,42 @@
       "url": {
         "fr": "https://www.cyrilvoyant.com/fr/outils/comparateur-previsions/",
         "en": "https://www.cyrilvoyant.com/tools/forecast-comparison/"
+      }
+    },
+    {
+      "id": "frugalcast",
+      "domain": "energy",
+      "kind": "app",
+      "interface_language": "en",
+      "name": {
+        "fr": "FrugalCast : votre prévision bat-elle la persistance ?",
+        "en": "FrugalCast: does your forecast beat persistence?"
+      },
+      "task": {
+        "fr": "Collez votre propre série et comparez 34 modèles de prévision, avec des intervalles et 20 métriques, dont NICE et CRPS. Le calcul se fait dans votre navigateur : les données ne quittent pas votre ordinateur.",
+        "en": "Paste your own series and compare 34 forecasting models, with intervals and 20 metrics, including NICE and CRPS. Everything runs in your browser: the data never leave your computer."
+      },
+      "url": {
+        "fr": "https://frugalcast.cyrilvoyant.com/",
+        "en": "https://frugalcast.cyrilvoyant.com/"
+      }
+    },
+    {
+      "id": "elm",
+      "domain": "energy",
+      "kind": "demo",
+      "interface_language": "both",
+      "name": {
+        "fr": "Comprendre l’ELM",
+        "en": "Understanding the ELM"
+      },
+      "task": {
+        "fr": "Un réseau de neurones dont on ne règle que la dernière couche. Entraînez-le en ligne, sur l’exemple ou sur vos données.",
+        "en": "A neural network in which only the last layer is fitted. Train it online, on the example or on your own data."
+      },
+      "url": {
+        "fr": "https://www.cyrilvoyant.com/fr/outils/elm-extreme-learning-machine/",
+        "en": "https://www.cyrilvoyant.com/tools/extreme-learning-machine/"
       }
     },
     {

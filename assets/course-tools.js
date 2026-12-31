@@ -22,7 +22,7 @@
   var Phi = CT.Phi = function (z) { return 0.5 * (1 + erf(z / Math.SQRT2)); };
   CT.phi = function (z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); };
   CT.invPhi = function (p) {           // Acklam + one Newton step
-    if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
+    if (p <= 0) return -Infinity; if (p >= 1) return Infinity; if (p === 0.5) return 0;
     var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239],
         b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
         c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
@@ -42,7 +42,7 @@
   var NS = "http://www.w3.org/2000/svg";
   function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function h(t, a, html) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); if (html != null) e.innerHTML = html; return e; }
-  function f(v, n) { return v.toFixed(n === undefined ? 2 : n).replace(".", EN ? "." : ","); }
+  function f(v, n) { return v.toFixed(n === undefined ? 2 : n).replace(/^-(0(?:\.0*)?)$/, "$1").replace(".", EN ? "." : ","); }
   function pct(v) { return (100 * v).toFixed(1).replace(".", EN ? "." : ",") + PC; }
   function slider(lab, min, max, step, val, fmt) {
     var w = h("label", { "class": "ct-sl" }), s = h("span", {}, lab), i = h("input", { type: "range", min: min, max: max, step: step, value: val }), o = h("output", {});
@@ -188,7 +188,7 @@
     }
     function fromX() { if (invalid(ix, "x")) return; var z = (+ix.value - +im.value) / (+is.value || 1); iz.value = z.toFixed(4); ip.value = area0(P(z)).toFixed(4); show(z); }
     function show(z) {
-      area(z); var mu = +im.value, sg = +is.value || 1, a = area0(P(z)), share = f(100 * a, 2) + PC, az = Math.abs(z), m = mode.value;
+      area(z); var mu = +im.value, sg = +is.value || 1, a = area0(P(z)), q = z === 0 && mode.value === "two" ? NaN : 100 * P(z), share = q < 0.005 ? t2("Moins de 0,01 %", "Less than 0.01%") : q > 99.995 ? t2("Plus de 99,99 %", "More than 99.99%") : f(100 * a, 2) + PC, az = Math.abs(z), m = mode.value;
       for (var k = 0; k < xl.length; k++) xl[k].textContent = plain(mu + (k - 3) * sg);
       var reading = m === "two" ? t2(share + " des valeurs sont entre " + plain(mu - az * sg) + " et " + plain(mu + az * sg) + ".", share + " of values lie between " + plain(mu - az * sg) + " and " + plain(mu + az * sg) + ".")
         : m === "gt" ? t2(share + " des valeurs sont au-dessus de " + plain(mu + z * sg) + ".", share + " of values lie above " + plain(mu + z * sg) + ".")
@@ -243,7 +243,7 @@
       var sci = function (v) { var p = v.toExponential(2).split("e"), sup = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
         return p[0].replace(".", EN ? "." : ",") + " × 10" + p[1].replace("+", "").split("").map(function (d) { return sup[d]; }).join(""); };
       out.innerHTML = tr("μ = ln 2 / CDA = <b>") + f(mu, 3) + " cm⁻¹</b> · x = " + f(x / c, 2) + tr(" CDA · N/N₀ = <b>") + (r < 0.001 ? sci(r) : f(r, 4)) +
-        tr("</b> · sur 1000 photons, <b>") + (n === 0 ? tr("moins de 1") + tr("</b> sort") : n + tr("</b> sortent")) + (x / c >= 9.95 && x / c < 10.5 ? tr(" (10 CDA ≈ 1 sur 1000)") : "");
+        tr("</b> · sur 1000 photons, <b>") + (n === 0 ? tr("moins de 1") + tr("</b> sort") : n === 1 ? t2("environ 1</b> sort", "about 1</b> is transmitted") : n + tr("</b> sortent")) + (x / c >= 9.95 && x / c < 10.5 ? tr(" (10 CDA ≈ 1 sur 1000)") : "");
     }
     [cC, cX].forEach(function (c) { c.i.addEventListener("input", draw); c.i.addEventListener("input", bar.clear); }); draw(); bar.select(0);
   }
@@ -565,9 +565,16 @@
   }
 
   var T = { roc: roc, normal: normal, atten: atten, biot: biot, congel: congel, cop: cop, regr: regr };
+  // on a page made for one tool, the cases, the drawing and the result come first; the explanation and the symbols follow
+  function later(b, stop) {
+    if (!b.closest("#experience")) return;
+    var c = b.children, move = [], i, last = stop ? b.querySelector(stop) : b.lastElementChild;
+    for (i = 1; i < 3 && i < c.length; i++) { if (i === move.length + 1 && (c[i].tagName === "P" || c[i].tagName === "DETAILS")) move.push(c[i]); }
+    if (last && move.indexOf(last) < 0) move.forEach(function (e) { e.style.marginTop = "14px"; b.insertBefore(e, last); });
+  }
   function init() {
     var bs = document.querySelectorAll(".ctool[data-tool]");
-    for (var i = 0; i < bs.length; i++) { var b = bs[i], fn = T[b.getAttribute("data-tool")]; if (fn && !b.childNodes.length) fn(b); }
+    for (var i = 0; i < bs.length; i++) { var b = bs[i], fn = T[b.getAttribute("data-tool")]; if (fn && !b.childNodes.length) { fn(b); later(b); } }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

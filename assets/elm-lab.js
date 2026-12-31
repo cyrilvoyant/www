@@ -118,8 +118,13 @@
   function metrics(S, a, b, fn) {   // as utils.py: night forced to 0 then only the masked points are scored
     var se = 0, sa = 0, sb = 0, sm = 0, c = 0, i, e, ys = [];
     for (i = a; i < b; i++) { if (!S.D.isday[i + S.off]) continue; e = fn(i) - S.y[i]; se += e * e; sa += Math.abs(e); sb += e; sm += S.y[i]; ys.push(S.y[i]); c++; }
-    var my = sm / c, vy = 0; for (i = 0; i < c; i++) vy += Math.pow(ys[i] - my, 2);
-    return { rmse: Math.sqrt(se / c), nrmse: Math.sqrt(se / c) / my, nmae: sa / c / my, nmbe: sb / c / my, r2: 1 - se / vy, mean: my };
+    // Do not infer constancy from a rounded mean (e.g. repeated 3.4).
+    var my = sm / c, vy = 0, constant = true;
+    for (i = 0; i < c; i++) {
+      if (ys[i] !== ys[0]) constant = false;
+      vy += Math.pow(ys[i] - my, 2);
+    }
+    return { rmse: Math.sqrt(se / c), nrmse: Math.sqrt(se / c) / my, nmae: sa / c / my, nmbe: sb / c / my, r2: constant || !vy ? NaN : 1 - se / vy, mean: my };
   }
   function refit(S, L, lam) {
     var nh = L.b.length, n = S.sp, G = [], i, j, k, r, mu = 0, v = 0, H = [], data = S.D.data;
@@ -149,10 +154,75 @@
     var R = refit(S, best.L, best.lam);
     return { cands: cands, best: best.c, lam: best.lam, cv: best.cv, train: R.train, test: R.test, pers: R.pers, ar: R.ar };
   }
+  /* Pasted data: one row per time step, `count` numbers per row. Blank lines at both ends and a first row of titles are left out.
+     Any other row that cannot be read stops the reading: dropping it would shift every value after it. One long line is read as a list (count = 1).
+     second: words that name the second column; if the titles put it first, the two columns are swapped.
+     Returns { rows: [[...], ...], titles: number of the row of titles, or 0 } or { rows: [], stop: why, line: its number, word: what is written there, n: how many values }. */
+  function readSteps(text, count, second) {
+    var NONE = /^(?:na|n\/a|nan|null|none|inf|infinity|undefined|-+)?$/i, SHORT = /^"?[+\-\u2212]?[1-9]\d{0,2},\d{3}"?$/;
+    function bare(t) { return t.trim().replace(/^"(.*)"$/, "$1").trim(); }
+    // a title is a word: not a missing value, not a damaged number (12x), not a spreadsheet error (#N/A)
+    function isTitle(t) { t = bare(t); return isNaN(value(t)) && !NONE.test(t) && !/^[+\-\u2212]?[.,]?\d|^#\S*[!?\/]/.test(t); }
+    function value(t) {                 // decimal point or comma; spaces only between groups of three digits
+      t = bare(t).replace(/^\u2212/, "-");
+      return /^[+-]?(?:\d{1,3}(?:\s\d{3})+|\d+)?(?:[.,]\d*)?(?:e[+-]?\d+)?$/i.test(t) && /^[+-]?[.,]?\d/.test(t) ? parseFloat(t.replace(/\s/g, "").replace(",", ".")) : NaN;
+    }
+    function stop(why, line, word, n) { return { rows: [], stop: why, line: line, word: String(word || "").slice(0, 24), n: n, want: count, list: list }; }
+    function cells(t) { return sep ? t.split(sep) : t.trim().split(/\s+/); }
+    function any(q) { return L.some(function (t, k) { return k >= first && q.test(t.trim()); }); }
+    var L = String(text).replace(/^\ufeff/, "").split(/\r\n|\r|\n/), a = 0, b = L.length, first = 0, list = false, out = [], commas = 0, shorts = 0, unsure = null, i, j;
+    while (a < b && !L[a].trim()) a++;
+    while (b > a && !L[b - 1].trim()) b--;
+    L = L.slice(a, b);
+    var sep = L.some(function (t) { return /\t/.test(t); }) ? "\t" : L.some(function (t) { return /;/.test(t); }) ? ";" : "";
+    if (count === 1 && L.length === 1 && cells(L[0]).length > 2) {
+      L = cells(L[0]); list = true; a = 0; sep = "\n";
+      while (L.length > 1 && !L[L.length - 1].trim()) L.pop();
+    }
+    var titles = L.length > 1 && /[a-z\u00e0-\u00ff\u0370-\u03ff]/i.test(L[0]) ? L[0].split(sep || /[,\s]+/).filter(function (w) { return w.trim(); }) : [];
+    if (titles.length && titles.every(isTitle)) first = 1;
+    if (!sep && count === 2 && any(/,/) && !any(/[^\s,]\s+[^\s,]/)) {        // 450.5,400.2 is clear; 450,400 may also be one decimal number
+      if (!any(/\./) && !any(/,\s/) && !(first && /,/.test(L[0]))) return stop("comma", a + first + 1, L[first].trim());
+      sep = ",";
+    }
+    for (i = first; i < L.length; i++) {
+      var line = a + i + 1, q = cells(L[i]), v = [];
+      if (!L[i].trim()) return stop("blank", line);
+      while (q.length > count && !q[q.length - 1].trim()) q.pop();
+      if (q.length !== count) return stop("columns", line, "", q.length);
+      if (!sep && count === 2 && /^[+\-\u2212]?\d{1,3}$/.test(q[0]) && /^\d{3},\d+$/.test(q[1])) return stop("comma", line, L[i].trim());
+      for (j = 0; j < count; j++) {
+        var w = q[j].trim(), x = value(w);
+        if (NONE.test(bare(w))) return stop("missing", line);
+        if (!isFinite(x)) return stop("number", line, w);
+        if (w.indexOf(",") >= 0) { commas++; if (SHORT.test(w)) { shorts++; unsure = unsure || stop("thousand", line, w); } }   // 1,234: decimal comma or thousands?
+        v.push(x);
+      }
+      out.push(v);
+    }
+    if (shorts && shorts === commas) return unsure;
+    titles = first ? cells(L[0]) : [];
+    var swap = !!second && titles.length === 2 && second.test(titles[0]) && !second.test(titles[1]);
+    if (swap) out.forEach(function (r) { r.reverse(); });
+    return { rows: out, swapped: swap, titles: first ? a + 1 : 0, list: list, want: count };
+  }
+  function firstRow(r, en) {              // said after the number of rows read: the first one was taken for titles
+    return !r.titles ? "" : " (" + (r.list ? en ? "value " : "valeur " : en ? "row " : "ligne ") + r.titles + (en ? ": title" : " : titre") + (r.want > 1 ? "s" : "") + ")";
+  }
+  function whyStopped(r, en) {
+    var at = (r.list ? en ? "Value " : "Valeur " : en ? "Row " : "Ligne ") + r.line, w = en ? "“" + r.word + "”" : "« " + r.word + " »", c = en ? ": " : " : ";
+    if (r.stop === "comma") return at + c + w + (en ? " can be read in two ways. Separate the columns with a semicolon. Nothing was computed." : " peut se lire de deux façons. Séparez les colonnes par un point-virgule. Rien n’a été calculé.");
+    if (r.stop === "thousand") return at + c + w + (en ? " may be a decimal number or thousands. Write thousands without a comma, or decimals with a point. Nothing was computed."
+      : " peut être un nombre à virgule ou un millier. Écrivez les milliers sans virgule, ou les décimales avec un point. Rien n’a été calculé.");
+    return at + (r.stop === "blank" ? en ? " is empty." : " vide."
+      : r.stop === "columns" ? c + r.n + (en ? " value" : " valeur") + (r.n > 1 ? "s" : "") + (en ? " instead of " : " au lieu de ") + r.want + "."
+        : r.stop === "missing" ? c + (en ? "a value is missing." : "valeur manquante.") : c + w + (en ? " is not a number." : " n’est pas un nombre.")) +
+      (en ? " Nothing was computed: each time step needs a complete row, otherwise everything after it is shifted." : " Rien n’a été calculé : il faut une ligne complète par pas de temps, sinon toute la suite est décalée.");
+  }
   function parse(text) {
-    var out = [], bad = 0;
-    String(text).split(/[\s;]+/).forEach(function (t) { if (!t) return; var v = Number(t.replace(",", ".")); if (isFinite(v)) out.push(v); else bad++; });
-    return { values: out, bad: bad };
+    var r = readSteps(text, 1);
+    r.values = r.rows.map(function (q) { return q[0]; });
+    return r;
   }
   var core = { SYN: SYN, makeDataset: makeDataset, search: search, parse: parse, GRID: GRID, LBS: LBS, NHS: NHS };
   if (typeof module !== "undefined" && module.exports) { module.exports = core; return; }
@@ -160,8 +230,14 @@
   var box = document.getElementById("elm-lab"); if (!box) return;
   var fr = (document.documentElement.lang || "").slice(0, 2) === "fr";
   function T(a, b) { return fr ? a : b; }
-  function f(x, d) { return isFinite(x) ? Number(x).toLocaleString(fr ? "fr-FR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "–"; }
-  function fv(x) { var a = Math.abs(x); if (a < 1e-9) return "0"; return f(x, a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3); }
+  function f(x, d) { return isFinite(x) ? (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : Number(x)).toLocaleString(fr ? "fr-FR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "–"; }
+  function fv(x) { var a = Math.abs(x); if (a < 1e-12) return "0"; return f(x, a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : Math.min(12, 2 - Math.floor(Math.log10(a)))); }
+  function marks(lo, hi) {         // round marks of an axis: about four, and the decimals they need
+    var raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p, step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p, a = [], k = Math.ceil(lo / step - 1e-9);
+    for (; a.length < 12 && k * step <= hi + 1e-9 * step; k++) a.push(k * step || 0);
+    a.d = Math.max(0, Math.min(12, -Math.floor(Math.log10(step) + 1e-9)));
+    a.left = Math.max(56, 14 + (window.innerWidth < 641 ? 12.3 : 7) * Math.max.apply(null, a.map(function (v) { return f(v, a.d).length; }))); return a;
+  }
   function lamTxt(l) { return l < 1 ? "10⁻⁶" : String(l); }
   var OPT = T("optimiser", "optimise");
   function sel(id, vals, def, suffix) {
@@ -191,8 +267,8 @@
     '<p class="el-leg"><span class="k5"></span>' + T("liaisons tirées au hasard, jamais modifiées", "connections drawn at random, never changed") + ' <span class="k4"></span>' + T("poids calculés en une résolution", "weights computed in one solve") + "</p>" +
     '<div class="el-cards"></div></details>' +
     '<details class="el-more el-user"><summary>' + T("Essayer avec mes données", "Try with my own data") + "</summary>" +
-    "<p>" + T("Collez une série à pas de temps régulier, une valeur par ligne (espaces et points-virgules acceptés ; virgule ou point décimal). De " + NMIN + " à " + NMAX + " valeurs : au-delà, seules les " + NMAX + " premières sont gardées. Les 80 premiers pour cent servent à l’apprentissage et à l’optimisation, les 20 derniers au test. Vos données restent dans votre navigateur : rien n’est envoyé.",
-      "Paste a series with a regular time step, one value per line (spaces and semicolons accepted; decimal comma or point). From " + NMIN + " to " + NMAX + " values: beyond that, only the first " + NMAX + " are kept. The first 80 percent are used for training and optimisation, the last 20 percent for the test. Your data stay in your browser: nothing is sent.") + "</p>" +
+    "<p>" + T("Collez une série à pas de temps régulier, une valeur par ligne, sans ligne vide (virgule ou point décimal). De " + NMIN + " à " + NMAX + " valeurs : au-delà, seules les " + NMAX + " premières sont gardées. Les 80 premiers pour cent servent à l’apprentissage et à l’optimisation, les 20 derniers au test. Vos données restent dans votre navigateur : rien n’est envoyé.",
+      "Paste a series with a regular time step, one value per line, with no blank line (decimal comma or point). From " + NMIN + " to " + NMAX + " values: beyond that, only the first " + NMAX + " are kept. The first 80 percent are used for training and optimisation, the last 20 percent for the test. Your data stay in your browser: nothing is sent.") + "</p>" +
     "<label>" + T("Pas de temps", "Time step") + ' <select id="el-spd"><option value="24">1 h</option><option value="48">30 min</option><option value="96">15 min</option><option value="144">10 min</option><option value="1">' + T("1 jour", "1 day") + "</option></select></label>" +
     '<textarea id="el-txt" rows="6" spellcheck="false" aria-label="' + T("Vos données", "Your data") + '" placeholder="412.5&#10;398.1&#10;…"></textarea>' +
     '<p><button type="button" id="el-use">' + T("Utiliser ces données", "Use these data") + '</button> <button type="button" id="el-back">' + T("Revenir à l’exemple", "Back to the example") + '</button></p><p class="el-msg" id="el-umsg" aria-live="polite"></p></details>';
@@ -204,12 +280,14 @@
   function unit() { return st.user ? "" : " W"; }
   function drawOpt(vals, bestC, done) {
     clr(so); if (!vals.length) return;
+    var none = 1e-12 * st.D.data.reduce(function (m, v) { return Math.max(m, Math.abs(v)); }, 0); vals = vals.map(function (v) { return v <= none ? 0 : v; });     // rounding of a perfect fit
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), X0 = 56, X1 = 630, Y0 = 195, Y1 = 26, k, i;
-    var top = Math.min(hi, lo * 2.2), span = Math.max(top - lo, lo * 0.02, 1e-9), a = lo - 0.08 * span, b = top + 0.08 * span;
+    var top = Math.min(hi, lo * 2.2), span = Math.max(top - lo, lo * 0.02) || 1, a = Math.max(0, lo - 0.08 * span), b = top + 0.08 * span;
     function py(v) { return Y0 - (Math.min(v, b) - a) / (b - a) * (Y0 - Y1); }
-    for (k = 0; k <= 4; k++) { var v = a + (b - a) * k / 4; so.appendChild(el("line", { x1: X0, x2: X1, y1: py(v), y2: py(v), "class": "el-grid" })); so.appendChild(el("text", { x: X0 - 6, y: py(v) + 4, "class": "el-tick", "text-anchor": "end" }, fv(v))); }
+    var M = marks(a, b); X0 = M.left; M.forEach(function (v) { so.appendChild(el("line", { x1: X0, x2: X1, y1: py(v), y2: py(v), "class": "el-grid" })); so.appendChild(el("text", { x: X0 - 6, y: py(v) + 4, "class": "el-tick", "text-anchor": "end" }, f(v, M.d))); });
     so.appendChild(el("text", { x: 4, y: 10, "class": "el-tick" }, T("RMSE de validation", "validation RMSE") + (st.user ? "" : " (W)")));
     so.appendChild(el("text", { x: (X0 + X1) / 2, y: 224, "class": "el-tick", "text-anchor": "middle" }, T("candidat n° 1 à 100", "candidate no. 1 to 100")));
+    if (hi > b) so.appendChild(el("text", { x: X1, y: 10, "class": "el-tick", "text-anchor": "end" }, T("▲ : plus haut que l’échelle", "▲: above the scale")));
     if (done) so.appendChild(el("line", { x1: X0, x2: X1, y1: py(vals[bestC]), y2: py(vals[bestC]), "class": "el-bestline" }));
     for (i = 0; i < vals.length; i++) {
       var cx = X0 + 6 + i / 99 * (X1 - X0 - 12);
@@ -243,10 +321,12 @@
     q("#el-daylab").textContent = spd > 1 ? T("jours ", "days ") + (Math.floor((i0 + S.off) / spd) + 1) + T(" à ", " to ") + (Math.floor((i0 + S.off + n - 1) / spd) + 1) + T(" sur ", " of ") + Math.ceil(D.data.length / spd)
       : T("valeurs ", "values ") + (i0 + S.off + 1) + T(" à ", " to ") + (i0 + S.off + n);
     var lo = Infinity, hi = -Infinity; for (i = 0; i < D.data.length; i++) { if (D.data[i] < lo) lo = D.data[i]; if (D.data[i] > hi) hi = D.data[i]; }
-    if (lo > 0 && lo < 0.3 * hi) lo = 0; if (hi === lo) hi = lo + 1; hi += 0.05 * (hi - lo);
-    var X0 = 56, X1 = 632, Y0 = 215, Y1 = 24;
-    function px(i) { return X0 + (i - i0) / (n - 1) * (X1 - X0); } function py(v) { return Y0 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (Y0 - Y1); }
-    for (k = 0; k <= 3; k++) { var v = lo + (hi - lo) * k / 3; sp.appendChild(el("line", { x1: X0, x2: X1, y1: py(v), y2: py(v), "class": "el-grid" })); sp.appendChild(el("text", { x: X0 - 6, y: py(v) + 4, "class": "el-tick", "text-anchor": "end" }, fv(v))); }
+    for (i = a; i < b; i++) [night(i, D.data[i + S.LB - 1]), night(i, R.ar.pred[i]), night(i, R.pred[i])].forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; });
+    if (lo > 0 && lo < 0.3 * hi) lo = 0; if (hi === lo) hi = lo + 1; var least = 1e-3 * Math.max(Math.abs(hi), Math.abs(lo)) - (hi - lo); if (least > 0) { lo -= least / 2; hi += least / 2; } hi += 0.05 * (hi - lo); if (lo < 0) lo -= 0.02 * (hi - lo);
+    var M = marks(lo, hi);
+    var X0 = M.left, X1 = 632, Y0 = 215, Y1 = 24;
+    function px(i) { return X0 + (i - i0) / (n - 1) * (X1 - X0); } function py(v) { return Y0 - (v - lo) / (hi - lo) * (Y0 - Y1); }
+    M.forEach(function (v) { sp.appendChild(el("line", { x1: X0, x2: X1, y1: py(v), y2: py(v), "class": "el-grid" })); sp.appendChild(el("text", { x: X0 - 6, y: py(v) + 4, "class": "el-tick", "text-anchor": "end" }, f(v, M.d))); });
     if (!st.user) sp.appendChild(el("text", { x: 4, y: 10, "class": "el-tick" }, "W"));
     if (spd > 1) for (k = 0; k * spd < n; k++) {
       if (k) sp.appendChild(el("line", { x1: px(i0 + k * spd), x2: px(i0 + k * spd), y1: Y0, y2: Y1, "class": "el-grid" }));
@@ -286,6 +366,16 @@
     sn.appendChild(el("text", { x: XO, y: 18, "class": "el-cap", "text-anchor": "middle" }, T("prévision", "forecast")));
     sn.appendChild(el("text", { x: (XI + XH) / 2, y: 262, "class": "el-cap el-cap-r", "text-anchor": "middle" }, f(nh * (lb + ck + 1), 0) + T(" nombres au hasard, figés", " random numbers, frozen")));
     sn.appendChild(el("text", { x: (XH + XO) / 2 + 20, y: 262, "class": "el-cap el-cap-b", "text-anchor": "middle" }, nh + T(" poids β ajustés, λ = ", " fitted weights β, λ = ") + lamTxt(B.lam)));
+    if (window.innerWidth < 641) {
+      sn.setAttribute("viewBox", "0 -22 640 318");
+      [].forEach.call(sn.querySelectorAll(".el-cap"), function (t) {
+        var m = /^(.+?)\s(\+.+)$/.exec(t.textContent) || /^([\d\s.,]+\s\S+)\s(.+)$/.exec(t.textContent), up = +t.getAttribute("y") < 100;
+        if (!m) return;
+        var two = t.cloneNode(false); t.textContent = m[1]; two.textContent = m[2];
+        if (up) t.setAttribute("y", -2); else two.setAttribute("y", 284);
+        t.parentNode.insertBefore(two, t.nextSibling);
+      });
+    }
   }
   function finish(R, P, ms) {
     drawNet(P);
@@ -374,12 +464,13 @@
     });
   });
   q("#el-use").addEventListener("click", function () {
-    var p = parse(q("#el-txt").value), n = p.values.length, m = q("#el-umsg");
-    if (n < NMIN) { m.textContent = T("Il faut au moins " + NMIN + " valeurs numériques ; " + n + " ont été lues.", "At least " + NMIN + " numeric values are needed; " + n + " were read."); return; }
+    var p = parse(q("#el-txt").value), n = p.values.length, m = q("#el-umsg"), kept = st.user ? T(" Les résultats affichés restent ceux de la série précédente.", " The results shown are still those of the previous series.") : T(" Les résultats affichés restent ceux de l’exemple.", " The results shown are still those of the example.");
+    if (p.stop) { m.textContent = whyStopped(p, !fr) + kept; return; }
+    if (n < NMIN) { m.textContent = T("Il faut au moins " + NMIN + " valeurs. Lues : " + n + ".", "At least " + NMIN + " values are needed. Read: " + n + ".") + kept; return; }
     st.D = makeDataset(p.values, null, +q("#el-spd").value); st.user = true;
     var k = st.D.data.length, tr = Math.floor(RATIO * k);
-    m.textContent = T(k + " valeurs utilisées" + (n > NMAX ? " (sur " + n + " collées)" : "") + " : environ " + tr + " pour l’apprentissage et l’optimisation, " + (k - tr) + " pour le test." + (p.bad ? " " + p.bad + " élément(s) non numérique(s) ignoré(s)." : "") + " Toutes les valeurs sont notées (pas de masque de nuit).",
-      k + " values used" + (n > NMAX ? " (out of " + n + " pasted)" : "") + ": about " + tr + " for training and optimisation, " + (k - tr) + " for the test." + (p.bad ? " " + p.bad + " non-numeric item(s) ignored." : "") + " Every value is scored (no night mask).");
+    m.textContent = T(k + " valeurs utilisées" + firstRow(p) + (n > NMAX ? " (sur " + n + " collées)" : "") + " : environ " + tr + " pour l’apprentissage et l’optimisation, " + (k - tr) + " pour le test." + " Toutes les valeurs sont notées (pas de masque de nuit).",
+      k + " values used" + firstRow(p, true) + (n > NMAX ? " (out of " + n + " pasted)" : "") + ": about " + tr + " for training and optimisation, " + (k - tr) + " for the test." + " Every value is scored (no night mask).");
     start(); q("#el-optmsg").scrollIntoView({ block: "center", behavior: "smooth" });
   });
   q("#el-back").addEventListener("click", function () { st.D = SYN; st.user = false; q("#el-umsg").textContent = ""; start(); });

@@ -1,0 +1,681 @@
+{
+ "id": "probabilistic-scores",
+ "schema": "https://www.cyrilvoyant.com/tools-spec.json#1.0",
+ "kind": "demo",
+ "domain": "energy",
+ "interface_language": "both",
+ "name": {
+  "fr": "Noter une prévision probabiliste : de la MAE au CRPS",
+  "en": "Score a probabilistic forecast: from MAE to CRPS"
+ },
+ "url": {
+  "fr": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/",
+  "en": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+ },
+ "page_title": {
+  "fr": "Comment noter une prévision probabiliste ?",
+  "en": "How do you score a probabilistic forecast?"
+ },
+ "computes": {
+  "fr": "Une prévision dit « 500 », une autre « 500, à 50 près ». Comment les noter ? Dix jours, une bande, une aire, puis le lien entre MAE, RMSE et CRPS. Choisissez un cas ou bougez deux curseurs : tout suit.",
+  "en": "One forecast says “500”, another “500, give or take 50”. How do you score them? Ten days, one band, one area, then the link between MAE, RMSE and CRPS. Pick a case or move two sliders: everything follows."
+ },
+ "summary": {
+  "fr": "Une prévision dit « 500 W/m² ». Une autre dit « 500 W/m², à 50 près ».",
+  "en": "One forecast says “500 W/m²”. Another says “500 W/m², give or take 50”."
+ },
+ "parameters": [
+  {
+   "id": "lab-b",
+   "type": "integer",
+   "control": "range",
+   "min": -150,
+   "max": 150,
+   "step": 1,
+   "default": 0,
+   "label": {
+    "fr": "Décalage",
+    "en": "Offset"
+   },
+   "meaning": {
+    "fr": "ajouté à chaque prévision",
+    "en": "added to each forecast"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "unit_source": "display"
+  },
+  {
+   "id": "lab-s",
+   "type": "integer",
+   "control": "range",
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "default": 50,
+   "label": {
+    "fr": "Incertitude",
+    "en": "Uncertainty"
+   },
+   "meaning": {
+    "fr": "l’écart-type annoncé",
+    "en": "the announced standard deviation"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "unit_source": "display"
+  },
+  {
+   "id": "lab-t",
+   "type": "integer",
+   "control": "range",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 50,
+   "label": {
+    "fr": "Incertitude de l’autre",
+    "en": "Uncertainty of the other"
+   },
+   "meaning": {
+    "fr": null,
+    "en": null
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "unit_source": "display"
+  },
+  {
+   "id": "lab-data",
+   "type": "text",
+   "control": "textarea",
+   "default": null,
+   "lines": 10,
+   "preview": "505 ; 500 / 450 ; 500 / 560 ; 500",
+   "label": {
+    "fr": "Vos données",
+    "en": "Your data"
+   },
+   "meaning": {
+    "fr": null,
+    "en": null
+   },
+   "unit": null
+  },
+  {
+   "id": "lab-unit",
+   "type": "text",
+   "control": "text",
+   "default": null,
+   "label": {
+    "fr": "Unité",
+    "en": "Unit"
+   },
+   "meaning": {
+    "fr": null,
+    "en": null
+   },
+   "unit": null,
+   "unit_source": "no unit shown by the page"
+  }
+ ],
+ "presets": [
+  {
+   "id": "no-uncertainty",
+   "name": {
+    "fr": "Sans incertitude",
+    "en": "No uncertainty"
+   },
+   "values": {
+    "lab-b": 0,
+    "lab-s": 0
+   },
+   "changes_vs_default": {
+    "lab-s": 0
+   },
+   "shows": {
+    "fr": "CRPS moyen 40,0 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². Pas de bande : le CRPS moyen est la MAE.",
+    "en": "Mean CRPS 40.0 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². No band: the mean CRPS is the MAE."
+   }
+  },
+  {
+   "id": "well-tuned",
+   "name": {
+    "fr": "Bien réglée",
+    "en": "Well tuned"
+   },
+   "values": {
+    "lab-b": 0,
+    "lab-s": 50
+   },
+   "changes_vs_default": {},
+   "shows": {
+    "fr": "CRPS moyen 28,5 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². La bande à 80 % contient 80 % des mesures, nMIL 0,26.",
+    "en": "Mean CRPS 28.5 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². The 80% band holds 80% of the readings, nMIL 0.26."
+   }
+  },
+  {
+   "id": "too-confident",
+   "name": {
+    "fr": "Trop sûre d’elle",
+    "en": "Too confident"
+   },
+   "values": {
+    "lab-b": 0,
+    "lab-s": 15
+   },
+   "changes_vs_default": {
+    "lab-s": 15
+   },
+   "shows": {
+    "fr": "CRPS moyen 33,6 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². La bande à 80 % contient 30 % des mesures, nMIL 0,08.",
+    "en": "Mean CRPS 33.6 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². The 80% band holds 30% of the readings, nMIL 0.08."
+   }
+  },
+  {
+   "id": "too-cautious",
+   "name": {
+    "fr": "Trop prudente",
+    "en": "Too cautious"
+   },
+   "values": {
+    "lab-b": 0,
+    "lab-s": 150
+   },
+   "changes_vs_default": {
+    "lab-s": 150
+   },
+   "shows": {
+    "fr": "CRPS moyen 41,6 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². La bande à 80 % contient 100 % des mesures, nMIL 0,77.",
+    "en": "Mean CRPS 41.6 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². The 80% band holds 100% of the readings, nMIL 0.77."
+   }
+  },
+  {
+   "id": "shifted",
+   "name": {
+    "fr": "Décalée",
+    "en": "Shifted"
+   },
+   "values": {
+    "lab-b": 50,
+    "lab-s": 75
+   },
+   "changes_vs_default": {
+    "lab-b": 50,
+    "lab-s": 75
+   },
+   "shows": {
+    "fr": "CRPS moyen 41,0 W/m² pour une MAE de 62,0 W/m² et une RMSE de 70,7 W/m². La bande à 80 % contient 80 % des mesures, nMIL 0,38.",
+    "en": "Mean CRPS 41.0 W/m² for an MAE of 62.0 W/m² and an RMSE of 70.7 W/m². The 80% band holds 80% of the readings, nMIL 0.38."
+   }
+  }
+ ],
+ "actions": [
+  {
+   "name": {
+    "fr": "▶ Remplir l’aire",
+    "en": "▶ Fill the area"
+   }
+  },
+  {
+   "name": {
+    "fr": "★ Aller au plus bas",
+    "en": "★ Go to the lowest"
+   }
+  },
+  {
+   "name": {
+    "fr": "Noter ces lignes",
+    "en": "Score these rows"
+   }
+  },
+  {
+   "name": {
+    "fr": "★ Trouver le meilleur réglage",
+    "en": "★ Find the best setting"
+   }
+  },
+  {
+   "name": {
+    "fr": "Revenir à l’exemple",
+    "en": "Back to the example"
+   }
+  },
+  {
+   "name": {
+    "fr": "Télécharger les notes (CSV)",
+    "en": "Download the scores (CSV)"
+   }
+  }
+ ],
+ "variants": [],
+ "outputs": [
+  {
+   "name": {
+    "fr": "CRPS moyen",
+    "en": "Mean CRPS"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "une aire par jour, puis la moyenne ; plus petit est meilleur",
+    "en": "one area per day, then the mean; smaller is better"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "MAE",
+    "en": "MAE"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "le CRPS moyen de la même prévision sans incertitude",
+    "en": "the mean CRPS of the same forecast with no uncertainty"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "RMSE",
+    "en": "RMSE"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "la racine de la moyenne des erreurs au carré ; elle ne se compare pas au CRPS",
+    "en": "the root of the mean squared error; not comparable with the CRPS"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "nMAE, nRMSE et nCRPS",
+    "en": "nMAE, nRMSE and nCRPS"
+   },
+   "unit": {
+    "fr": "sans unité",
+    "en": "dimensionless"
+   },
+   "meaning": {
+    "fr": "la même valeur divisée par la moyenne des mesures",
+    "en": "the same value divided by the mean reading"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "PICP",
+    "en": "PICP"
+   },
+   "unit": {
+    "fr": "%",
+    "en": "%"
+   },
+   "meaning": {
+    "fr": "la part des mesures dans la bande ; elle doit être proche du niveau annoncé",
+    "en": "the share of readings inside the band; it should be close to the claimed level"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "nMIL",
+    "en": "nMIL"
+   },
+   "unit": {
+    "fr": "sans unité",
+    "en": "dimensionless"
+   },
+   "meaning": {
+    "fr": "la largeur moyenne de la bande divisée par la moyenne des mesures",
+    "en": "the mean width of the band divided by the mean reading"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "CRPS du jour choisi",
+    "en": "CRPS of the chosen day"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "l’aire sous le carré de l’écart entre la courbe cumulée et la marche de la mesure",
+    "en": "the area under the squared gap between the cumulative curve and the step of the reading"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "Courbe du CRPS moyen",
+    "en": "Curve of the mean CRPS"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "le CRPS moyen pour chaque incertitude annoncée, avec la MAE et la RMSE comme repères",
+    "en": "the mean CRPS for every announced uncertainty, with the MAE and the RMSE as marks"
+   },
+   "kind": "figure"
+  },
+  {
+   "name": {
+    "fr": "Diagramme Q–Q",
+    "en": "Q–Q plot"
+   },
+   "unit": null,
+   "meaning": {
+    "fr": "les erreurs constatées face aux erreurs annoncées",
+    "en": "the actual errors against the announced ones"
+   },
+   "kind": "figure"
+  },
+  {
+   "name": {
+    "fr": "CRPS calculé avec 1, 3, 9, 19 ou 99 quantiles",
+    "en": "CRPS computed with 1, 3, 9, 19 or 99 quantiles"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "ce que valent les déciles et les centiles",
+    "en": "what deciles and percentiles are worth"
+   },
+   "kind": "score"
+  },
+  {
+   "name": {
+    "fr": "Écart entre deux prévisions",
+    "en": "Distance between two forecasts"
+   },
+   "unit": {
+    "fr": "W/m²",
+    "en": "W/m²"
+   },
+   "meaning": {
+    "fr": "l’aire entre deux courbes cumulées",
+    "en": "the area between two cumulative curves"
+   },
+   "kind": "score"
+  }
+ ],
+ "outputs_en_page": null,
+ "formulas": [
+  {
+   "text": "CRPS = ∫_( − ∞)^(∞)(F(x) − H_y(x))^2dx"
+  },
+  {
+   "text": "z = (y − m)/σ"
+  },
+  {
+   "text": "CRPS = σ[z(2Φ(z) − 1) + 2φ(z) − 1/(sqrt(π))]"
+  },
+  {
+   "text": "CRPS = 1/M∑i|x_i − y| − 1/(2M^2)∑i,j|x_i − x_j|"
+  },
+  {
+   "text": "ρ_τ(u) = u(τ − 1[u<0])"
+  },
+  {
+   "text": "CRPS ≈ 2/M∑i = 1Mρ_τ_i(y − q_i)"
+  },
+  {
+   "text": "PICP = 100/N∑i1[L_i ≤ y_i ≤ U_i]"
+  },
+  {
+   "text": "MIL = 1/N∑i(U_i − L_i)"
+  },
+  {
+   "text": "nMIL = MIL/(ȳ)"
+  },
+  {
+   "text": "D^2 = ∫(F − G)^2dx"
+  },
+  {
+   "text": "CRPS d’une prévision F face à une mesure y. Hy vaut 0 avant y, puis 1.",
+   "note": true
+  },
+  {
+   "text": "Pour une cloche de centre m et d’écart-type σ > 0 : le calcul de cette page. Φ est la courbe cumulée de la cloche de centre 0 et d’écart-type 1, φ sa hauteur.",
+   "note": true
+  },
+  {
+   "text": "Avec M valeurs tirées de la prévision.",
+   "note": true
+  },
+  {
+   "text": "Avec M quantiles qi de niveaux τi = i/(M+1) : c’est le calcul de FrugalCast.",
+   "note": true
+  },
+  {
+   "text": "Bande de bornes Li et Ui, bornes comprises, sur N heures. Le nMIL demande une moyenne des mesures positive.",
+   "note": true
+  },
+  {
+   "text": "Écart entre deux prévisions F et G (distance de Cramér au carré).",
+   "note": true
+  }
+ ],
+ "definitions": [
+  {
+   "term": "Incertitude",
+   "meaning": {
+    "fr": "L’écart-type que la prévision annonce. Avec une cloche, la mesure a environ 2 chances sur 3 de tomber à moins d’un écart-type du centre.",
+    "en": "The standard deviation that the forecast announces. With a bell curve, the reading has about 2 chances in 3 of falling within one standard deviation of the centre."
+   }
+  },
+  {
+   "term": "Cloche",
+   "meaning": {
+    "fr": "La loi normale, dite aussi gaussienne : plus une valeur est proche du centre, plus elle est probable.",
+    "en": "The normal distribution, also called Gaussian: the closer a value is to the centre, the more likely it is."
+   }
+  },
+  {
+   "term": "Bande",
+   "meaning": {
+    "fr": "Les valeurs entre deux limites, aussi appelées intervalle de prévision. Avec une cloche, la bande à 80 % va de 1,28 écart-type en dessous du centre à 1,28 au-dessus.",
+    "en": "The values between two limits, also called a prediction interval. With a bell curve, the 80% band goes from 1.28 standard deviations below the centre to 1.28 above."
+   }
+  },
+  {
+   "term": "Courbe cumulée",
+   "meaning": {
+    "fr": "Pour chaque valeur, les chances d’être au plus à cette valeur. Elle monte de 0 à 100 %. C’est la fonction de répartition.",
+    "en": "For each value, the chance of being at or below it. It rises from 0 to 100%. It is the cumulative distribution function."
+   }
+  },
+  {
+   "term": "Quantile",
+   "meaning": {
+    "fr": "P90 est la valeur que la mesure a 90 % de chances de ne pas dépasser. Les 9 déciles, de P10 à P90, coupent la prévision en 10 parts égales.",
+    "en": "P90 is the value the reading has a 90% chance of not exceeding. The 9 deciles, P10 to P90, cut the forecast into 10 equal shares."
+   }
+  },
+  {
+   "term": "PIT",
+   "meaning": {
+    "fr": "Les chances que la prévision donnait d’être au plus à la mesure. Si la prévision dit vrai, toutes les valeurs de 0 à 100 % sortent aussi souvent.",
+    "en": "The chance the forecast gave of being at or below the reading. If the forecast is right, all values from 0 to 100% come up equally often."
+   }
+  }
+ ],
+ "assumptions": {
+  "fr": [
+   "Les dix mesures sont inventées, avec des nombres ronds pour pouvoir tout vérifier à la main. La cloche est un choix simple : elle donne un peu de chances à des valeurs négatives, impossibles pour un rayonnement. Le CRPS se calcule de la même façon pour toute autre forme.",
+   "Voir aussi : un cas réel : la bande de prévision d’Ajaccio, heure par heure · noter une prévision sans incertitude avec NICE · comparer 34 modèles sur votre série avec FrugalCast"
+  ],
+  "en": [
+   "The ten readings are made up, with round numbers so that everything can be checked by hand. The bell is a simple choice: it gives a small chance to negative values, impossible for irradiance. The CRPS works the same way for any other shape.",
+   "See also: a real case: the Ajaccio forecast band, hour by hour · score a forecast with no uncertainty using NICE · compare 34 models on your own series with FrugalCast"
+  ]
+ },
+ "source": {
+  "dois": [
+   "10.1016/j.solener.2019.10.041",
+   "10.1016/j.solener.2025.113490",
+   "10.1063/5.0128131",
+   "10.1111/j.1467-9868.2007.00587.x",
+   "10.1198/016214506000001437",
+   "10.5194/hess-11-1267-2007",
+   "10.5281/zenodo.24136645"
+  ],
+  "repositories": [],
+  "related_pages": [
+   {
+    "href": "/assets/lean/proba-scores.lean",
+    "text": "Preuve"
+   },
+   {
+    "href": "/assets/lean/proba-days.lean",
+    "text": "Preuve"
+   },
+   {
+    "href": "/assets/lean/proba-gap.lean",
+    "text": "Preuve"
+   },
+   {
+    "href": "/assets/lean/proba-square.lean",
+    "text": "Preuve"
+   },
+   {
+    "href": "/assets/lean/proba-pit.lean",
+    "text": "Preuve"
+   },
+   {
+    "href": "/fr/prevision-complexe/",
+    "text": "Prévoir avec l’incertitude"
+   },
+   {
+    "href": "/fr/outils/prevision-probabiliste/",
+    "text": "Prévision probabiliste"
+   },
+   {
+    "href": "/fr/animations/intervalles-regression/",
+    "text": "Intervalles de régression"
+   }
+  ]
+ },
+ "how_to_explore": {
+  "fr": "Régler les paramètres sur un préréglage (valeurs ci-dessus), lire la phrase affichée par la page puis les sorties ; modifier ensuite un seul paramètre à la fois entre son minimum et son maximum.",
+  "en": "Set the parameters to a preset (values above), read the sentence the page shows then the outputs; then change one parameter at a time between its minimum and maximum."
+ },
+ "exploration": [
+  {
+   "preset": "no-uncertainty",
+   "title": {
+    "fr": "Sans incertitude",
+    "en": "No uncertainty"
+   },
+   "set": {
+    "lab-b": 0,
+    "lab-s": 0
+   },
+   "observe": {
+    "fr": "CRPS moyen 40,0 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². Pas de bande : le CRPS moyen est la MAE.",
+    "en": "Mean CRPS 40.0 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². No band: the mean CRPS is the MAE."
+   }
+  },
+  {
+   "preset": "well-tuned",
+   "title": {
+    "fr": "Bien réglée",
+    "en": "Well tuned"
+   },
+   "set": {
+    "lab-b": 0,
+    "lab-s": 50
+   },
+   "observe": {
+    "fr": "CRPS moyen 28,5 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². La bande à 80 % contient 80 % des mesures, nMIL 0,26.",
+    "en": "Mean CRPS 28.5 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². The 80% band holds 80% of the readings, nMIL 0.26."
+   }
+  },
+  {
+   "preset": "too-confident",
+   "title": {
+    "fr": "Trop sûre d’elle",
+    "en": "Too confident"
+   },
+   "set": {
+    "lab-b": 0,
+    "lab-s": 15
+   },
+   "observe": {
+    "fr": "CRPS moyen 33,6 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². La bande à 80 % contient 30 % des mesures, nMIL 0,08.",
+    "en": "Mean CRPS 33.6 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². The 80% band holds 30% of the readings, nMIL 0.08."
+   }
+  },
+  {
+   "preset": "too-cautious",
+   "title": {
+    "fr": "Trop prudente",
+    "en": "Too cautious"
+   },
+   "set": {
+    "lab-b": 0,
+    "lab-s": 150
+   },
+   "observe": {
+    "fr": "CRPS moyen 41,6 W/m² pour une MAE de 40,0 W/m² et une RMSE de 50,0 W/m². La bande à 80 % contient 100 % des mesures, nMIL 0,77.",
+    "en": "Mean CRPS 41.6 W/m² for an MAE of 40.0 W/m² and an RMSE of 50.0 W/m². The 80% band holds 100% of the readings, nMIL 0.77."
+   }
+  },
+  {
+   "preset": "shifted",
+   "title": {
+    "fr": "Décalée",
+    "en": "Shifted"
+   },
+   "set": {
+    "lab-b": 50,
+    "lab-s": 75
+   },
+   "observe": {
+    "fr": "CRPS moyen 41,0 W/m² pour une MAE de 62,0 W/m² et une RMSE de 70,7 W/m². La bande à 80 % contient 80 % des mesures, nMIL 0,38.",
+    "en": "Mean CRPS 41.0 W/m² for an MAE of 62.0 W/m² and an RMSE of 70.7 W/m². The 80% band holds 80% of the readings, nMIL 0.38."
+   }
+  }
+ ],
+ "concepts": [
+  "crps",
+  "mae",
+  "rmse",
+  "nmae",
+  "nrmse",
+  "picp",
+  "nmil",
+  "qq-plot",
+  "pit",
+  "prediction-interval"
+ ],
+ "extraction": {
+  "source_hash": "3d15643b6871bcec",
+  "method": "rendered page (Playwright, msedge, local static server), presets replayed on a fresh page each",
+  "roots": [
+   ".lab"
+  ],
+  "page_errors": [],
+  "fr_en_preset_consistency": null
+ }
+}

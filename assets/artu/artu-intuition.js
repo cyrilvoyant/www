@@ -51,7 +51,7 @@
   function start(box,tables) {
     var fr=box.dataset.lang==='fr',T=function(a,b){return fr?a.replace(/irradiance/g,'éclairement'):b;},state={phi:.7,cycle:0,seed:43,h:1,R:.05},result,mapGeometry,cursor;
     var $=function(s){return box.querySelector(s);};
-    function fmt(x,n){return Number(x).toLocaleString(fr?'fr-FR':'en-GB',{minimumFractionDigits:n,maximumFractionDigits:n}).replace(/-/g,'−');}
+    function fmt(x,n){return (Math.abs(x)<.5*Math.pow(10,-n)?0:Number(x)).toLocaleString(fr?'fr-FR':'en-GB',{minimumFractionDigits:n,maximumFractionDigits:n}).replace(/-/g,'−');}
     function help(term,label){return ' <button type="button" class="ai-help-button" data-ai-help="'+term+'" aria-expanded="false" aria-haspopup="dialog" aria-label="'+T('Comprendre ','Understand ')+label+'">ⓘ</button>';}
     var labels=[T('ARTU (table publiée)','ARTU (published table)'),T('Persistance','Persistence'),T('Moyenne passée','Historical mean')];
     function draw() {

@@ -390,7 +390,7 @@
         }
       ],
       "datePublished": "2026-10-23",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-12-31",
       "version": "1.2",
       "keywords": [
         "Demonstrate trust",
@@ -2999,7 +2999,7 @@
           "url": "https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/"
         }
       ],
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -3075,7 +3075,7 @@
           "url": "https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -4180,7 +4180,7 @@
           "url": "https://www.cyrilvoyant.com/fr/outils/artu/"
         }
       ],
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -4256,7 +4256,7 @@
           "url": "https://www.cyrilvoyant.com/fr/actualites/why-extreme-learning-machines/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -4339,7 +4339,7 @@
           "url": "https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -10528,7 +10528,7 @@
         }
       ],
       "datePublished": "2026-10-23",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-12-31",
       "version": "1.2",
       "keywords": [
         "Démontrer la confiance",
@@ -11178,7 +11178,7 @@
       "@id": "https://www.cyrilvoyant.com/fr/lexique/#page",
       "url": "https://www.cyrilvoyant.com/fr/lexique/",
       "name": "Lexique : prévision, dose, physique et statistiques",
-      "description": "83 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "87 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -11196,7 +11196,7 @@
         "url": "https://person.cyrilvoyant.com/"
       },
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-12-31",
       "mainEntity": {
         "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
       }
@@ -11222,7 +11222,7 @@
       "@type": "DefinedTermSet",
       "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts",
       "name": "Notions du site",
-      "description": "83 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "87 notions définies en une ou deux phrases, avec unité, notions liées et page qui détaille : NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "url": "https://www.cyrilvoyant.com/fr/lexique/",
       "inLanguage": "fr",
       "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -11313,6 +11313,9 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#nice"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#crps"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#mroc"
@@ -11417,6 +11420,9 @@
           "@id": "https://www.cyrilvoyant.com/ontology/#normal-distribution"
         },
         {
+          "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot"
+        },
+        {
           "@id": "https://www.cyrilvoyant.com/ontology/#roc-curve"
         },
         {
@@ -11490,6 +11496,12 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#picp"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#nmil"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#pit"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#split-conformal"
@@ -11862,7 +11874,7 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#nrmse",
       "name": "nRMSE",
-      "description": "La RMSE rapportée à la moyenne du signal (0 pour une prévision parfaite).",
+      "description": "La RMSE divisée par la moyenne du signal (0 pour une prévision parfaite).",
       "termCode": "nrmse",
       "inLanguage": "fr",
       "url": "https://www.cyrilvoyant.com/fr/lexique/#nrmse",
@@ -11877,7 +11889,7 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#nmae",
       "name": "nMAE",
-      "description": "L'erreur absolue moyenne rapportée à la moyenne du signal.",
+      "description": "L'erreur absolue moyenne divisée par la moyenne du signal.",
       "termCode": "nmae",
       "inLanguage": "fr",
       "url": "https://www.cyrilvoyant.com/fr/lexique/#nmae",
@@ -12501,7 +12513,7 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#prediction-interval",
       "name": "Intervalle de prévision",
-      "description": "Il encadre une nouvelle observation en x₀ : on ajoute 1 sous la racine, d'où une bande plus large que l'intervalle de confiance.",
+      "description": "La bande où une nouvelle observation doit tomber avec une probabilité annoncée, par exemple 80 %. En régression, on ajoute 1 sous la racine : elle est plus large que l'intervalle de confiance.",
       "termCode": "prediction-interval",
       "inLanguage": "fr",
       "url": "https://www.cyrilvoyant.com/fr/lexique/#prediction-interval",
@@ -12798,13 +12810,79 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#picp",
       "name": "Couverture empirique des intervalles de prévision (PICP)",
-      "description": "Proportion des observations de test qui tombent dans les bornes de leur intervalle de prévision.",
+      "description": "La part des mesures tombées dans la bande annoncée. 8 mesures sur 10 dans la bande : PICP = 80 %. On la compare à ce que la bande promettait.",
       "termCode": "picp",
       "inLanguage": "fr",
       "url": "https://www.cyrilvoyant.com/fr/lexique/#picp",
       "inDefinedTermSet": {
         "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
       }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot",
+      "name": "Diagramme Q–Q",
+      "description": "Un graphique qui compare deux distributions : chaque point oppose leurs quantiles de même rang. Des points sur la diagonale : les deux distributions sont les mêmes. Il ne regarde pas l'ordre des heures : il ne remplace pas un score.",
+      "termCode": "qq-plot",
+      "inLanguage": "fr",
+      "url": "https://www.cyrilvoyant.com/fr/lexique/#qq-plot",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "diagramme quantile-quantile"
+      ],
+      "sameAs": "http://www.wikidata.org/entity/Q378347"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#pit",
+      "name": "PIT",
+      "description": "La probabilité que la prévision donnait à une valeur inférieure ou égale à la mesure. Quand l'incertitude annoncée est juste, toutes les valeurs entre 0 et 1 sont aussi fréquentes : sur beaucoup d'heures, l'histogramme est plat.",
+      "termCode": "pit",
+      "inLanguage": "fr",
+      "url": "https://www.cyrilvoyant.com/fr/lexique/#pit",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "transformation intégrale de probabilité",
+        "probability integral transform"
+      ],
+      "sameAs": "http://www.wikidata.org/entity/Q3997735"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#nmil",
+      "name": "nMIL",
+      "description": "La largeur moyenne des intervalles de prévision, divisée par la moyenne des mesures. À couverture égale, le plus petit nMIL est le meilleur : la bande est plus fine, donc plus utile. Une bande large de 128 W/m² pour une moyenne de 500 W/m² : nMIL = 0,26.",
+      "termCode": "nmil",
+      "inLanguage": "fr",
+      "url": "https://www.cyrilvoyant.com/fr/lexique/#nmil",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "largeur moyenne normalisée des intervalles",
+        "normalized mean interval length"
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#crps",
+      "name": "CRPS",
+      "description": "La note d'une prévision qui annonce son incertitude, une fois la mesure connue. Entre la courbe des probabilités cumulées et la marche placée à la mesure, on met chaque hauteur au carré, puis on mesure l'aire. Plus petit est meilleur. Sans incertitude annoncée, le CRPS est l'erreur absolue : sa moyenne se compare donc à la MAE.",
+      "termCode": "crps",
+      "inLanguage": "fr",
+      "url": "https://www.cyrilvoyant.com/fr/lexique/#crps",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "score de probabilité ordonné continu",
+        "continuous ranked probability score"
+      ],
+      "sameAs": "http://www.wikidata.org/entity/Q22337700"
     },
     {
       "@type": "DefinedTerm",
@@ -18826,7 +18904,7 @@
       "@id": "https://www.cyrilvoyant.com/glossary/#page",
       "url": "https://www.cyrilvoyant.com/glossary/",
       "name": "Glossary: forecasting, dose, physics and statistics",
-      "description": "83 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "87 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -18844,7 +18922,7 @@
         "url": "https://person.cyrilvoyant.com/"
       },
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-12-31",
       "mainEntity": {
         "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
       }
@@ -18870,7 +18948,7 @@
       "@type": "DefinedTermSet",
       "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts",
       "name": "Site concepts",
-      "description": "83 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
+      "description": "87 notions defined in one or two sentences, with unit, related notions and the page that details them: NICE, BLEND, BED, EQD2, Monte Carlo, p-value.",
       "url": "https://www.cyrilvoyant.com/glossary/",
       "inLanguage": "en",
       "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -18961,6 +19039,9 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#nice"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#crps"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#mroc"
@@ -19065,6 +19146,9 @@
           "@id": "https://www.cyrilvoyant.com/ontology/#normal-distribution"
         },
         {
+          "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot"
+        },
+        {
           "@id": "https://www.cyrilvoyant.com/ontology/#roc-curve"
         },
         {
@@ -19138,6 +19222,12 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#picp"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#nmil"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#pit"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#split-conformal"
@@ -20162,7 +20252,7 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#prediction-interval",
       "name": "Prediction interval",
-      "description": "It brackets a new observation at x₀: add 1 under the root, hence a band wider than the confidence interval.",
+      "description": "The band where a new observation should fall with an announced probability, for example 80%. In regression, add 1 under the root: it is wider than the confidence interval.",
       "termCode": "prediction-interval",
       "inLanguage": "en",
       "url": "https://www.cyrilvoyant.com/glossary/#prediction-interval",
@@ -20459,13 +20549,76 @@
       "@type": "DefinedTerm",
       "@id": "https://www.cyrilvoyant.com/ontology/#picp",
       "name": "Prediction interval coverage probability (PICP)",
-      "description": "Fraction of test observations that fall between the bounds of their prediction intervals.",
+      "description": "The share of measurements that fall inside the announced band. 8 measurements out of 10 inside the band: PICP = 80%. It is compared with what the band promised.",
       "termCode": "picp",
       "inLanguage": "en",
       "url": "https://www.cyrilvoyant.com/glossary/#picp",
       "inDefinedTermSet": {
         "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
       }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot",
+      "name": "Q–Q plot",
+      "description": "A graph that compares two distributions: each point sets their quantiles of equal rank against each other. Points on the diagonal: the two distributions are the same. It ignores the order of the hours, so it does not replace a score.",
+      "termCode": "qq-plot",
+      "inLanguage": "en",
+      "url": "https://www.cyrilvoyant.com/glossary/#qq-plot",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "quantile–quantile plot"
+      ],
+      "sameAs": "http://www.wikidata.org/entity/Q378347"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#pit",
+      "name": "PIT",
+      "description": "The probability that the forecast gave to a value at or below the measurement. When the announced uncertainty is right, all values between 0 and 1 are equally frequent: over many hours, the histogram is flat.",
+      "termCode": "pit",
+      "inLanguage": "en",
+      "url": "https://www.cyrilvoyant.com/glossary/#pit",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "probability integral transform"
+      ],
+      "sameAs": "http://www.wikidata.org/entity/Q3997735"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#nmil",
+      "name": "nMIL",
+      "description": "The mean width of the prediction intervals, divided by the mean of the measurements. At equal coverage, the smaller nMIL is better: the band is narrower, so more useful. A band 128 W/m² wide for a mean of 500 W/m²: nMIL = 0.26.",
+      "termCode": "nmil",
+      "inLanguage": "en",
+      "url": "https://www.cyrilvoyant.com/glossary/#nmil",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "normalized mean interval length"
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://www.cyrilvoyant.com/ontology/#crps",
+      "name": "CRPS",
+      "description": "The score of a forecast that announces its uncertainty, once the measurement is known. Between the curve of cumulative probabilities and the step placed at the measurement, square each height, then measure the area. Smaller is better. With no announced uncertainty, the CRPS is the absolute error, so its mean can be compared with the MAE.",
+      "termCode": "crps",
+      "inLanguage": "en",
+      "url": "https://www.cyrilvoyant.com/glossary/#crps",
+      "inDefinedTermSet": {
+        "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
+      },
+      "alternateName": [
+        "continuous ranked probability score"
+      ],
+      "sameAs": "http://www.wikidata.org/entity/Q22337700"
     },
     {
       "@type": "DefinedTerm",
@@ -20779,7 +20932,7 @@
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
       ],
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -20855,7 +21008,7 @@
           "url": "https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -21967,7 +22120,7 @@
           "url": "https://www.cyrilvoyant.com/tools/student-t-test/"
         }
       ],
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -22057,7 +22210,7 @@
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -22140,7 +22293,7 @@
           "url": "https://www.cyrilvoyant.com/stories/variability-memory-forecastability/"
         }
       ],
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -22173,7 +22326,7 @@
       "@id": "https://www.cyrilvoyant.com/ontology/#page",
       "url": "https://www.cyrilvoyant.com/ontology/",
       "name": "Ontology: site concepts, URIs and machine-readable files",
-      "description": "89 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
+      "description": "93 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.cyrilvoyant.com/#website"
@@ -22191,7 +22344,7 @@
         "url": "https://person.cyrilvoyant.com/"
       },
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-12-31",
       "mainEntity": {
         "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts"
       }
@@ -22220,7 +22373,7 @@
       ],
       "@id": "https://www.cyrilvoyant.com/ontology/#cv-concepts",
       "name": "Site concepts",
-      "description": "89 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
+      "description": "93 concepts of the site as a SKOS vocabulary: stable URIs, definitions in French and English, Wikidata links, Turtle and JSON-LD.",
       "url": "https://www.cyrilvoyant.com/ontology/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
@@ -22233,7 +22386,7 @@
         "fr",
         "en"
       ],
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-12-31",
       "hasDefinedTerm": [
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#forecasting"
@@ -22315,6 +22468,9 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#nice"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#crps"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#mroc"
@@ -22419,6 +22575,9 @@
           "@id": "https://www.cyrilvoyant.com/ontology/#normal-distribution"
         },
         {
+          "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot"
+        },
+        {
           "@id": "https://www.cyrilvoyant.com/ontology/#roc-curve"
         },
         {
@@ -22492,6 +22651,12 @@
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#picp"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#nmil"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#pit"
         },
         {
           "@id": "https://www.cyrilvoyant.com/ontology/#split-conformal"
@@ -32742,7 +32907,7 @@
       "description": "Frugal AI at the edge: Cyril Voyant and colleagues show that a 53-parameter linear model forecasts PV power and weather on the sensor almost as well as, or better than, a 500 times larger ELM (Energy and AI, 2026).",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "author": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
@@ -32809,7 +32974,7 @@
       "description": "IA frugale en edge : Cyril Voyant et ses coauteurs montrent qu'un modèle linéaire de 53 paramètres prévoit la puissance PV et la météo sur le capteur presque aussi bien, ou mieux, qu'un ELM 500 fois plus gros (Energy and AI, 2026).",
       "inLanguage": "fr",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "author": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
@@ -35474,7 +35639,7 @@
       "description": "Sur 19 séries réelles et trois horizons, 17 modèles différents arrivent premiers. FrugalCast, gratuit, montre lequel convient à vos données.",
       "inLanguage": "fr",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "author": {
         "@type": "Person",
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
@@ -35581,7 +35746,7 @@
       "creator": {
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant"
       },
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "distribution": {
         "@type": "DataDownload",
         "encodingFormat": "text/csv",
@@ -35657,7 +35822,7 @@
       "description": "On 19 real series and three horizons, 17 different models come first. FrugalCast, a free tool in your browser, shows which one suits your data.",
       "inLanguage": "en",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "author": {
         "@type": "Person",
         "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
@@ -35783,6 +35948,468 @@
         "@id": "https://www.cyrilvoyant.com/fr/charte-editoriale/#page",
         "inLanguage": "fr"
       }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/#page",
+      "url": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/",
+      "name": "Comment noter une prévision probabiliste ?",
+      "headline": "Comment noter une prévision probabiliste ?",
+      "description": "Une prévision dit « 500 ». Une autre dit « 500, à 50 près ». Comment les noter ? MAE, RMSE, PICP, nMIL et CRPS sur dix jours, avec un graphique à manipuler.",
+      "inLanguage": "fr",
+      "keywords": "prévision probabiliste, CRPS, MAE, RMSE, nMAE, nRMSE, nCRPS, PICP, nMIL, Q–Q, PIT, quantiles",
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntity": {
+        "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/#learning"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/share/scores-fr.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "isAccessibleForFree": true,
+      "interactivityType": "active",
+      "translationOfWork": {
+        "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/#page"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/#learning",
+      "url": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/",
+      "name": "Comment noter une prévision probabiliste ?",
+      "description": "Une prévision dit « 500 ». Une autre dit « 500, à 50 près ». Comment les noter ? MAE, RMSE, PICP, nMIL et CRPS sur dix jours, avec un graphique à manipuler.",
+      "inLanguage": "fr",
+      "keywords": "prévision probabiliste, CRPS, MAE, RMSE, nMAE, nRMSE, nCRPS, PICP, nMIL, Q–Q, PIT, quantiles",
+      "learningResourceType": "Interactive demonstration",
+      "educationalUse": [
+        "demonstration",
+        "self study",
+        "lecture"
+      ],
+      "teaches": "Noter une prévision probabiliste : de l’erreur absolue au CRPS, vu comme une aire, pourquoi l’écart est mis au carré, le lien entre CRPS, MAE et RMSE, avec et sans unité, la couverture (PICP) et la largeur (nMIL) des intervalles, les quantiles, le diagramme Q–Q",
+      "educationalLevel": "Enseignement supérieur",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "mainEntityOfPage": {
+        "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/#page"
+      },
+      "about": [
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#crps"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#mae"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#rmse"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#picp"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#nmil"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#pit"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#prediction-interval"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1198/016214506000001437"
+        },
+        {
+          "@id": "https://doi.org/10.1111/j.1467-9868.2007.00587.x"
+        },
+        {
+          "@id": "https://doi.org/10.5194/hess-11-1267-2007"
+        },
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2019.10.041"
+        },
+        {
+          "@id": "https://doi.org/10.1063/5.0128131"
+        },
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113490"
+        }
+      ],
+      "associatedMedia": [
+        {
+          "@type": "MediaObject",
+          "name": "Preuve Lean 4 : sans incertitude, le CRPS est l’erreur absolue ; en moyenne, aucune prévision ne bat la vraie distribution",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-scores.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Preuve Lean 4 : la formule de la cloche, les notes des dix jours, le carré avant l’aire, et les liens entre CRPS, MAE et RMSE",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-days.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Preuve Lean 4 : sans le carré, l’aire punirait toute incertitude annoncée",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-gap.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Preuve Lean 4 : avec le carré, dire vrai donne le meilleur score, et lui seul",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-square.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Preuve Lean 4 : une bonne prévision donne un PIT plat",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-pit.lean",
+          "encodingFormat": "text/plain"
+        }
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1198/016214506000001437",
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "name": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "headline": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1198/016214506000001437"
+      },
+      "datePublished": "2007-03",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0001-9397-3271",
+          "name": "Tilmann Gneiting"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0017-8899",
+          "name": "Adrian E. Raftery"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "477",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "102",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Journal of the American Statistical Association"
+          }
+        }
+      },
+      "pageStart": "359",
+      "pageEnd": "378"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+      "url": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+      "name": "Probabilistic Forecasts, Calibration and Sharpness",
+      "headline": "Probabilistic Forecasts, Calibration and Sharpness",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1111/j.1467-9868.2007.00587.x"
+      },
+      "datePublished": "2007-04-01",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0001-9397-3271",
+          "name": "Tilmann Gneiting"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0001-8042-4193",
+          "name": "Fadoua Balabdaoui"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-0017-8899",
+          "name": "Adrian E. Raftery"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "2",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "69",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Journal of the Royal Statistical Society Series B: Statistical Methodology"
+          }
+        }
+      },
+      "pageStart": "243",
+      "pageEnd": "268"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.5194/hess-11-1267-2007",
+      "url": "https://doi.org/10.5194/hess-11-1267-2007",
+      "name": "Verification tools for probabilistic forecasts of continuous hydrological variables",
+      "headline": "Verification tools for probabilistic forecasts of continuous hydrological variables",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5194/hess-11-1267-2007"
+      },
+      "datePublished": "2007-05-03",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-3931-1482",
+          "name": "Francesco Laio"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0001-6388-3283",
+          "name": "Stefania Tamea"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "4",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "11",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Hydrology and Earth System Sciences"
+          }
+        }
+      },
+      "pageStart": "1267",
+      "pageEnd": "1277"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1016/j.solener.2019.10.041",
+      "url": "https://doi.org/10.1016/j.solener.2019.10.041",
+      "name": "Verification of solar irradiance probabilistic forecasts",
+      "headline": "Verification of solar irradiance probabilistic forecasts",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.1016/j.solener.2019.10.041"
+      },
+      "datePublished": "2019-12",
+      "inLanguage": "en",
+      "author": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0003-2959-6146",
+          "name": "Philippe Lauret"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-7382-1294",
+          "name": "Mathieu David"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0000-0002-1480-0282",
+          "name": "Pierre Pinson"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "volumeNumber": "194",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Solar Energy"
+        }
+      },
+      "pageStart": "254",
+      "pageEnd": "271"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/#page",
+      "url": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/",
+      "name": "How do you score a probabilistic forecast?",
+      "headline": "How do you score a probabilistic forecast?",
+      "description": "One forecast says “500”. Another says “500, give or take 50”. How do you score them? MAE, RMSE, PICP, nMIL and CRPS over ten days, with a chart to play with.",
+      "inLanguage": "en",
+      "keywords": "probabilistic forecast scoring, CRPS, MAE, RMSE, nMAE, nRMSE, nCRPS, PICP, nMIL, Q–Q, PIT, quantiles",
+      "isPartOf": {
+        "@id": "https://www.cyrilvoyant.com/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "mainEntity": {
+        "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/#learning"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.cyrilvoyant.com/assets/share/scores-en.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "isAccessibleForFree": true,
+      "interactivityType": "active",
+      "workTranslation": {
+        "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/#page"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/#learning",
+      "url": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/",
+      "name": "How do you score a probabilistic forecast?",
+      "description": "One forecast says “500”. Another says “500, give or take 50”. How do you score them? MAE, RMSE, PICP, nMIL and CRPS over ten days, with a chart to play with.",
+      "inLanguage": "en",
+      "keywords": "probabilistic forecast scoring, CRPS, MAE, RMSE, nMAE, nRMSE, nCRPS, PICP, nMIL, Q–Q, PIT, quantiles",
+      "learningResourceType": "Interactive demonstration",
+      "educationalUse": [
+        "demonstration",
+        "self study",
+        "lecture"
+      ],
+      "teaches": "Scoring a probabilistic forecast: from the absolute error to the CRPS, seen as an area, why the gap is squared, the link between CRPS, MAE and RMSE, with and without unit, interval coverage (PICP) and width (nMIL), quantiles, the Q–Q plot",
+      "educationalLevel": "Higher education",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "@id": "https://person.cyrilvoyant.com/#cyril-voyant",
+        "name": "Cyril Voyant",
+        "url": "https://person.cyrilvoyant.com/"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "mainEntityOfPage": {
+        "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/#page"
+      },
+      "about": [
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#crps"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#mae"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#rmse"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#picp"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#nmil"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#qq-plot"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#pit"
+        },
+        {
+          "@id": "https://www.cyrilvoyant.com/ontology/#prediction-interval"
+        }
+      ],
+      "citation": [
+        {
+          "@id": "https://doi.org/10.1198/016214506000001437"
+        },
+        {
+          "@id": "https://doi.org/10.1111/j.1467-9868.2007.00587.x"
+        },
+        {
+          "@id": "https://doi.org/10.5194/hess-11-1267-2007"
+        },
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2019.10.041"
+        },
+        {
+          "@id": "https://doi.org/10.1063/5.0128131"
+        },
+        {
+          "@id": "https://doi.org/10.1016/j.solener.2025.113490"
+        }
+      ],
+      "associatedMedia": [
+        {
+          "@type": "MediaObject",
+          "name": "Lean 4 proof: with no uncertainty, the CRPS is the absolute error; on average, no forecast beats the true distribution",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-scores.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Lean 4 proof: the bell curve formula, the scores of the ten days, the square before the area, and the links between CRPS, MAE and RMSE",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-days.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Lean 4 proof: without the square, the area would punish any announced uncertainty",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-gap.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Lean 4 proof: with the square, telling the truth gives the best score, and nothing else does",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-square.lean",
+          "encodingFormat": "text/plain"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Lean 4 proof: a good forecast gives a flat PIT",
+          "contentUrl": "https://www.cyrilvoyant.com/assets/lean/proba-pit.lean",
+          "encodingFormat": "text/plain"
+        }
+      ]
     }
   ]
 }

@@ -22,7 +22,7 @@ BIB_DOI = re.compile(r"(?m)^\s*doi\s*=\s*\{(10\.\d{4,9}/[^{}\s]+)\}")
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.h1 = 0; self.desc = None; self.canon = None; self.robots = ""; self.og = False
+        self.h1 = 0; self.desc = None; self.canon = None; self.robots = ""; self.og = False; self.forward = False
         self.links = []; self.ld = []; self._ld = None
 
     def handle_starttag(self, tag, attrs):
@@ -32,6 +32,7 @@ class Page(HTMLParser):
             if a.get("name", "").lower() == "description": self.desc = a.get("content")
             elif a.get("name", "").lower() == "robots": self.robots = a.get("content") or ""
             elif a.get("property", "").lower() == "og:image": self.og = True
+            elif a.get("http-equiv", "").lower() == "refresh": self.forward = True
         elif tag == "link" and a.get("rel") == "canonical": self.canon = a.get("href")
         elif tag == "a" and a.get("href"): self.links.append(a["href"])
         elif tag == "script" and a.get("type") == "application/ld+json": self._ld = []
@@ -77,7 +78,13 @@ for f in ROOT.rglob("*.html"):
     p = Page(); p.feed(f.read_text(encoding="utf8", errors="replace")); pages[url_of(f)] = (f, p)
 
 errors, warnings = [], []
-indexable = {u for u, (f, p) in pages.items() if "noindex" not in p.robots and u != "/404.html"}
+# An old address that only forwards to the new page: no noindex on it, or the move is not seen by Google.
+forwards = {u for u, (f, p) in pages.items() if p.forward}
+indexable = {u for u, (f, p) in pages.items() if "noindex" not in p.robots and u != "/404.html" and u not in forwards}
+for u in sorted(forwards):
+    p = pages[u][1]
+    if "noindex" in p.robots: errors.append(f"{u}: forwards, but carries noindex")
+    if not p.canon or p.canon.split("#")[0][len(SITE):] not in indexable: errors.append(f"{u}: forwards to {p.canon}, which is not a page to index")
 
 for u in sorted(indexable):
     f, p = pages[u]

@@ -352,6 +352,13 @@
     [cn.i,cs.i,cx.i].forEach(function(i){i.addEventListener('input',draw);i.addEventListener('input',bar.clear);});draw();bar.select(0);
   }
   function reveal(){var key=window.location?window.location.hash.slice(1):'',target=key?document.getElementById(key):null;if(target&&target.matches('details.st-disclosure'))target.open=true;}
-  function init(){document.querySelectorAll('[data-stat-tool]').forEach(function(b){if(b.dataset.ready)return;var fn={student:student,determination:determination,chisquare:chisquare,intervals:intervals}[b.dataset.statTool];if(fn){b.dataset.ready='1';fn(b);}});reveal();window.addEventListener('hashchange',reveal);}
+  // on a page made for one tool, the cases, the drawing and the result come first; the explanation and the symbols follow
+  function later(b, stop) {
+    if (!b.closest("#experience")) return;
+    var c = b.children, move = [], i, last = stop ? b.querySelector(stop) : b.lastElementChild;
+    for (i = 1; i < 3 && i < c.length; i++) { if (i === move.length + 1 && (c[i].tagName === "P" || c[i].tagName === "DETAILS")) move.push(c[i]); }
+    if (last && move.indexOf(last) < 0) move.forEach(function (e) { e.style.marginTop = "14px"; b.insertBefore(e, last); });
+  }
+  function init(){document.querySelectorAll('[data-stat-tool]').forEach(function(b){if(b.dataset.ready)return;var fn={student:student,determination:determination,chisquare:chisquare,intervals:intervals}[b.dataset.statTool];if(fn){b.dataset.ready='1';fn(b);later(b);}});reveal();window.addEventListener('hashchange',reveal);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 }());

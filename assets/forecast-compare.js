@@ -12,7 +12,7 @@
   var L = fr ? {
     h: "Horizon", show: "Modèles affichés", metric: "Mesure de l’erreur", scope: "Instants comptés", day: "de jour", all: "jour et nuit",
     pre: "Six questions à poser aux données", m1: "L’erreur selon l’horizon", m2: "Prévisions et observation, du 30 mai au 2 juin 2022 (période de test), à l’horizon choisi", obs: "observation",
-    names: { P: "persistance", Pc: "persistance cyclique", BLEND: "BLEND", AR: "autorégression AR", ELM: "ELM" },
+    pNight: "persistance, avec zéro la nuit", refNight: " · NICE : la référence est la persistance sans cette correction", names: { P: "persistance", Pc: "persistance cyclique", BLEND: "BLEND", AR: "autorégression AR", ELM: "ELM" },
     none: "Cochez au moins un modèle.", hAria: "Horizon de prévision", best: "Le meilleur des modèles affichés à cet horizon : ", min: "min", kw: "kW", axis: "horizon de prévision",
     table: ["Modèle", "RMSE (kW)", "nRMSE", "nMAE", "NICE¹", "NICE²", "NICE³"], cap: "Tous les modèles à l’horizon ", errFor: "Erreur coloriée pour ", low: "prévision trop basse", high: "prévision trop haute",
     oneL: "1 = persistance", over: "> 1 : moins bon que la persistance", good: " Entre 0 et 1 : meilleur que la persistance.", bad: " : moins bon que la persistance.",
@@ -25,7 +25,7 @@
   } : {
     h: "Horizon", show: "Models shown", metric: "Error measure", scope: "Times counted", day: "daytime", all: "day and night",
     pre: "Six questions to ask the data", m1: "Error against horizon", m2: "Forecasts and observation, 30 May to 2 June 2022 (test period), at the chosen horizon", obs: "observation",
-    names: { P: "persistence", Pc: "cyclic persistence", BLEND: "BLEND", AR: "AR autoregression", ELM: "ELM" },
+    pNight: "persistence, set to zero at night", refNight: " · NICE: the reference is persistence without this correction", names: { P: "persistence", Pc: "cyclic persistence", BLEND: "BLEND", AR: "AR autoregression", ELM: "ELM" },
     none: "Select at least one model.", hAria: "Forecast horizon", best: "The best of the models shown at this horizon: ", min: "min", kw: "kW", axis: "forecast horizon",
     table: ["Model", "RMSE (kW)", "nRMSE", "nMAE", "NICE¹", "NICE²", "NICE³"], cap: "All models at horizon ", errFor: "Error colored for ", low: "forecast too low", high: "forecast too high",
     oneL: "1 = persistence", over: "> 1: worse than persistence", good: " Between 0 and 1: better than persistence.", bad: ": worse than persistence.",
@@ -42,7 +42,7 @@
     : [["RMSE", "RMSE, in kW"], ["nRMSE", "nRMSE (RMSE / mean output)"], ["nMAE", "nMAE (absolute error / mean output)"], ["NICE2", "NICE² (RMSE / that of persistence)"], ["NICE1", "NICE¹ (absolute error / that of persistence)"], ["NICE3", "NICE³ (cubic error / that of persistence)"]];
   var NICE_NAME = { NICE1: "NICE¹", NICE2: "NICE²", NICE3: "NICE³" };
   var D = null, NS = "http://www.w3.org/2000/svg", presetOn = -1, H6 = 11, M30 = 0;
-  function f(v, n) { var s = v.toFixed(n); return fr ? s.replace(".", ",") : s; }
+  function f(v, n) { var s = v.toFixed(n).replace(/^-(0(?:\.0*)?)$/, "$1"); return fr ? s.replace(".", ",") : s; }
   function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function path(pts) { return pts.map(function (p, k) { return (k ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(""); }
   function hl(h) { return h * 30 >= 60 ? f(h * 0.5, h % 2 ? 1 : 0) + " h" : h * 30 + " " + L.min; }
@@ -195,10 +195,10 @@
     box.querySelector(".fc-out").innerHTML = msg;
     var rows = D.models.map(function (m) {
       var g = function (k, n, s) { return f(D.metrics[m][k + "_" + sc][hi] * (s || 1), n); }, ni = function (k) { return nc(D.metrics[m][k + "_" + sc][hi]); };
-      return "<tr" + (m === best ? ' class="fc-best"' : mods.indexOf(m) < 0 ? ' class="fc-off"' : "") + '><th scope="row"><i style="background:' + COL[m] + '"></i>' + L.names[m] + "</th><td>" + g("RMSE", 3, 1e-3) + "</td><td>" + g("nRMSE", 3) + "</td><td>" + g("nMAE", 3) + "</td><td>" + ni("NICE1") + "</td><td>" + ni("NICE2") + "</td><td>" + ni("NICE3") + "</td></tr>";
+      return "<tr" + (m === best ? ' class="fc-best"' : mods.indexOf(m) < 0 ? ' class="fc-off"' : "") + '><th scope="row"><i style="background:' + COL[m] + '"></i>' + (m === "P" && sc === "all" ? L.pNight : L.names[m]) + "</th><td>" + g("RMSE", 3, 1e-3) + "</td><td>" + g("nRMSE", 3) + "</td><td>" + g("nMAE", 3) + "</td><td>" + ni("NICE1") + "</td><td>" + ni("NICE2") + "</td><td>" + ni("NICE3") + "</td></tr>";
     }).join("");
     var head = L.table.map(function (x, i) { return "<th>" + (i >= 4 ? '<a href="' + LINK.nice + '">' + x + "</a>" : i >= 1 ? '<a href="' + LINK.ev + '">' + x + "</a>" : x) + "</th>"; }).join("");
-    box.querySelector(".fc-t").innerHTML = "<caption>" + L.cap + hl(h) + " · " + (sc === "day" ? L.day : L.all) + "</caption><thead><tr>" + head + "</tr></thead><tbody>" + rows + "</tbody>";
+    box.querySelector(".fc-t").innerHTML = "<caption>" + L.cap + hl(h) + " · " + (sc === "day" ? L.day : L.all + L.refNight) + "</caption><thead><tr>" + head + "</tr></thead><tbody>" + rows + "</tbody>";
   }
   fetch(box.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (j) { D = j; ui(); }).catch(function () { box.textContent = fr ? "Données indisponibles." : "Data unavailable."; });
 })();

@@ -238,7 +238,7 @@
     var tx = ticks(xs[0], xs[xs.length - 1], 7);
     s += '<line x1="' + box[0] + '" y1="' + box[3] + '" x2="' + box[2] + '" y2="' + box[3] + '" stroke="#5a7180"/><line x1="' + box[0] + '" y1="' + box[1] + '" x2="' + box[0] + '" y2="' + box[3] + '" stroke="#5a7180"/>';
     tx.v.forEach(function (v) { s += '<text class="st-axis" x="' + X(v) + '" y="' + (box[3] + 20) + '" text-anchor="middle">' + tk(v, tx.step) + '</text>'; });
-    [1, 0.1, 0.01, 0.001, 0.0001].forEach(function (p) { s += '<line x1="' + box[0] + '" y1="' + Y(p) + '" x2="' + box[2] + '" y2="' + Y(p) + '" stroke="#e3ebef"/><text class="st-axis" x="' + (box[0] - 7) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + fmt(p, p >= 1 ? 0 : -Math.log10(p)) + '</text>'; });
+    [1, 0.1, 0.01, 0.001, 0.0001].forEach(function (p) { s += '<line x1="' + box[0] + '" y1="' + Y(p) + '" x2="' + box[2] + '" y2="' + Y(p) + '" stroke="#e3ebef"/><text class="st-axis" x="' + (box[0] - 7) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + (p < 2e-4 ? '≤\u00a0' : '') + fmt(p, p >= 1 ? 0 : -Math.log10(p)) + '</text>'; });
     for (var i = 0; i < xs.length - 1; i++) if (ps[i] < alpha) s += '<rect x="' + X(xs[i]) + '" y="' + box[1] + '" width="' + Math.max(1, X(xs[i + 1]) - X(xs[i]) + 0.5) + '" height="' + (box[3] - box[1]) + '" fill="#cfe9e4"/>';
     s += '<line x1="' + box[0] + '" y1="' + Y(alpha) + '" x2="' + box[2] + '" y2="' + Y(alpha) + '" stroke="#b03a2e" stroke-width="2" stroke-dasharray="7 5"/>';
     s += '<text class="st-axis" x="' + (box[2] - 4) + '" y="' + (Y(alpha) - 6) + '" text-anchor="end" style="fill:#b03a2e">p = ' + fmt(alpha, 2) + '</text>';
@@ -648,7 +648,7 @@
       var rej = [R.jb.p < ALPHA, R.sw.p < ALPHA, R.lf.p !== null && R.lf.p < ALPHA], c = rej.filter(Boolean).length;
       return { c: c, key: c === 0 ? 'ok' : c === 3 ? 'no' : 'mid', rej: rej };
     }
-    function plain(r) { return r ? '<span class="bl-chip is-no">' + T('pas normale', 'not normal') + '</span>' : '<span class="bl-chip is-ok">' + T('normale', 'normal') + '</span>'; }
+    function plain(r) { return r ? '<span class="bl-chip is-no">' + T('rejetée', 'rejected') + '</span>' : '<span class="bl-chip is-ok">' + T('non rejetée', 'not rejected') + '</span>'; }
     function chip(r) { return r ? '<span class="bl-chip is-no">' + T('rejette H₀', 'rejects H₀') + '</span>' : '<span class="bl-chip is-ok">' + T('ne rejette pas H₀', 'does not reject H₀') + '</span>'; }
     function upd() {
       var n = nn.get(), x0 = jbShape(ka.get(), kb.get(), kc.get(), n, seed), m0 = mean(x0), s0 = sd(x0), x = x0.concat(added), ext = null;
@@ -687,7 +687,7 @@
       });
       qq.innerHTML = q;
       // comparison table
-      var labels = [T('Test', 'Test'), T('Ce qu’il compare', 'What it compares'), T('Statistique', 'Statistic'), 'p', T('Verdict à 5 %', 'Verdict at 5%'), T('En clair', 'In plain words')];
+      var labels = [T('Test', 'Test'), T('Ce qu’il compare', 'What it compares'), T('Statistique', 'Statistic'), 'p', T('Verdict à 5 %', 'Verdict at 5%'), T('La loi normale est', 'The normal law is')];
       var lf = R.lf;
       var tests = [
         ['Jarque-Bera', T('asymétrie S et aplatissement C', 'skewness S and kurtosis C'), 'JB = ' + fmt(r.JB, 2), fp(r.p)],
@@ -732,9 +732,9 @@
     var tx = ticks(xs[0], xs[xs.length - 1], 8);
     s += '<line x1="' + box[0] + '" y1="' + box[3] + '" x2="' + box[2] + '" y2="' + box[3] + '" stroke="#5a7180"/><line x1="' + box[0] + '" y1="' + box[1] + '" x2="' + box[0] + '" y2="' + box[3] + '" stroke="#5a7180"/>';
     tx.v.forEach(function (v) { s += '<text class="st-axis" x="' + X(v) + '" y="' + (box[3] + 20) + '" text-anchor="middle">' + tk(v, tx.step) + '</text>'; });
-    [1, 0.1, 0.01, 0.001, 0.0001].forEach(function (p) { s += '<line x1="' + box[0] + '" y1="' + Y(p) + '" x2="' + box[2] + '" y2="' + Y(p) + '" stroke="#e3ebef"/><text class="st-axis" x="' + (box[0] - 7) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + fmt(p, p >= 1 ? 0 : -Math.log10(p)) + '</text>'; });
+    [1, 0.1, 0.01, 0.001, 0.0001].forEach(function (p) { s += '<line x1="' + box[0] + '" y1="' + Y(p) + '" x2="' + box[2] + '" y2="' + Y(p) + '" stroke="#e3ebef"/><text class="st-axis" x="' + (box[0] - 7) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + (p < 2e-4 ? '≤\u00a0' : '') + fmt(p, p >= 1 ? 0 : -Math.log10(p)) + '</text>'; });
     s += '<line x1="' + box[0] + '" y1="' + Y(alpha) + '" x2="' + box[2] + '" y2="' + Y(alpha) + '" stroke="#b03a2e" stroke-width="2" stroke-dasharray="7 5"/>';
-    s += '<text class="st-axis" x="' + (box[2] - 4) + '" y="' + (Y(alpha) - 6) + '" text-anchor="end" style="fill:#b03a2e">α = ' + fmt(alpha, 2) + '</text>';
+    s += '<text class="st-axis" x="' + (box[2] - 4) + '" y="' + (Y(alpha) + 16) + '" text-anchor="end" style="fill:#b03a2e">α = ' + fmt(alpha, 2) + '</text>';
     series.forEach(function (se) {
       var d = ''; for (i = 0; i < xs.length; i++) d += (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ',' + Y(se[0][i]).toFixed(1);
       s += '<path d="' + d + '" fill="none" stroke="' + se[1] + '" stroke-width="2.6"' + (se[3] ? ' stroke-dasharray="' + se[3] + '"' : '') + '/>';

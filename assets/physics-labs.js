@@ -188,7 +188,14 @@
    syncT();syncF();
   }[hot,cold,heat,fraction].forEach(function(i){i.addEventListener('input',function(){draw();drawCycle();});});draw();drawCycle();
  }
- function init(){document.querySelectorAll('[data-physics-lab]').forEach(function(b){if(b.dataset.ready)return;var fn={wave:wave,compton:compton,engine:engine}[b.dataset.physicsLab];if(fn){b.dataset.ready='1';fn(b);}});reveal();window.addEventListener('hashchange',reveal);}
+  // on a page made for one tool, the cases, the drawing and the result come first; the explanation and the symbols follow
+  function later(b, stop) {
+    if (!b.closest("#experience")) return;
+    var c = b.children, move = [], i, last = stop ? b.querySelector(stop) : b.lastElementChild;
+    for (i = 1; i < 3 && i < c.length; i++) { if (i === move.length + 1 && (c[i].tagName === "P" || c[i].tagName === "DETAILS")) move.push(c[i]); }
+    if (last && move.indexOf(last) < 0) move.forEach(function (e) { e.style.marginTop = "14px"; b.insertBefore(e, last); });
+  }
+ function init(){document.querySelectorAll('[data-physics-lab]').forEach(function(b){if(b.dataset.ready)return;var fn={wave:wave,compton:compton,engine:engine}[b.dataset.physicsLab];if(fn){b.dataset.ready='1';fn(b);later(b,'.ph-more');}});reveal();window.addEventListener('hashchange',reveal);}
  function reveal(){var id=window.location.hash.slice(1),t=id?document.getElementById(id):null;if(t&&t.matches('details.ph-disclosure'))t.open=true;}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 }());

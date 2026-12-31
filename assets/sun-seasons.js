@@ -70,7 +70,7 @@
   function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function tx(p, x, y, s, a) { var e = el("text", Object.assign({ x: x, y: y, "class": "sun-ax" }, a || {}), p); e.textContent = s; return e; }
   function clear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
-  function num(v, d) { var s = v.toFixed(d); return fr ? s.replace(".", ",") : s; }
+  function num(v, d) { var s = v.toFixed(d).replace(/^-(0(?:\.0*)?)$/, "$1"); return fr ? s.replace(".", ",") : s; }
   function hhmm(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
   function ms(n, m) { return Date.UTC(YEAR, 0, n) + m * 60000; }
   var fmtCache = {};

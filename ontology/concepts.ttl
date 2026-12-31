@@ -62,7 +62,7 @@ cv:statistics a skos:Concept ;
     skos:altLabel "biostatistics"@en ;
     skos:definition "Comparer un écart à son incertitude, mesurer une relation ou une prédiction, et lire un résultat sans le surinterpréter."@fr, "Compare a difference with its uncertainty, measure an association or a prediction, and read a result without over-interpreting it."@en ;
     skos:topConceptOf cv:cv-concepts ;
-    skos:narrower cv:chi-square-test, cv:confidence-interval, cv:influential-point, cv:jarque-bera, cv:normal-distribution, cv:p-value, cv:pearson-correlation, cv:prediction-interval, cv:r-squared, cv:roc-curve, cv:student-t-test, cv:z-test ;
+    skos:narrower cv:chi-square-test, cv:confidence-interval, cv:influential-point, cv:jarque-bera, cv:normal-distribution, cv:p-value, cv:pearson-correlation, cv:prediction-interval, cv:qq-plot, cv:r-squared, cv:roc-curve, cv:student-t-test, cv:z-test ;
     skos:related cv:p-value ;
     skos:exactMatch <http://www.wikidata.org/entity/Q12483> ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/enseignement/biostatistique/>, <https://www.cyrilvoyant.com/teaching/biostatistics/> .
@@ -88,7 +88,7 @@ cv:forecast-evaluation a skos:Concept ;
     skos:altLabel "forecast verification"@en ;
     skos:definition "Une erreur n'a de sens que face à une référence : mêmes cibles, périmètre annoncé, plusieurs normes d'erreur, puis un test de la différence."@fr, "An error only makes sense against a reference: same targets, stated scope, several error norms, then a test of the difference."@en ;
     skos:broader cv:forecasting ;
-    skos:narrower cv:gamma-index, cv:mae, cv:mroc, cv:nice, cv:nmae, cv:nrmse, cv:rmse ;
+    skos:narrower cv:crps, cv:gamma-index, cv:mae, cv:mroc, cv:nice, cv:nmae, cv:nmil, cv:nrmse, cv:pit, cv:rmse ;
     skos:related cv:forecasting, cv:mae, cv:nice, cv:persistence, cv:rmse ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/>, <https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/>, <https://cyrilvoyant.github.io/methods/nice-metrics.html> ;
     dcterms:source <https://doi.org/10.1016/j.seta.2025.104588> .
@@ -308,7 +308,7 @@ cv:mae a skos:Concept ;
     skos:definition "L'erreur absolue moyenne : la moyenne des écarts en valeur absolue entre prévision et observation."@fr, "The mean absolute error: the average of the absolute gaps between forecast and observation."@en ;
     schema:unitText "celle du signal"@fr, "same as the signal"@en ;
     skos:broader cv:forecast-evaluation ;
-    skos:related cv:forecast-evaluation, cv:nice, cv:nmae, cv:rmse ;
+    skos:related cv:crps, cv:forecast-evaluation, cv:nice, cv:nmae, cv:rmse ;
     skos:exactMatch <http://www.wikidata.org/entity/Q6803609> ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/recits/evaluer-prevision-solaire-persistance/>, <https://www.cyrilvoyant.com/stories/evaluate-solar-forecast-persistence/>, <https://cyrilvoyant.github.io/methods/nice-metrics.html> ;
     dcterms:source <https://doi.org/10.1016/j.seta.2025.104588> .
@@ -319,8 +319,8 @@ cv:nrmse a skos:Concept ;
     skos:prefLabel "nRMSE"@fr, "nRMSE"@en ;
     skos:altLabel "RMSE normalisée"@fr ;
     skos:altLabel "normalized RMSE"@en ;
-    skos:definition "La RMSE rapportée à la moyenne du signal (0 pour une prévision parfaite)."@fr, "The RMSE divided by the mean of the signal (0 for a perfect forecast)."@en ;
-    schema:unitText "sans unité (souvent en %)"@fr, "dimensionless (often in %)"@en ;
+    skos:definition "La RMSE divisée par la moyenne du signal (0 pour une prévision parfaite)."@fr, "The RMSE divided by the mean of the signal (0 for a perfect forecast)."@en ;
+    schema:unitText "sans unité (une fraction, par exemple 0,20)"@fr, "dimensionless (a fraction, for example 0.20)"@en ;
     skos:broader cv:forecast-evaluation ;
     skos:related cv:nice, cv:nmae, cv:rmse ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/>, <https://www.cyrilvoyant.com/stories/variability-memory-forecastability/> .
@@ -331,8 +331,8 @@ cv:nmae a skos:Concept ;
     skos:prefLabel "nMAE"@fr, "nMAE"@en ;
     skos:altLabel "MAE normalisée"@fr ;
     skos:altLabel "normalized MAE"@en ;
-    skos:definition "L'erreur absolue moyenne rapportée à la moyenne du signal."@fr, "The mean absolute error divided by the mean of the signal."@en ;
-    schema:unitText "sans unité (souvent en %)"@fr, "dimensionless (often in %)"@en ;
+    skos:definition "L'erreur absolue moyenne divisée par la moyenne du signal."@fr, "The mean absolute error divided by the mean of the signal."@en ;
+    schema:unitText "sans unité (une fraction, par exemple 0,20)"@fr, "dimensionless (a fraction, for example 0.20)"@en ;
     skos:broader cv:forecast-evaluation ;
     skos:related cv:mae, cv:nrmse ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/recits/variabilite-memoire-previsibilite/>, <https://www.cyrilvoyant.com/stories/variability-memory-forecastability/> .
@@ -349,6 +349,20 @@ cv:nice a skos:Concept ;
     skos:related cv:artu, cv:blend, cv:forecast-evaluation, cv:horizon, cv:mae, cv:mroc, cv:nrmse, cv:persistence, cv:rmse ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/nice/>, <https://www.cyrilvoyant.com/latest-publications-and-news/nice-forecast-evaluation/>, <https://cyrilvoyant.github.io/methods/nice-metrics.html> ;
     dcterms:source <https://doi.org/10.1016/j.seta.2025.104588> .
+
+cv:crps a skos:Concept ;
+    skos:inScheme cv:cv-concepts ;
+    skos:notation "crps" ;
+    skos:prefLabel "CRPS"@fr, "CRPS"@en ;
+    skos:altLabel "score de probabilité ordonné continu"@fr, "continuous ranked probability score"@fr ;
+    skos:altLabel "continuous ranked probability score"@en ;
+    skos:definition "La note d'une prévision qui annonce son incertitude, une fois la mesure connue. Entre la courbe des probabilités cumulées et la marche placée à la mesure, on met chaque hauteur au carré, puis on mesure l'aire. Plus petit est meilleur. Sans incertitude annoncée, le CRPS est l'erreur absolue : sa moyenne se compare donc à la MAE."@fr, "The score of a forecast that announces its uncertainty, once the measurement is known. Between the curve of cumulative probabilities and the step placed at the measurement, square each height, then measure the area. Smaller is better. With no announced uncertainty, the CRPS is the absolute error, so its mean can be compared with the MAE."@en ;
+    schema:unitText "celle du signal"@fr, "same as the signal"@en ;
+    skos:broader cv:forecast-evaluation ;
+    skos:related cv:mae, cv:nmil, cv:picp, cv:pit ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q22337700> ;
+    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/>, <https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/> ;
+    dcterms:source <https://doi.org/10.1198/016214506000001437> .
 
 cv:mroc a skos:Concept ;
     skos:inScheme cv:cv-concepts ;
@@ -780,9 +794,21 @@ cv:normal-distribution a skos:Concept ;
     skos:definition "Le score z est le nombre d'écarts-types entre x et la moyenne ; Φ(z) est la probabilité qu'une variable normale centrée réduite reste en dessous de z : l'aire à gauche de z."@fr, "The z-score is the number of standard deviations between x and the mean; Φ(z) is the probability that a standard normal variable stays below z: the area to the left of z."@en ;
     schema:unitText "celle de la variable ; z sans unité"@fr, "that of the variable; z dimensionless"@en ;
     skos:broader cv:statistics ;
-    skos:related cv:confidence-interval, cv:jarque-bera, cv:p-value, cv:z-test ;
+    skos:related cv:confidence-interval, cv:jarque-bera, cv:p-value, cv:qq-plot, cv:z-test ;
     skos:exactMatch <http://www.wikidata.org/entity/Q133871> ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/animations/loi-normale/>, <https://www.cyrilvoyant.com/tools/normal-distribution/> .
+
+cv:qq-plot a skos:Concept ;
+    skos:inScheme cv:cv-concepts ;
+    skos:notation "qq-plot" ;
+    skos:prefLabel "Diagramme Q–Q"@fr, "Q–Q plot"@en ;
+    skos:altLabel "diagramme quantile-quantile"@fr ;
+    skos:altLabel "quantile–quantile plot"@en ;
+    skos:definition "Un graphique qui compare deux distributions : chaque point oppose leurs quantiles de même rang. Des points sur la diagonale : les deux distributions sont les mêmes. Il ne regarde pas l'ordre des heures : il ne remplace pas un score."@fr, "A graph that compares two distributions: each point sets their quantiles of equal rank against each other. Points on the diagonal: the two distributions are the same. It ignores the order of the hours, so it does not replace a score."@en ;
+    skos:broader cv:statistics ;
+    skos:related cv:jarque-bera, cv:normal-distribution, cv:pit ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q378347> ;
+    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/>, <https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/> .
 
 cv:roc-curve a skos:Concept ;
     skos:inScheme cv:cv-concepts ;
@@ -838,10 +864,10 @@ cv:prediction-interval a skos:Concept ;
     skos:inScheme cv:cv-concepts ;
     skos:notation "prediction-interval" ;
     skos:prefLabel "Intervalle de prévision"@fr, "Prediction interval"@en ;
-    skos:definition "Il encadre une nouvelle observation en x₀ : on ajoute 1 sous la racine, d'où une bande plus large que l'intervalle de confiance."@fr, "It brackets a new observation at x₀: add 1 under the root, hence a band wider than the confidence interval."@en ;
+    skos:definition "La bande où une nouvelle observation doit tomber avec une probabilité annoncée, par exemple 80 %. En régression, on ajoute 1 sous la racine : elle est plus large que l'intervalle de confiance."@fr, "The band where a new observation should fall with an announced probability, for example 80%. In regression, add 1 under the root: it is wider than the confidence interval."@en ;
     schema:unitText "celle de y"@fr, "same as y"@en ;
     skos:broader cv:statistics ;
-    skos:related cv:confidence-interval, cv:picp, cv:split-conformal ;
+    skos:related cv:confidence-interval, cv:nmil, cv:picp, cv:split-conformal ;
     skos:exactMatch <http://www.wikidata.org/entity/Q1106171> ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/animations/intervalles-regression/>, <https://www.cyrilvoyant.com/tools/regression-intervals/> .
 
@@ -1049,7 +1075,7 @@ cv:jarque-bera a skos:Concept ;
     skos:prefLabel "Test de Jarque-Bera"@fr, "Jarque–Bera test"@en ;
     skos:definition "Combine l’asymétrie et l’excès d’aplatissement pour évaluer la normalité. Le seuil du χ² est asymptotique."@fr, "Combines skewness and excess kurtosis to assess normality. The chi-square cutoff is asymptotic."@en ;
     skos:broader cv:statistics ;
-    skos:related cv:normal-distribution, cv:p-value ;
+    skos:related cv:normal-distribution, cv:p-value, cv:qq-plot ;
     rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/test-jarque-bera/>, <https://www.cyrilvoyant.com/tools/jarque-bera-test/> .
 
 cv:z-test a skos:Concept ;
@@ -1065,10 +1091,36 @@ cv:picp a skos:Concept ;
     skos:inScheme cv:cv-concepts ;
     skos:notation "picp" ;
     skos:prefLabel "Couverture empirique des intervalles de prévision (PICP)"@fr, "Prediction interval coverage probability (PICP)"@en ;
-    skos:definition "Proportion des observations de test qui tombent dans les bornes de leur intervalle de prévision."@fr, "Fraction of test observations that fall between the bounds of their prediction intervals."@en ;
+    skos:definition "La part des mesures tombées dans la bande annoncée. 8 mesures sur 10 dans la bande : PICP = 80 %. On la compare à ce que la bande promettait."@fr, "The share of measurements that fall inside the announced band. 8 measurements out of 10 inside the band: PICP = 80%. It is compared with what the band promised."@en ;
     skos:broader cv:forecasting ;
-    skos:related cv:prediction-interval, cv:split-conformal ;
-    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/>, <https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/> .
+    skos:related cv:crps, cv:nmil, cv:pit, cv:prediction-interval, cv:split-conformal ;
+    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/>, <https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/> .
+
+cv:nmil a skos:Concept ;
+    skos:inScheme cv:cv-concepts ;
+    skos:notation "nmil" ;
+    skos:prefLabel "nMIL"@fr, "nMIL"@en ;
+    skos:altLabel "largeur moyenne normalisée des intervalles"@fr, "normalized mean interval length"@fr ;
+    skos:altLabel "normalized mean interval length"@en ;
+    skos:definition "La largeur moyenne des intervalles de prévision, divisée par la moyenne des mesures. À couverture égale, le plus petit nMIL est le meilleur : la bande est plus fine, donc plus utile. Une bande large de 128 W/m² pour une moyenne de 500 W/m² : nMIL = 0,26."@fr, "The mean width of the prediction intervals, divided by the mean of the measurements. At equal coverage, the smaller nMIL is better: the band is narrower, so more useful. A band 128 W/m² wide for a mean of 500 W/m²: nMIL = 0.26."@en ;
+    schema:unitText "sans unité"@fr, "dimensionless"@en ;
+    skos:broader cv:forecast-evaluation ;
+    skos:related cv:crps, cv:picp, cv:prediction-interval ;
+    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/>, <https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/> .
+
+cv:pit a skos:Concept ;
+    skos:inScheme cv:cv-concepts ;
+    skos:notation "pit" ;
+    skos:prefLabel "PIT"@fr, "PIT"@en ;
+    skos:altLabel "transformation intégrale de probabilité"@fr, "probability integral transform"@fr ;
+    skos:altLabel "probability integral transform"@en ;
+    skos:definition "La probabilité que la prévision donnait à une valeur inférieure ou égale à la mesure. Quand l'incertitude annoncée est juste, toutes les valeurs entre 0 et 1 sont aussi fréquentes : sur beaucoup d'heures, l'histogramme est plat."@fr, "The probability that the forecast gave to a value at or below the measurement. When the announced uncertainty is right, all values between 0 and 1 are equally frequent: over many hours, the histogram is flat."@en ;
+    schema:unitText "sans unité, entre 0 et 1"@fr, "dimensionless, between 0 and 1"@en ;
+    skos:broader cv:forecast-evaluation ;
+    skos:related cv:crps, cv:picp, cv:qq-plot ;
+    skos:exactMatch <http://www.wikidata.org/entity/Q3997735> ;
+    rdfs:seeAlso <https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/>, <https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/> ;
+    dcterms:source <https://doi.org/10.1111/j.1467-9868.2007.00587.x> .
 
 cv:split-conformal a skos:Concept ;
     skos:inScheme cv:cv-concepts ;

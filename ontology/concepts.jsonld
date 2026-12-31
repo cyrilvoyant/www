@@ -457,6 +457,9 @@
      "@id": "cv:prediction-interval"
     },
     {
+     "@id": "cv:qq-plot"
+    },
+    {
      "@id": "cv:r-squared"
     },
     {
@@ -610,6 +613,9 @@
    ],
    "skos:narrower": [
     {
+     "@id": "cv:crps"
+    },
+    {
      "@id": "cv:gamma-index"
     },
     {
@@ -625,7 +631,13 @@
      "@id": "cv:nmae"
     },
     {
+     "@id": "cv:nmil"
+    },
+    {
      "@id": "cv:nrmse"
+    },
+    {
+     "@id": "cv:pit"
     },
     {
      "@id": "cv:rmse"
@@ -1155,11 +1167,11 @@
    "skos:definition": [
     {
      "@language": "fr",
-     "@value": "La combinaison convexe de la persistance et de la persistance cyclique : deux poids positifs de somme 1, λ et 1 − λ, calculés à chaque moment du cycle, le plus souvent par moindres carrés."
+     "@value": "La combinaison convexe de la persistance et de la persistance cyclique : deux poids positifs de somme 1, λ et 1 − λ, calculés à chaque moment du cycle."
     },
     {
      "@language": "en",
-     "@value": "The convex combination of persistence and cyclic persistence: two positive weights adding up to 1, λ and 1 − λ, computed at each moment of the cycle, most often by least squares."
+     "@value": "The convex combination of persistence and cyclic persistence: two positive weights adding up to 1, λ and 1 − λ, computed at each moment of the cycle."
     }
    ],
    "skos:altLabel": [
@@ -2022,6 +2034,9 @@
    ],
    "skos:related": [
     {
+     "@id": "cv:crps"
+    },
+    {
      "@id": "cv:forecast-evaluation"
     },
     {
@@ -2074,7 +2089,7 @@
    "skos:definition": [
     {
      "@language": "fr",
-     "@value": "La RMSE rapportée à la moyenne du signal (0 pour une prévision parfaite)."
+     "@value": "La RMSE divisée par la moyenne du signal (0 pour une prévision parfaite)."
     },
     {
      "@language": "en",
@@ -2094,11 +2109,11 @@
    "schema:unitText": [
     {
      "@language": "fr",
-     "@value": "sans unité (souvent en %)"
+     "@value": "sans unité (une fraction, par exemple 0,20)"
     },
     {
      "@language": "en",
-     "@value": "dimensionless (often in %)"
+     "@value": "dimensionless (a fraction, for example 0.20)"
     }
    ],
    "skos:broader": [
@@ -2146,7 +2161,7 @@
    "skos:definition": [
     {
      "@language": "fr",
-     "@value": "L'erreur absolue moyenne rapportée à la moyenne du signal."
+     "@value": "L'erreur absolue moyenne divisée par la moyenne du signal."
     },
     {
      "@language": "en",
@@ -2166,11 +2181,11 @@
    "schema:unitText": [
     {
      "@language": "fr",
-     "@value": "sans unité (souvent en %)"
+     "@value": "sans unité (une fraction, par exemple 0,20)"
     },
     {
      "@language": "en",
-     "@value": "dimensionless (often in %)"
+     "@value": "dimensionless (a fraction, for example 0.20)"
     }
    ],
    "skos:broader": [
@@ -2306,6 +2321,93 @@
    "dcterms:source": [
     {
      "@id": "https://doi.org/10.1016/j.seta.2025.104588"
+    }
+   ]
+  },
+  {
+   "@id": "cv:crps",
+   "@type": "skos:Concept",
+   "skos:inScheme": {
+    "@id": "cv:cv-concepts"
+   },
+   "skos:notation": "crps",
+   "skos:prefLabel": [
+    {
+     "@language": "fr",
+     "@value": "CRPS"
+    },
+    {
+     "@language": "en",
+     "@value": "CRPS"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@language": "fr",
+     "@value": "La note d'une prévision qui annonce son incertitude, une fois la mesure connue. Entre la courbe des probabilités cumulées et la marche placée à la mesure, on met chaque hauteur au carré, puis on mesure l'aire. Plus petit est meilleur. Sans incertitude annoncée, le CRPS est l'erreur absolue : sa moyenne se compare donc à la MAE."
+    },
+    {
+     "@language": "en",
+     "@value": "The score of a forecast that announces its uncertainty, once the measurement is known. Between the curve of cumulative probabilities and the step placed at the measurement, square each height, then measure the area. Smaller is better. With no announced uncertainty, the CRPS is the absolute error, so its mean can be compared with the MAE."
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@language": "fr",
+     "@value": "score de probabilité ordonné continu"
+    },
+    {
+     "@language": "fr",
+     "@value": "continuous ranked probability score"
+    },
+    {
+     "@language": "en",
+     "@value": "continuous ranked probability score"
+    }
+   ],
+   "schema:unitText": [
+    {
+     "@language": "fr",
+     "@value": "celle du signal"
+    },
+    {
+     "@language": "en",
+     "@value": "same as the signal"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "cv:forecast-evaluation"
+    }
+   ],
+   "skos:related": [
+    {
+     "@id": "cv:mae"
+    },
+    {
+     "@id": "cv:nmil"
+    },
+    {
+     "@id": "cv:picp"
+    },
+    {
+     "@id": "cv:pit"
+    }
+   ],
+   "skos:exactMatch": {
+    "@id": "http://www.wikidata.org/entity/Q22337700"
+   },
+   "rdfs:seeAlso": [
+    {
+     "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/"
+    },
+    {
+     "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+    }
+   ],
+   "dcterms:source": [
+    {
+     "@id": "https://doi.org/10.1198/016214506000001437"
     }
    ]
   },
@@ -4961,6 +5063,9 @@
      "@id": "cv:p-value"
     },
     {
+     "@id": "cv:qq-plot"
+    },
+    {
      "@id": "cv:z-test"
     }
    ],
@@ -4973,6 +5078,71 @@
     },
     {
      "@id": "https://www.cyrilvoyant.com/tools/normal-distribution/"
+    }
+   ]
+  },
+  {
+   "@id": "cv:qq-plot",
+   "@type": "skos:Concept",
+   "skos:inScheme": {
+    "@id": "cv:cv-concepts"
+   },
+   "skos:notation": "qq-plot",
+   "skos:prefLabel": [
+    {
+     "@language": "fr",
+     "@value": "Diagramme Q–Q"
+    },
+    {
+     "@language": "en",
+     "@value": "Q–Q plot"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@language": "fr",
+     "@value": "Un graphique qui compare deux distributions : chaque point oppose leurs quantiles de même rang. Des points sur la diagonale : les deux distributions sont les mêmes. Il ne regarde pas l'ordre des heures : il ne remplace pas un score."
+    },
+    {
+     "@language": "en",
+     "@value": "A graph that compares two distributions: each point sets their quantiles of equal rank against each other. Points on the diagonal: the two distributions are the same. It ignores the order of the hours, so it does not replace a score."
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@language": "fr",
+     "@value": "diagramme quantile-quantile"
+    },
+    {
+     "@language": "en",
+     "@value": "quantile–quantile plot"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "cv:statistics"
+    }
+   ],
+   "skos:related": [
+    {
+     "@id": "cv:jarque-bera"
+    },
+    {
+     "@id": "cv:normal-distribution"
+    },
+    {
+     "@id": "cv:pit"
+    }
+   ],
+   "skos:exactMatch": {
+    "@id": "http://www.wikidata.org/entity/Q378347"
+   },
+   "rdfs:seeAlso": [
+    {
+     "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/"
+    },
+    {
+     "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
     }
    ]
   },
@@ -5285,11 +5455,11 @@
    "skos:definition": [
     {
      "@language": "fr",
-     "@value": "Il encadre une nouvelle observation en x₀ : on ajoute 1 sous la racine, d'où une bande plus large que l'intervalle de confiance."
+     "@value": "La bande où une nouvelle observation doit tomber avec une probabilité annoncée, par exemple 80 %. En régression, on ajoute 1 sous la racine : elle est plus large que l'intervalle de confiance."
     },
     {
      "@language": "en",
-     "@value": "It brackets a new observation at x₀: add 1 under the root, hence a band wider than the confidence interval."
+     "@value": "The band where a new observation should fall with an announced probability, for example 80%. In regression, add 1 under the root: it is wider than the confidence interval."
     }
    ],
    "schema:unitText": [
@@ -5310,6 +5480,9 @@
    "skos:related": [
     {
      "@id": "cv:confidence-interval"
+    },
+    {
+     "@id": "cv:nmil"
     },
     {
      "@id": "cv:picp"
@@ -6478,6 +6651,9 @@
     },
     {
      "@id": "cv:p-value"
+    },
+    {
+     "@id": "cv:qq-plot"
     }
    ],
    "rdfs:seeAlso": [
@@ -6558,11 +6734,11 @@
    "skos:definition": [
     {
      "@language": "fr",
-     "@value": "Proportion des observations de test qui tombent dans les bornes de leur intervalle de prévision."
+     "@value": "La part des mesures tombées dans la bande annoncée. 8 mesures sur 10 dans la bande : PICP = 80 %. On la compare à ce que la bande promettait."
     },
     {
      "@language": "en",
-     "@value": "Fraction of test observations that fall between the bounds of their prediction intervals."
+     "@value": "The share of measurements that fall inside the announced band. 8 measurements out of 10 inside the band: PICP = 80%. It is compared with what the band promised."
     }
    ],
    "skos:broader": [
@@ -6572,6 +6748,15 @@
    ],
    "skos:related": [
     {
+     "@id": "cv:crps"
+    },
+    {
+     "@id": "cv:nmil"
+    },
+    {
+     "@id": "cv:pit"
+    },
+    {
      "@id": "cv:prediction-interval"
     },
     {
@@ -6580,10 +6765,170 @@
    ],
    "rdfs:seeAlso": [
     {
-     "@id": "https://www.cyrilvoyant.com/fr/outils/prevision-probabiliste/"
+     "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/"
     },
     {
-     "@id": "https://www.cyrilvoyant.com/tools/probabilistic-solar-forecasting/"
+     "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+    }
+   ]
+  },
+  {
+   "@id": "cv:nmil",
+   "@type": "skos:Concept",
+   "skos:inScheme": {
+    "@id": "cv:cv-concepts"
+   },
+   "skos:notation": "nmil",
+   "skos:prefLabel": [
+    {
+     "@language": "fr",
+     "@value": "nMIL"
+    },
+    {
+     "@language": "en",
+     "@value": "nMIL"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@language": "fr",
+     "@value": "La largeur moyenne des intervalles de prévision, divisée par la moyenne des mesures. À couverture égale, le plus petit nMIL est le meilleur : la bande est plus fine, donc plus utile. Une bande large de 128 W/m² pour une moyenne de 500 W/m² : nMIL = 0,26."
+    },
+    {
+     "@language": "en",
+     "@value": "The mean width of the prediction intervals, divided by the mean of the measurements. At equal coverage, the smaller nMIL is better: the band is narrower, so more useful. A band 128 W/m² wide for a mean of 500 W/m²: nMIL = 0.26."
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@language": "fr",
+     "@value": "largeur moyenne normalisée des intervalles"
+    },
+    {
+     "@language": "fr",
+     "@value": "normalized mean interval length"
+    },
+    {
+     "@language": "en",
+     "@value": "normalized mean interval length"
+    }
+   ],
+   "schema:unitText": [
+    {
+     "@language": "fr",
+     "@value": "sans unité"
+    },
+    {
+     "@language": "en",
+     "@value": "dimensionless"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "cv:forecast-evaluation"
+    }
+   ],
+   "skos:related": [
+    {
+     "@id": "cv:crps"
+    },
+    {
+     "@id": "cv:picp"
+    },
+    {
+     "@id": "cv:prediction-interval"
+    }
+   ],
+   "rdfs:seeAlso": [
+    {
+     "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/"
+    },
+    {
+     "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+    }
+   ]
+  },
+  {
+   "@id": "cv:pit",
+   "@type": "skos:Concept",
+   "skos:inScheme": {
+    "@id": "cv:cv-concepts"
+   },
+   "skos:notation": "pit",
+   "skos:prefLabel": [
+    {
+     "@language": "fr",
+     "@value": "PIT"
+    },
+    {
+     "@language": "en",
+     "@value": "PIT"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@language": "fr",
+     "@value": "La probabilité que la prévision donnait à une valeur inférieure ou égale à la mesure. Quand l'incertitude annoncée est juste, toutes les valeurs entre 0 et 1 sont aussi fréquentes : sur beaucoup d'heures, l'histogramme est plat."
+    },
+    {
+     "@language": "en",
+     "@value": "The probability that the forecast gave to a value at or below the measurement. When the announced uncertainty is right, all values between 0 and 1 are equally frequent: over many hours, the histogram is flat."
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@language": "fr",
+     "@value": "transformation intégrale de probabilité"
+    },
+    {
+     "@language": "fr",
+     "@value": "probability integral transform"
+    },
+    {
+     "@language": "en",
+     "@value": "probability integral transform"
+    }
+   ],
+   "schema:unitText": [
+    {
+     "@language": "fr",
+     "@value": "sans unité, entre 0 et 1"
+    },
+    {
+     "@language": "en",
+     "@value": "dimensionless, between 0 and 1"
+    }
+   ],
+   "skos:broader": [
+    {
+     "@id": "cv:forecast-evaluation"
+    }
+   ],
+   "skos:related": [
+    {
+     "@id": "cv:crps"
+    },
+    {
+     "@id": "cv:picp"
+    },
+    {
+     "@id": "cv:qq-plot"
+    }
+   ],
+   "skos:exactMatch": {
+    "@id": "http://www.wikidata.org/entity/Q3997735"
+   },
+   "rdfs:seeAlso": [
+    {
+     "@id": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/"
+    },
+    {
+     "@id": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/"
+    }
+   ],
+   "dcterms:source": [
+    {
+     "@id": "https://doi.org/10.1111/j.1467-9868.2007.00587.x"
     }
    ]
   },

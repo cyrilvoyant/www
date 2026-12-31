@@ -6,7 +6,7 @@
   const plot = lab.querySelector('.humid-figure svg');
   const summary = lab.querySelector('[data-humid-status]');
   const number = (value, digits = 1) =>
-    value.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    (Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value).toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
   // Pressures in hPa and mixing ratios in grams per kilogram of dry air.
   const saturationPressure = t => 6.112 * Math.exp(17.62 * t / (243.12 + t));

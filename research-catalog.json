@@ -9619,7 +9619,7 @@
     "BLEND",
     "consommation électrique"
    ],
-   "dateModified": "2026-12-25",
+   "dateModified": "2026-12-31",
    "datePublished": "2026-12-24",
    "description": "Sur 19 séries réelles et trois horizons, 17 modèles différents arrivent premiers. FrugalCast, gratuit, montre lequel convient à vos données."
   },
@@ -9664,7 +9664,7 @@
     "BLEND",
     "electricity use"
    ],
-   "dateModified": "2026-12-25",
+   "dateModified": "2026-12-31",
    "datePublished": "2026-12-24",
    "description": "On 19 real series and three horizons, 17 different models come first. FrugalCast, a free tool in your browser, shows which one suits your data."
   },
@@ -9686,6 +9686,708 @@
    ],
    "dateModified": "2026-12-24",
    "description": "Who writes on this site, where the figures come from, how they are checked, how an error is corrected, and what part AI plays."
+  },
+  {
+   "url": "https://www.cyrilvoyant.com/fr/outils/metriques-probabilistes/",
+   "title": "Comment noter une prévision probabiliste ?",
+   "language": "fr",
+   "type": "LearningResource",
+   "topics": [
+    "prévision probabiliste",
+    "CRPS",
+    "MAE",
+    "RMSE",
+    "nMAE",
+    "nRMSE",
+    "nCRPS",
+    "PICP",
+    "nMIL",
+    "Q–Q",
+    "PIT",
+    "quantiles"
+   ],
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "description": "Une prévision dit « 500 ». Une autre dit « 500, à 50 près ». Comment les noter ? MAE, RMSE, PICP, nMIL et CRPS sur dix jours, avec un graphique à manipuler.",
+   "sections": [
+    {
+     "title": "Essayer",
+     "anchor": "essayer"
+    },
+    {
+     "title": "De combien se trompe-t-elle ?",
+     "anchor": "erreur"
+    },
+    {
+     "title": "Sa bande tient-elle sa promesse ?",
+     "anchor": "bande"
+    },
+    {
+     "title": "Une seule note pour tout",
+     "anchor": "crps"
+    },
+    {
+     "title": "Qui voit quoi ?",
+     "anchor": "qui-voit-quoi"
+    },
+    {
+     "title": "MAE, RMSE, CRPS : quel lien ?",
+     "anchor": "le-lien"
+    },
+    {
+     "title": "Pour aller plus loin",
+     "anchor": "aller-plus-loin"
+    },
+    {
+     "title": "Quelle métrique choisir ?",
+     "anchor": "quelle-metrique"
+    },
+    {
+     "title": "Les mots et les formules",
+     "anchor": "les-mots-et-les-formules"
+    },
+    {
+     "title": "Limites",
+     "anchor": "limites"
+    },
+    {
+     "title": "Références",
+     "anchor": "references"
+    }
+   ],
+   "citations": [
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1198/016214506000001437",
+     "url": "https://doi.org/10.1198/016214506000001437",
+     "name": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+     "headline": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1198/016214506000001437"
+     },
+     "datePublished": "2007-03",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-9397-3271",
+       "name": "Tilmann Gneiting"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0017-8899",
+       "name": "Adrian E. Raftery"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "477",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "102",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of the American Statistical Association"
+       }
+      }
+     },
+     "pageStart": "359",
+     "pageEnd": "378"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+     "url": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+     "name": "Probabilistic Forecasts, Calibration and Sharpness",
+     "headline": "Probabilistic Forecasts, Calibration and Sharpness",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1111/j.1467-9868.2007.00587.x"
+     },
+     "datePublished": "2007-04-01",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-9397-3271",
+       "name": "Tilmann Gneiting"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-8042-4193",
+       "name": "Fadoua Balabdaoui"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0017-8899",
+       "name": "Adrian E. Raftery"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "2",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "69",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of the Royal Statistical Society Series B: Statistical Methodology"
+       }
+      }
+     },
+     "pageStart": "243",
+     "pageEnd": "268"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.5194/hess-11-1267-2007",
+     "url": "https://doi.org/10.5194/hess-11-1267-2007",
+     "name": "Verification tools for probabilistic forecasts of continuous hydrological variables",
+     "headline": "Verification tools for probabilistic forecasts of continuous hydrological variables",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.5194/hess-11-1267-2007"
+     },
+     "datePublished": "2007-05-03",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-3931-1482",
+       "name": "Francesco Laio"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-6388-3283",
+       "name": "Stefania Tamea"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "4",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "11",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Hydrology and Earth System Sciences"
+       }
+      }
+     },
+     "pageStart": "1267",
+     "pageEnd": "1277"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1016/j.solener.2019.10.041",
+     "url": "https://doi.org/10.1016/j.solener.2019.10.041",
+     "name": "Verification of solar irradiance probabilistic forecasts",
+     "headline": "Verification of solar irradiance probabilistic forecasts",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1016/j.solener.2019.10.041"
+     },
+     "datePublished": "2019-12",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-2959-6146",
+       "name": "Philippe Lauret"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-7382-1294",
+       "name": "Mathieu David"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-1480-0282",
+       "name": "Pierre Pinson"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "194",
+      "isPartOf": {
+       "@type": "Periodical",
+       "name": "Solar Energy"
+      }
+     },
+     "pageStart": "254",
+     "pageEnd": "271"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1063/5.0128131",
+     "url": "https://doi.org/10.1063/5.0128131",
+     "name": "Complex-valued time series based solar irradiance forecast",
+     "headline": "Complex-valued time series based solar irradiance forecast",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1063/5.0128131"
+     },
+     "datePublished": "2022-11-01",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0242-7377",
+       "name": "Cyril Voyant"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-2959-6146",
+       "name": "Philippe Lauret"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-6267-9632",
+       "name": "Gilles Notton"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-7490-7260",
+       "name": "Jean-Laurent Duchaud"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-3480-1784",
+       "name": "Luis Garcia-Gutierrez"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-9954-5910",
+       "name": "Ghjuvan Antone Faggianelli"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "6",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "14",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of Renewable and Sustainable Energy"
+       }
+      }
+     },
+     "pageStart": "066502"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1016/j.solener.2025.113490",
+     "url": "https://doi.org/10.1016/j.solener.2025.113490",
+     "name": "On the importance of clearsky model in short-term solar radiation forecasting",
+     "headline": "On the importance of clearsky model in short-term solar radiation forecasting",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1016/j.solener.2025.113490"
+     },
+     "datePublished": "2025-07",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0242-7377",
+       "name": "Cyril Voyant"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-3144-5945",
+       "name": "Milan Despotovic"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-6267-9632",
+       "name": "Gilles Notton"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-1471-1092",
+       "name": "Yves-Marie Saint-Drenan"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0009-0004-0183-2156",
+       "name": "Mohammed Asloune"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-3480-1784",
+       "name": "Luis Garcia-Gutierrez"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "294",
+      "isPartOf": {
+       "@type": "Periodical",
+       "name": "Solar Energy"
+      }
+     },
+     "pageStart": "113490"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cyrilvoyant.com/tools/probabilistic-forecast-metrics/",
+   "title": "How do you score a probabilistic forecast?",
+   "language": "en",
+   "type": "LearningResource",
+   "topics": [
+    "probabilistic forecast scoring",
+    "CRPS",
+    "MAE",
+    "RMSE",
+    "nMAE",
+    "nRMSE",
+    "nCRPS",
+    "PICP",
+    "nMIL",
+    "Q–Q",
+    "PIT",
+    "quantiles"
+   ],
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "description": "One forecast says “500”. Another says “500, give or take 50”. How do you score them? MAE, RMSE, PICP, nMIL and CRPS over ten days, with a chart to play with.",
+   "sections": [
+    {
+     "title": "Try it",
+     "anchor": "try-it"
+    },
+    {
+     "title": "How far off is it?",
+     "anchor": "error"
+    },
+    {
+     "title": "Does its band keep its promise?",
+     "anchor": "band"
+    },
+    {
+     "title": "One score for everything",
+     "anchor": "crps"
+    },
+    {
+     "title": "Who sees what?",
+     "anchor": "who-sees-what"
+    },
+    {
+     "title": "MAE, RMSE, CRPS: how are they linked?",
+     "anchor": "the-link"
+    },
+    {
+     "title": "Going further",
+     "anchor": "going-further"
+    },
+    {
+     "title": "Which metric to choose?",
+     "anchor": "which-metric"
+    },
+    {
+     "title": "Terms and formulas",
+     "anchor": "terms-and-formulas"
+    },
+    {
+     "title": "Limits",
+     "anchor": "limits"
+    },
+    {
+     "title": "References",
+     "anchor": "references"
+    }
+   ],
+   "citations": [
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1198/016214506000001437",
+     "url": "https://doi.org/10.1198/016214506000001437",
+     "name": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+     "headline": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1198/016214506000001437"
+     },
+     "datePublished": "2007-03",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-9397-3271",
+       "name": "Tilmann Gneiting"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0017-8899",
+       "name": "Adrian E. Raftery"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "477",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "102",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of the American Statistical Association"
+       }
+      }
+     },
+     "pageStart": "359",
+     "pageEnd": "378"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+     "url": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
+     "name": "Probabilistic Forecasts, Calibration and Sharpness",
+     "headline": "Probabilistic Forecasts, Calibration and Sharpness",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1111/j.1467-9868.2007.00587.x"
+     },
+     "datePublished": "2007-04-01",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-9397-3271",
+       "name": "Tilmann Gneiting"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-8042-4193",
+       "name": "Fadoua Balabdaoui"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0017-8899",
+       "name": "Adrian E. Raftery"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "2",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "69",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of the Royal Statistical Society Series B: Statistical Methodology"
+       }
+      }
+     },
+     "pageStart": "243",
+     "pageEnd": "268"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.5194/hess-11-1267-2007",
+     "url": "https://doi.org/10.5194/hess-11-1267-2007",
+     "name": "Verification tools for probabilistic forecasts of continuous hydrological variables",
+     "headline": "Verification tools for probabilistic forecasts of continuous hydrological variables",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.5194/hess-11-1267-2007"
+     },
+     "datePublished": "2007-05-03",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-3931-1482",
+       "name": "Francesco Laio"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-6388-3283",
+       "name": "Stefania Tamea"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "4",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "11",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Hydrology and Earth System Sciences"
+       }
+      }
+     },
+     "pageStart": "1267",
+     "pageEnd": "1277"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1016/j.solener.2019.10.041",
+     "url": "https://doi.org/10.1016/j.solener.2019.10.041",
+     "name": "Verification of solar irradiance probabilistic forecasts",
+     "headline": "Verification of solar irradiance probabilistic forecasts",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1016/j.solener.2019.10.041"
+     },
+     "datePublished": "2019-12",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-2959-6146",
+       "name": "Philippe Lauret"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-7382-1294",
+       "name": "Mathieu David"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-1480-0282",
+       "name": "Pierre Pinson"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "194",
+      "isPartOf": {
+       "@type": "Periodical",
+       "name": "Solar Energy"
+      }
+     },
+     "pageStart": "254",
+     "pageEnd": "271"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1063/5.0128131",
+     "url": "https://doi.org/10.1063/5.0128131",
+     "name": "Complex-valued time series based solar irradiance forecast",
+     "headline": "Complex-valued time series based solar irradiance forecast",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1063/5.0128131"
+     },
+     "datePublished": "2022-11-01",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0242-7377",
+       "name": "Cyril Voyant"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-2959-6146",
+       "name": "Philippe Lauret"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-6267-9632",
+       "name": "Gilles Notton"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0001-7490-7260",
+       "name": "Jean-Laurent Duchaud"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-3480-1784",
+       "name": "Luis Garcia-Gutierrez"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-9954-5910",
+       "name": "Ghjuvan Antone Faggianelli"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationIssue",
+      "issueNumber": "6",
+      "isPartOf": {
+       "@type": "PublicationVolume",
+       "volumeNumber": "14",
+       "isPartOf": {
+        "@type": "Periodical",
+        "name": "Journal of Renewable and Sustainable Energy"
+       }
+      }
+     },
+     "pageStart": "066502"
+    },
+    {
+     "@type": "ScholarlyArticle",
+     "@id": "https://doi.org/10.1016/j.solener.2025.113490",
+     "url": "https://doi.org/10.1016/j.solener.2025.113490",
+     "name": "On the importance of clearsky model in short-term solar radiation forecasting",
+     "headline": "On the importance of clearsky model in short-term solar radiation forecasting",
+     "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1016/j.solener.2025.113490"
+     },
+     "datePublished": "2025-07",
+     "inLanguage": "en",
+     "author": [
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-0242-7377",
+       "name": "Cyril Voyant"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-3144-5945",
+       "name": "Milan Despotovic"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-6267-9632",
+       "name": "Gilles Notton"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0003-1471-1092",
+       "name": "Yves-Marie Saint-Drenan"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0009-0004-0183-2156",
+       "name": "Mohammed Asloune"
+      },
+      {
+       "@type": "Person",
+       "@id": "https://orcid.org/0000-0002-3480-1784",
+       "name": "Luis Garcia-Gutierrez"
+      }
+     ],
+     "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "294",
+      "isPartOf": {
+       "@type": "Periodical",
+       "name": "Solar Energy"
+      }
+     },
+     "pageStart": "113490"
+    }
+   ]
   }
  ]
 }
