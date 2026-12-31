@@ -5430,7 +5430,7 @@ MAE | erreur absolue moyenne
 MCO | moindres carrés ordinaires (OLS en anglais)
 Sigle | Signification
 NWP | prévision numérique du temps (modèle météo)
-nRMSE | RMSE normalisé par le GHI moyen
+nRMSE | RMSE normalisée par le GHI moyen
 RMSE | racine de l'erreur quadratique moyenne
 MBE | erreur moyenne (biais)
 sCV | coefficient de variation stochastique

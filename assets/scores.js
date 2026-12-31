@@ -330,7 +330,7 @@ function glide(b,s){cancelAnimationFrame(anim);if(still||document.hidden){S.b=b;
 function goto(n){S.go=n;S.note='';probe=null;stop();if(D!==DEMO){setData(DEMO);tell(L('Les cas à essayer utilisent l’exemple. Cliquez sur « Noter ces lignes » pour retrouver vos données.','The cases to try use the example. Click “Score these rows” to get your data back.'),false)}speak(sayText);glide(CASES[n][0],CASES[n][1])}
 function free(){S.note='';S.go=null;speak(sayText)}
 function setData(d){D=d;B=best(D);const r=v=>Math.round(v/D.step)*D.step;B.b=r(B.b)||0;B.s=r(B.s);C=null;S.i=D.start;const i=$('#lab-b'),j=$('#lab-s');i.min=-r(3*D.R);i.max=r(3*D.R);i.step=j.step=D.step;j.min=0;j.max=r(4*D.R)}
-const field=$('#lab-data'),unit=$('#lab-unit'),fit=$('.lab-fit'),csv=$('.lab-csv'),sample=DEMO.Y.map((y,i)=>y+' ; '+DEMO.X[i]).join('\n');
+const field=$('#lab-data'),unit=$('#lab-unit'),fit=$('.lab-fit'),csv=$('.lab-csv'),sample=DEMO.Y.map((y,i)=>y+' ; '+DEMO.X[i]).join('\n');
 function tell(t,ok){put($('.lab-msg'),nb(t));csv.disabled=!ok;fit.hidden=!ok||D.demo}                      // ok: the text on screen is the data in the charts
 const rowsOf=n=>L(n+(n>1?' lignes':' ligne'),n+(n>1?' rows':' row'));
 function reason([n,k,v]){return L(`ligne ${n} : `,`row ${n}: `)+({columns:L(`${v} colonne${v>1?'s':''} au lieu de 2`,`${v} column${v>1?'s':''} instead of 2`),missing:L('valeur manquante','missing value'),number:L(`« ${v} » n’est pas un nombre`,`“${v}” is not a number`),large:L('nombre trop grand','number too large')})[k]}

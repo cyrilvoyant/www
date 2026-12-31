@@ -670,7 +670,7 @@
   "prediction-interval"
  ],
  "extraction": {
-  "source_hash": "3d15643b6871bcec",
+  "source_hash": "1e40db601fc054db",
   "method": "rendered page (Playwright, msedge, local static server), presets replayed on a fresh page each",
   "roots": [
    ".lab"
